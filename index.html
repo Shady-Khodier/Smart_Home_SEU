@@ -927,40 +927,57 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   }
 
   function snapshot(){
+    // The main app state may live inside its own script scope. Read each
+    // optional variable defensively so cloud initialization never crashes.
     const rev = {};
-    for (const k in revealed) rev[k] = [...revealed[k]];
-    return {
-      version: 1,
-      revealed: rev,
-      completedLessons: [...completedLessons],
-      stars: {...STARS},
-      xp: Number(XP) || 0,
-      visitor: {hasKey: !!hasKey, doorOpen: !!doorOpen},
-      roomDevices: Array.isArray(ST) ? ST.map(row => row.slice()) : []
+    if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
+      for (const k in revealed) {
+        const value = revealed[k];
+        rev[k] = value instanceof Set ? [...value] : (Array.isArray(value) ? value.slice() : []);
+      }
+    }
+    const lessons = typeof completedLessons !== 'undefined' && completedLessons
+      ? [...completedLessons] : [];
+    const stars = typeof STARS !== 'undefined' && STARS && typeof STARS === 'object'
+      ? {...STARS} : {};
+    const xp = typeof XP !== 'undefined' ? Number(XP) || 0 : 0;
+    const visitor = {
+      hasKey: typeof hasKey !== 'undefined' ? !!hasKey : false,
+      doorOpen: typeof doorOpen !== 'undefined' ? !!doorOpen : false
     };
+    const devices = typeof ST !== 'undefined' && Array.isArray(ST)
+      ? ST.map(row => Array.isArray(row) ? row.slice() : []) : [];
+    return { version: 1, revealed: rev, completedLessons: lessons,
+      stars, xp, visitor, roomDevices: devices };
   }
   function applySnapshot(data){
     if (!data || typeof data !== 'object') return;
     applying = true;
     try {
-      for (const k in revealed) delete revealed[k];
-      learnedWords.clear();
       const rv = data.revealed && typeof data.revealed === 'object' ? data.revealed : {};
-      for (const k in rv) {
-        const arr = Array.isArray(rv[k]) ? rv[k] : [];
-        revealed[k] = new Set(arr);
-        arr.forEach(w => learnedWords.add(w));
+      if (typeof learnedWords !== 'undefined' && learnedWords) learnedWords.clear();
+      if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
+        for (const k in revealed) delete revealed[k];
+        for (const k in rv) {
+          const arr = Array.isArray(rv[k]) ? rv[k] : [];
+          revealed[k] = new Set(arr);
+          if (typeof learnedWords !== 'undefined' && learnedWords) arr.forEach(w => learnedWords.add(w));
+        }
       }
-      completedLessons.clear();
-      (Array.isArray(data.completedLessons) ? data.completedLessons : []).forEach(x => completedLessons.add(Number(x)));
-      for (const k in STARS) delete STARS[k];
-      Object.assign(STARS, data.stars && typeof data.stars === 'object' ? data.stars : {});
-      XP = Math.max(0, Number(data.xp) || 0);
+      if (typeof completedLessons !== 'undefined' && completedLessons) {
+        completedLessons.clear();
+        (Array.isArray(data.completedLessons) ? data.completedLessons : []).forEach(x => completedLessons.add(Number(x)));
+      }
+      if (typeof STARS !== 'undefined' && STARS) {
+        for (const k in STARS) delete STARS[k];
+        Object.assign(STARS, data.stars && typeof data.stars === 'object' ? data.stars : {});
+      }
+      if (typeof XP !== 'undefined') XP = Math.max(0, Number(data.xp) || 0);
       if (data.visitor) {
-        hasKey = !!data.visitor.hasKey;
-        doorOpen = !!data.visitor.doorOpen;
+        if (typeof hasKey !== 'undefined') hasKey = !!data.visitor.hasKey;
+        if (typeof doorOpen !== 'undefined') doorOpen = !!data.visitor.doorOpen;
       }
-      if (Array.isArray(data.roomDevices)) data.roomDevices.forEach((row,i)=>{
+      if (Array.isArray(data.roomDevices) && typeof ST !== 'undefined' && Array.isArray(ST)) data.roomDevices.forEach((row,i)=>{
         if (Array.isArray(ST[i])) row.forEach((v,j)=>{ if (j < ST[i].length) ST[i][j] = !!v; });
       });
       // Keep the local cache aligned with the cloud copy.
