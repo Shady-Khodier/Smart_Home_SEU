@@ -897,24 +897,26 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
 
 // ===== Supabase cloud progress sync =====
-// Configure these with the project's public Project URL and Publishable key.
 (function(){
   const SUPABASE_URL = 'https://rhvbmwrurtamhicwngev.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-BwR-ozMX7-vy2J-8FziBw_huG_K9le';
   const TABLE = 'progress_state';
   const ITEM_KEY_NAME = 'smh_cloud_item_key';
+
   const $status = (msg) => {
-    const el = document.getElementById('toast');
-    if (el && typeof toast === 'function') toast(msg);
+    if (typeof toast === 'function') toast(msg);
     else console.info('[Smart Home cloud]', msg);
   };
+
   if (!window.supabase || SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) {
     console.warn('Supabase not configured yet: add your sb_publishable key.');
     return;
   }
+
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let userId = null, timer = null, ready = false, applying = false, lastJson = '';
+  let timer = null, ready = false, applying = false, lastJson = '';
   let itemKey = '';
+
   try {
     itemKey = localStorage.getItem(ITEM_KEY_NAME) || '';
     if (!itemKey) {
@@ -926,82 +928,109 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     console.warn('Could not persist this browser identifier:', e);
   }
 
-  function snapshot(){
-    // The main app state may live inside its own script scope. Read each
-    // optional variable defensively so cloud initialization never crashes.
+  function safeRevealedObj() {
     const rev = {};
-    if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
-      for (const k in revealed) {
-        const value = revealed[k];
-        rev[k] = value instanceof Set ? [...value] : (Array.isArray(value) ? value.slice() : []);
+    try {
+      if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
+        for (const k in revealed) {
+          if (revealed[k] instanceof Set) rev[k] = [...revealed[k]];
+          else if (Array.isArray(revealed[k])) rev[k] = revealed[k].slice();
+        }
       }
-    }
-    const lessons = typeof completedLessons !== 'undefined' && completedLessons
-      ? [...completedLessons] : [];
-    const stars = typeof STARS !== 'undefined' && STARS && typeof STARS === 'object'
-      ? {...STARS} : {};
-    const xp = typeof XP !== 'undefined' ? Number(XP) || 0 : 0;
-    const visitor = {
-      hasKey: typeof hasKey !== 'undefined' ? !!hasKey : false,
-      doorOpen: typeof doorOpen !== 'undefined' ? !!doorOpen : false
-    };
-    const devices = typeof ST !== 'undefined' && Array.isArray(ST)
-      ? ST.map(row => Array.isArray(row) ? row.slice() : []) : [];
-    return { version: 1, revealed: rev, completedLessons: lessons,
-      stars, xp, visitor, roomDevices: devices };
+    } catch (_) {}
+    return rev;
   }
+
+  function snapshot(){
+    return {
+      version: 1,
+      revealed: safeRevealedObj(),
+      completedLessons: (typeof completedLessons !== 'undefined' && completedLessons instanceof Set) ? [...completedLessons] : [],
+      stars: (typeof STARS !== 'undefined' && STARS && typeof STARS === 'object') ? {...STARS} : {},
+      xp: (typeof XP !== 'undefined') ? (Number(XP) || 0) : 0,
+      visitor: {
+        hasKey: (typeof hasKey !== 'undefined') ? !!hasKey : false,
+        doorOpen: (typeof doorOpen !== 'undefined') ? !!doorOpen : false
+      },
+      roomDevices: (typeof ST !== 'undefined' && Array.isArray(ST)) ? ST.map(row => Array.isArray(row) ? row.slice() : []) : []
+    };
+  }
+
   function applySnapshot(data){
     if (!data || typeof data !== 'object') return;
     applying = true;
     try {
       const rv = data.revealed && typeof data.revealed === 'object' ? data.revealed : {};
-      if (typeof learnedWords !== 'undefined' && learnedWords) learnedWords.clear();
       if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
         for (const k in revealed) delete revealed[k];
         for (const k in rv) {
           const arr = Array.isArray(rv[k]) ? rv[k] : [];
           revealed[k] = new Set(arr);
-          if (typeof learnedWords !== 'undefined' && learnedWords) arr.forEach(w => learnedWords.add(w));
         }
       }
-      if (typeof completedLessons !== 'undefined' && completedLessons) {
+      if (typeof learnedWords !== 'undefined' && learnedWords instanceof Set) {
+        learnedWords.clear();
+        for (const k in rv) {
+          const arr = Array.isArray(rv[k]) ? rv[k] : [];
+          arr.forEach(w => learnedWords.add(w));
+        }
+      }
+      if (typeof completedLessons !== 'undefined' && completedLessons instanceof Set) {
         completedLessons.clear();
         (Array.isArray(data.completedLessons) ? data.completedLessons : []).forEach(x => completedLessons.add(Number(x)));
       }
-      if (typeof STARS !== 'undefined' && STARS) {
+      if (typeof STARS !== 'undefined' && STARS && typeof STARS === 'object') {
         for (const k in STARS) delete STARS[k];
         Object.assign(STARS, data.stars && typeof data.stars === 'object' ? data.stars : {});
       }
-      if (typeof XP !== 'undefined') XP = Math.max(0, Number(data.xp) || 0);
+      if (typeof XP !== 'undefined') {
+        XP = Math.max(0, Number(data.xp) || 0);
+      }
       if (data.visitor) {
         if (typeof hasKey !== 'undefined') hasKey = !!data.visitor.hasKey;
         if (typeof doorOpen !== 'undefined') doorOpen = !!data.visitor.doorOpen;
       }
-      if (Array.isArray(data.roomDevices) && typeof ST !== 'undefined' && Array.isArray(ST)) data.roomDevices.forEach((row,i)=>{
-        if (Array.isArray(ST[i])) row.forEach((v,j)=>{ if (j < ST[i].length) ST[i][j] = !!v; });
-      });
-      // Keep the local cache aligned with the cloud copy.
-      storageSet('smh_revealed', JSON.stringify(rv));
-      storageSet('smh_completed_lessons', JSON.stringify([...completedLessons]));
-      storageSet('smh_stars', JSON.stringify(STARS));
-      storageSet('smh_xp', String(XP));
-      storageSet(VISITOR_KEY, JSON.stringify({hasKey,doorOpen}));
+      if (typeof ST !== 'undefined' && Array.isArray(data.roomDevices)) {
+        data.roomDevices.forEach((row, i) => {
+          if (Array.isArray(ST[i]) && Array.isArray(row)) {
+            row.forEach((v, j) => { if (j < ST[i].length) ST[i][j] = !!v; });
+          }
+        });
+      }
+
+      if (typeof storageSet === 'function') {
+        storageSet('smh_revealed', JSON.stringify(rv));
+        storageSet('smh_completed_lessons', JSON.stringify(typeof completedLessons !== 'undefined' ? [...completedLessons] : []));
+        storageSet('smh_stars', JSON.stringify(typeof STARS !== 'undefined' ? STARS : {}));
+        storageSet('smh_xp', String(typeof XP !== 'undefined' ? XP : 0));
+        if (typeof VISITOR_KEY !== 'undefined') {
+          storageSet(VISITOR_KEY, JSON.stringify({
+            hasKey: typeof hasKey !== 'undefined' ? !!hasKey : false,
+            doorOpen: typeof doorOpen !== 'undefined' ? !!doorOpen : false
+          }));
+        }
+      }
+
       if (typeof updateLearningHUD === 'function') updateLearningHUD();
       if (typeof renderLessonCards === 'function') renderLessonCards();
       if (typeof draw === 'function' && typeof cur === 'number' && cur >= 0) draw();
       if (typeof lights === 'function') lights();
-    } finally { applying = false; }
+    } finally {
+      applying = false;
+    }
   }
+
   async function saveNow(){
-    if (!ready || !userId || applying) return;
+    if (!ready || applying) return;
     const data = snapshot();
     const json = JSON.stringify(data);
     if (json === lastJson) return;
+
     const { error } = await client.from(TABLE).upsert({
       item_key: itemKey,
-      user_id: userId,
-      data: {...data, updatedAt: new Date().toISOString()}
+      data: { ...data, updatedAt: new Date().toISOString() }
     }, { onConflict: 'item_key' });
+
     if (error) {
       console.error('Supabase save failed:', error);
       $status('⚠️ تعذر حفظ التقدم على السحابة. راجع إعدادات Supabase وRLS.');
@@ -1010,6 +1039,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     lastJson = json;
     console.info('Smart Home progress synced to Supabase.');
   }
+
   window.SMH_REMOTE_SCHEDULE = function(){
     if (!ready || applying) return;
     clearTimeout(timer);
@@ -1019,37 +1049,38 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
   async function init(){
     try {
-      let { data: authData, error: authError } = await client.auth.getSession();
-      if (authError) throw authError;
-      let session = authData && authData.session;
-      if (!session) {
-        const signed = await client.auth.signInAnonymously();
-        if (signed.error) throw signed.error;
-        session = signed.data.session;
+      if (client.auth && typeof client.auth.signInAnonymously === 'function') {
+        const { data: authData } = await client.auth.getSession();
+        if (!authData || !authData.session) {
+          await client.auth.signInAnonymously().catch(() => {});
+        }
       }
-      userId = session.user.id;
-      const { data: row, error } = await client.from(TABLE)
-        .select('data').eq('item_key', itemKey).maybeSingle();
+
+      const { data: row, error } = await client
+        .from(TABLE)
+        .select('data')
+        .eq('item_key', itemKey)
+        .maybeSingle();
+
       if (error) throw error;
+
+      ready = true;
       if (row && row.data) {
         applySnapshot(row.data);
         lastJson = JSON.stringify(snapshot());
         $status('☁️ تم استرجاع تقدمك من السحابة');
       } else {
-        ready = true;
         await saveNow();
         $status('☁️ الحفظ السحابي جاهز');
       }
-      ready = true;
-      // Persist any local progress if it is newer or cloud row was empty.
-      await saveNow();
     } catch (e) {
       console.error('Supabase initialization failed:', e);
-      $status('⚠️ تعذر الاتصال بـ Supabase. تأكد من SQL وAnonymous Sign-ins.');
+      $status('⚠️ تعذر الاتصال بـ Supabase. تأكد من جدول progress_state وسياسة RLS.');
     }
   }
+
   window.addEventListener('pagehide', () => { if (ready) saveNow(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ready) saveNow(); });
   init();
 })();
 
