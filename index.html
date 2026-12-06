@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Home | SEU</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00e5ff;--ac:#00e5ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b,#111827);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.glow{position:fixed;width:350px;height:350px;border-radius:50%;filter:blur(120px);opacity:.18;z-index:-1;pointer-events:none}
+.g1{background:var(--cyan);top:-100px;right:-100px}.g2{background:#a855f7;bottom:-100px;left:-100px}
+.wrap{width:90%;max-width:1250px;margin:auto}
+header{text-align:center;padding:55px 20px 30px}
+.logo{width:72px;height:72px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;font-size:34px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.4);box-shadow:0 0 30px rgba(0,229,255,.2)}
+h1{font:800 clamp(26px,5vw,46px)/1.25 Poppins,sans-serif;direction:ltr;text-shadow:0 0 25px rgba(0,229,255,.3)}h1 span,h2 span{color:var(--cyan)}
+header p{color:#cbd5e1;margin-top:10px;font-size:17px}
+.sub{color:var(--cyan);font:500 12px Poppins,sans-serif;letter-spacing:3px;margin-top:14px;direction:ltr}
+.stage{display:grid;grid-template-columns:1fr 1.35fr;gap:28px;align-items:center;margin:20px auto 18px;padding:30px;border-radius:30px;background:linear-gradient(135deg,rgba(30,41,59,.9),rgba(15,23,42,.95));border:1px solid rgba(0,229,255,.2);box-shadow:0 15px 50px rgba(0,0,0,.3)}
+.lab{display:inline-block;color:#22c55e;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:30px;padding:6px 16px;font-size:13px;margin-bottom:16px}
+.stage h2{font-size:30px;margin-bottom:10px}.stage p{color:#94a3b8;line-height:1.9;max-width:500px}
+#stage{position:relative;height:480px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#13213a,#0b1120);border:1.5px solid rgba(0,229,255,.35);box-shadow:0 0 40px rgba(0,229,255,.15);cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden}
+#stage.drag{cursor:grabbing}
+#cv{width:100%;height:100%;display:block}
+#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05080d}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding-top:12px}
+.bar button{font-size:13px;background:rgba(15,23,42,.85);border:1px solid rgba(0,229,255,.25);border-radius:12px;padding:5px 14px}
+.bar button:hover,.bar button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.bar input{accent-color:var(--cyan);width:100px}
+.hint{font-size:12.5px;color:#94a3b8;text-align:center;margin-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:30px;font-size:13.5px;background:rgba(255,255,255,.04);border:1.5px solid color-mix(in srgb,var(--c,#00e5ff) 45%,transparent)}
+.chip:hover,.chip.on{background:color-mix(in srgb,var(--c,#00e5ff) 20%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--c,#00e5ff) 45%,transparent)}
+.room{display:none;margin:26px auto;padding:30px;border-radius:30px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(15,23,42,.98));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 35px color-mix(in srgb,var(--ac) 18%,transparent)}
+.room.show{display:block;animation:fi .5s ease}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.badge{display:inline-block;padding:5px 14px;border-radius:30px;font-size:13px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);margin-bottom:10px}
+.rh h2{font:700 clamp(22px,4vw,32px) Poppins,Cairo,sans-serif;direction:ltr}.rh h2 span{color:var(--ac)}
+.rh p{color:#94a3b8;margin-top:6px}
+.x{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.3);padding:8px 20px;border-radius:30px}
+.dash{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.sim,.ctl{border-radius:22px;padding:20px}
+.sim{background:linear-gradient(160deg,#0b1120,#0f172a);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.ctl{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.live{display:flex;align-items:center;gap:8px;font:600 12px Poppins,sans-serif;direction:ltr;color:var(--ac);margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac);animation:pd 1.5s infinite}@keyframes pd{50%{opacity:.3;transform:scale(.8)}}
+.tiles,.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);transition:.4s}
+.tile i{font-style:normal;font-size:34px;filter:grayscale(1) opacity(.55);transition:.4s}
+.tile b{font:600 12px Poppins,sans-serif;color:#94a3b8;direction:ltr}.tile em{font-style:normal;font-size:11px;padding:2px 10px;border-radius:12px;background:rgba(255,255,255,.06);color:#94a3b8}
+.tile.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 55%,transparent)}
+.tile.on i{filter:none;transform:scale(1.1)}.tile.on em{color:#fff;background:color-mix(in srgb,var(--ac) 35%,transparent)}
+.ct{font-weight:700;margin-bottom:16px}
+.gb{text-align:right;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:rgba(15,23,42,.85);border:1.5px solid rgba(255,255,255,.12);transition:.3s}
+.gb:hover{transform:translateY(-3px);border-color:var(--ac)}
+.gb.on{border-color:var(--ac);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 15%,transparent),rgba(15,23,42,.95));box-shadow:0 0 24px color-mix(in srgb,var(--ac) 50%,transparent)}
+.gb .t{display:flex;justify-content:space-between;align-items:center}.gb .ic{font-size:22px}
+.gb .p{font:600 11px Poppins,sans-serif;direction:ltr;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.07);color:#94a3b8}
+.gb.on .p{background:color-mix(in srgb,var(--ac) 30%,transparent);color:#fff}
+.gb .de{font:700 14px Poppins,sans-serif;direction:ltr;text-align:right}.gb .ar{font-size:13px;color:#cbd5e1}
+.vh{text-align:center;margin:30px 0 18px}.vh h3{font-size:22px}.vh h3 span{color:var(--ac)}.vh p{color:#94a3b8;font-size:14px;margin-top:4px}
+.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-bottom:3px solid var(--a);transition:.3s}
+.vc:hover{transform:translateY(-5px);box-shadow:0 0 22px color-mix(in srgb,var(--a) 40%,transparent)}
+.vc .ab{font:700 11px Poppins,sans-serif;padding:2px 10px;border-radius:12px;color:var(--a);background:color-mix(in srgb,var(--a) 15%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.vc i{font-style:normal;font-size:30px}.vc .d{font:700 16px Poppins,sans-serif;direction:ltr}.vc .a{color:#94a3b8;font-weight:600;font-size:14px}.vc .pl{font:11px Poppins,sans-serif;color:#64748b;direction:ltr}.vc .s{font-size:11px;color:var(--cyan)}
+.der{--a:#3b82f6}.die{--a:#ec4899}.das{--a:#10b981}
+.st{text-align:center;margin:40px 0 24px}.st h2{font-size:30px}.st p{color:#94a3b8;margin-top:6px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{position:relative;text-align:center;padding:26px 16px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:.4s}
+.rc:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 30%,transparent)}
+.rc .n{position:absolute;top:10px;left:14px;color:rgba(255,255,255,.2);font-size:13px}
+.rc .ri{width:70px;height:70px;margin:0 auto 16px;display:grid;place-items:center;border-radius:20px;font-size:32px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.rc h3{font:600 18px Poppins,sans-serif;direction:ltr;margin-bottom:6px}.rc p{color:#94a3b8;font-size:14px}
+.rc .tg{display:inline-block;margin-top:12px;font-size:11px;padding:3px 10px;border-radius:20px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.cta{text-align:center;padding:50px 15px}
+.cta button{padding:16px 44px;border-radius:50px;border:0;font-weight:700;font-size:17px;background:linear-gradient(90deg,#06b6d4,#3b82f6,#9333ea);box-shadow:0 0 25px rgba(0,229,255,.25);transition:.4s}.cta button:hover{transform:translateY(-4px) scale(1.04)}
+footer{text-align:center;padding:24px;border-top:1px solid rgba(255,255,255,.07);color:#64748b;font-size:13px}footer span{color:var(--cyan)}
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,100px);background:rgba(15,23,42,.95);border:1.5px solid var(--cyan);box-shadow:0 0 30px rgba(0,229,255,.35);padding:12px 24px;border-radius:50px;font-weight:600;opacity:0;transition:.4s;pointer-events:none;max-width:90%;text-align:center;z-index:200}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#stage.tour{touch-action:none;position:fixed;inset:0;height:100%!important;z-index:60;border-radius:0;border:0}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-110%);display:none;pointer-events:auto;cursor:pointer;text-align:center;padding:3px 10px;border-radius:10px;background:rgba(7,11,18,.88);border:1px solid var(--cyan);font-size:12px;line-height:1.35;white-space:nowrap;box-shadow:0 0 12px rgba(0,229,255,.3)}
+.tag b{display:block;font-family:Poppins,sans-serif;font-weight:700;direction:ltr;font-size:13px}.tag span{display:none!important}.tag:hover{background:rgba(0,229,255,.2)}
+#hud{display:none;position:absolute;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+#tx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;padding:8px 18px;border-radius:30px;background:rgba(239,68,68,.2);border:1px solid #ef4444;color:#fecaca}
+#loc{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;padding:8px 16px;border-radius:30px;background:rgba(7,11,18,.8);border:1px solid var(--cyan);pointer-events:none}
+#th{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:#cbd5e1;pointer-events:none;padding:0 10px}
+#joy{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom,0px));left:26px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(0,229,255,.5);touch-action:none;display:grid;place-items:center}
+#knob{width:52px;height:52px;border-radius:50%;background:rgba(0,229,255,.55);box-shadow:0 0 18px var(--cyan);pointer-events:none}
+#vm{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);place-items:center;padding:16px}#vm.on{display:grid}
+.vbox{position:relative;width:min(94vw,560px);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#16253f,#0b1120);border:1px solid rgba(0,229,255,.4);box-shadow:0 0 50px rgba(0,229,255,.25)}
+#vcv{width:100%;height:min(52vh,400px);display:block;cursor:grab;touch-action:none}
+#vx{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:rgba(239,68,68,.25);border:1px solid #ef4444}
+.vt{padding:14px 20px 18px;text-align:center;border-top:1px solid rgba(255,255,255,.08)}.vt b{display:block;font:700 24px Poppins,sans-serif;direction:ltr}.vt>span{display:block;color:#cbd5e1;margin:4px 0}.vt #ven{color:#a5f3fc;font-size:16px;direction:ltr}.vt #var{font-size:17px;color:#f8fafc}.vt button{padding:6px 18px;margin:6px 4px;border-radius:30px;border:1px solid var(--cyan);background:rgba(0,229,255,.1);color:var(--cyan)}
+.vh2{font-size:11.5px;color:#64748b;margin-top:10px}
+.v3{font-size:11px;color:#a5f3fc;border:1px dashed rgba(0,229,255,.5);border-radius:12px;padding:2px 8px;margin-top:2px}
+.tag.door{z-index:5;border-color:#22c55e;background:rgba(8,40,24,.96);box-shadow:0 0 18px rgba(34,197,94,.75)}
+.enter{padding:12px 32px;border-radius:50px;border:0;font-weight:700;font-size:16px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#001;box-shadow:0 0 20px rgba(34,197,94,.4)}
+#tourb{background:linear-gradient(90deg,#22c55e,#06b6d4)!important;color:#001!important;font-weight:700;border-color:transparent!important}
+#quest{position:absolute;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:88%;padding:8px 18px;border-radius:14px;background:rgba(7,11,18,.88);border:1px solid #22c55e;font-size:14px;text-align:center;pointer-events:none}#quest:empty{display:none}
+#inv{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:130px;font-size:30px;pointer-events:none}
+#learnhud{position:absolute;right:14px;bottom:calc(175px + env(safe-area-inset-bottom,0px));width:min(290px,42vw);padding:12px 14px;border-radius:16px;background:rgba(7,11,18,.92);border:1px solid rgba(0,229,255,.45);box-shadow:0 0 22px rgba(0,229,255,.12);display:none;pointer-events:none}
+#learnhud.on{display:block}
+#learnhud .lh-title{font:700 12px Poppins,sans-serif;letter-spacing:1.3px;color:#a5f3fc}
+#learnhud .lh-count{font-size:20px;font-weight:800;margin:5px 0}
+#learnhud .lh-sub{font-size:11px;color:#94a3b8;line-height:1.5}
+#learnbar{height:5px;background:#1e293b;border-radius:8px;overflow:hidden;margin-top:8px}
+#learnbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#06b6d4,#22c55e);transition:width .3s}
+@media(max-width:600px){#learnhud{bottom:calc(170px + env(safe-area-inset-bottom,0px));width:190px;padding:9px 10px}#learnhud .lh-count{font-size:16px}}
+
+#dpad{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom,0px));right:22px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px;touch-action:none}
+#dpad button{border-radius:50%;background:rgba(0,229,255,.18);border:2px solid rgba(0,229,255,.55);font-size:20px;touch-action:none}#dpad button:active{background:rgba(0,229,255,.5)}
+#quest{white-space:pre-line}#ven{font-size:18px;color:#a5f3fc!important;direction:ltr}.vc .en{color:#a5f3fc;font-size:13px;direction:ltr}
+@media(max-width:900px){.stage,.dash{grid-template-columns:1fr}.vg{grid-template-columns:repeat(2,1fr)}.stage{padding:20px 16px}#stage{height:400px}}
+@media(max-width:600px){.rg{gap:10px;grid-template-columns:repeat(2,1fr)}.rc{padding:18px 8px}.rc h3{font-size:14px}.rc .ri{width:54px;height:54px;font-size:24px}.room{padding:20px 14px}.tile i{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* journey selection + learning dashboard */
+.mode-select{margin:12px auto 28px;padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(8,13,24,.98));border:1px solid rgba(0,229,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.mode-head{text-align:center;margin-bottom:22px}.mode-head h2,.ld-head h2{font-size:clamp(24px,4vw,36px);margin:10px 0}.mode-head p,.ld-head p{color:#94a3b8;line-height:1.8}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mode-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 18px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);transition:.25s}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 26px rgba(0,229,255,.1)}.mode-card.visitor{--mc:#22c55e}.mode-card.learner{--mc:#00e5ff}.mode-ico{font-size:42px;width:74px;height:74px;display:grid;place-items:center;border-radius:22px;background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 40%,transparent)}.mode-card strong{font:700 21px Poppins,sans-serif;color:var(--mc);direction:ltr}.mode-card small{font-size:13px;color:#cbd5e1;line-height:1.7}.mode-go{font:700 12px Poppins,sans-serif;letter-spacing:1px;color:var(--mc);margin-top:5px}
+.learn-dash{margin:26px 0;padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(8,13,24,.98));border:1px solid rgba(0,229,255,.2)}.learn-dash[hidden]{display:none!important}.ld-head{text-align:center;margin-bottom:24px}.backmode{display:block;margin:0 auto 18px;padding:8px 18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(0,229,255,.25);color:#a5f3fc}.ld-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ld-card{cursor:pointer;text-align:center;padding:22px 14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.25s}.ld-card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}.ld-card .icon{font-size:36px}.ld-card h3{direction:ltr;font:700 17px Poppins,sans-serif;margin:8px 0;color:var(--c)}.ld-card p{font-size:13px;color:#94a3b8}.ld-card .meta{font-size:11px;color:var(--c);margin-top:10px}
+.quiz-box{margin-top:26px;padding:22px;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:20px;background:rgba(0,0,0,.18)}.quiz-box h3{margin-bottom:12px}.quiz-question{font-size:18px;font-weight:700;margin:12px 0}.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quiz-options button{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}.quiz-options button:hover{border-color:var(--ac)}.quiz-feedback{min-height:26px;color:var(--ac);font-weight:700;margin-top:10px}.quiz-next{margin-top:10px;padding:10px 20px;border-radius:22px;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}.quiz-next:disabled{opacity:.45;cursor:not-allowed}.quiz-progress{color:var(--ac);font-size:13px;font-weight:700;margin:10px 0}.quiz-result{text-align:center;padding:14px}.quiz-score{font-size:38px;font-weight:900;color:var(--ac);margin:12px}.quiz-result button{margin:6px}
+body.learning-mode #chips,body.learning-mode .cta{display:none}body.learning-mode #hud #quest,body.learning-mode #hud #inv,body.learning-mode #hud #learnhud{display:none!important}body.visitor-mode #chips,body.visitor-mode #rooms,body.visitor-mode #panel,body.visitor-mode .cta{display:none!important}body.learning-mode .hint{display:none}
+@media(max-width:700px){.mode-grid{grid-template-columns:1fr}.ld-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* ===== lessons: word drawer, word card, quiz (inside the 3D stage so they stay visible in full screen) ===== */
+#menuBtn{display:none;position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:14px;width:54px;height:54px;border-radius:16px;background:rgba(7,11,18,.9);border:1.5px solid var(--cyan);padding:14px 12px;z-index:6;box-shadow:0 0 18px rgba(0,229,255,.35)}
+#menuBtn i{display:block;height:3px;border-radius:2px;background:var(--cyan);margin:4px 0}
+#menuBtn b{position:absolute;top:-9px;right:-9px;min-width:26px;height:22px;border-radius:11px;background:#22c55e;color:#001;font-size:11px;display:grid;place-items:center;padding:0 5px}
+body.learning-mode #menuBtn{display:block}#menuBtn.pulse{animation:mp 1.6s infinite}@keyframes mp{0%{box-shadow:0 0 0 0 rgba(0,229,255,.6)}100%{box-shadow:0 0 0 16px rgba(0,229,255,0)}}
+#drawer,.ov,#quizFab{direction:ltr;text-align:left}
+#drawer{position:absolute;top:0;bottom:0;left:0;width:min(88vw,350px);z-index:7;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;background:rgba(6,12,24,.97);border-right:1px solid color-mix(in srgb,var(--ac,#00e5ff) 55%,transparent);box-shadow:8px 0 40px rgba(0,0,0,.55);transform:translateX(-105%);transition:transform .3s ease}
+#drawer.open{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.dr-head b{font:700 15px Poppins,sans-serif;color:var(--ac,#00e5ff)}
+.dr-x{width:34px;height:34px;border-radius:50%;background:rgba(239,68,68,.2);border:1px solid #ef4444;flex:none}
+.dr-bar,.qz-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0}.dr-bar i,.qz-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#00e5ff);transition:width .4s}
+.dr-count{font-size:12px;color:#94a3b8;margin-bottom:10px}
+.dr-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px}
+.wr{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);text-align:left}
+.wr .no{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.08);flex:none}
+.wr .wt{flex:1;font-size:14px;color:#94a3b8}.wr.done{border-color:rgba(34,197,94,.65);background:rgba(34,197,94,.1)}.wr.done .wt{color:#fff;font-weight:700;direction:ltr}.wr .ck{font-weight:900;color:#22c55e;width:20px;text-align:center}
+.dr-quiz{margin-top:10px;padding:12px;border-radius:14px;font-weight:700;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#001;border:0}.dr-quiz.lock{background:#334155;color:#cbd5e1;opacity:.7}
+.dr-note{font-size:11.5px;color:#94a3b8;margin-top:8px;line-height:1.6}
+#quizFab{display:none;position:absolute;bottom:calc(52px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:6;padding:12px 24px;border-radius:30px;font-weight:700;border:0;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#001;box-shadow:0 0 24px rgba(34,197,94,.6);animation:mp 1.6s infinite}
+#quizFab.on{display:block}body:not(.learning-mode) #quizFab,body:not(.learning-mode) #drawer,body:not(.learning-mode) .ov{display:none!important}
+.ov{display:none;position:absolute;inset:0;z-index:8;background:rgba(2,6,14,.74);backdrop-filter:blur(4px);place-items:center;padding:14px;overflow:hidden}.ov.on{display:grid}
+.ov-box{position:relative;width:min(94%,560px);max-height:100%;overflow:auto;padding:24px 22px;border-radius:22px;background:linear-gradient(160deg,#10203a,#0a1222);border:1.5px solid color-mix(in srgb,var(--ac,#00e5ff) 60%,transparent);box-shadow:0 0 40px rgba(0,229,255,.2);text-align:center}
+.ov-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(239,68,68,.2);border:1px solid #ef4444;z-index:2}
+.wc-ico{font-size:46px}.wc-box h3{font:700 28px Poppins,sans-serif;margin:6px 0}.wc-box .en{font-size:20px;color:#a5f3fc}.wc-box .ar{font-size:20px;margin:4px 0 6px;direction:rtl}.wc-box .pl{font-size:12px;color:#94a3b8}
+.wc-box .ab{display:inline-block;font:700 11px Poppins,sans-serif;padding:2px 12px;border-radius:12px;color:var(--a);background:color-mix(in srgb,var(--a) 15%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.ex{margin:14px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(0,229,255,.45);text-align:left}.ex small{color:#94a3b8;font-weight:700;letter-spacing:.5px;font-size:11px}.ex .de{font:600 17px Poppins,sans-serif;margin:6px 0 2px;direction:ltr}.ex .en2{color:#a5f3fc;font-size:14px;direction:ltr}.ex .ar2{direction:rtl;font-size:15px;margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.btns button,.qz-next{padding:8px 16px;border-radius:22px;border:1px solid var(--cyan);background:rgba(0,229,255,.1);color:#a5f3fc;font-size:14px}.btns button:hover,.qz-next:hover:not(:disabled){background:rgba(0,229,255,.25)}.qz-next:disabled{opacity:.4;cursor:not-allowed}
+.wc-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#94a3b8;font-size:13px}
+.qz-top{display:flex;justify-content:space-between;font-size:13px;color:#94a3b8;margin:6px 28px 6px 0}
+.qz-q{font-size:18px;font-weight:700;margin:10px 0 4px;line-height:1.5}.qz-q small{font-weight:400;color:#94a3b8}.qz-sub{color:#94a3b8;font-size:13px;margin-bottom:10px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.qz-opts.three{grid-template-columns:repeat(3,1fr)}.qz-opts.one{grid-template-columns:1fr}
+.qz-opts button{padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.14);font-size:15px;line-height:1.4}.qz-opts button small{color:#94a3b8;font-size:12px}.qz-opts button:hover:not(:disabled){border-color:var(--cyan)}.qz-opts button.ok{border-color:#22c55e;background:rgba(34,197,94,.22)}.qz-opts button.bad{border-color:#f87171;background:rgba(248,113,113,.2)}
+.qz-fb{min-height:44px;font-weight:700;margin:6px 0 4px}.qz-fb.ok{color:#4ade80}.qz-fb.bad{color:#fca5a5}
+.stars{font-size:38px;letter-spacing:6px;margin:6px 0}.score{font:800 42px Poppins,sans-serif;color:var(--cyan)}
+.miss{margin-top:10px;font-size:13px;color:#cbd5e1}.miss span{display:inline-block;margin:3px 4px;padding:2px 10px;border-radius:12px;background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.4);direction:ltr}
+.confetti{position:absolute;top:-30px;font-size:24px;animation:cf 2.6s linear forwards;pointer-events:none;z-index:3}@keyframes cf{to{transform:translateY(120vh) rotate(540deg);opacity:.3}}
+.learning-mode .tag.door{border-color:var(--cyan);background:rgba(7,11,18,.88);box-shadow:0 0 12px rgba(0,229,255,.3)}
+.ld-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}.ld-stats span{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(0,229,255,.25)}.rst{padding:6px 14px;border-radius:20px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.1);color:#fca5a5;font-size:13px}
+.ld-card.locked{opacity:.5;filter:grayscale(.5);cursor:not-allowed}.ld-card.locked:hover{transform:none;box-shadow:none}.ld-card.done{border-color:#22c55e}
+@media(max-width:480px){.qz-opts{grid-template-columns:1fr}.qz-opts.three{grid-template-columns:repeat(3,1fr)}}
+/* viewer: scrollable, always has a visible close button */
+#vm{overflow:auto;padding:64px 12px 20px}#vm.on{display:flex;justify-content:center;align-items:flex-start}
+#vm .vbox{margin:0 auto;overflow:visible}#vm #vcv{height:clamp(170px,34vh,320px);border-radius:24px 24px 0 0}
+#vm #vx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;left:auto;width:auto;height:auto;padding:9px 20px;border-radius:30px;background:#ef4444;border:0;color:#fff;font-weight:700;z-index:101;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.vbtns button{margin:0!important}
+.voicebox{font-size:12px;color:#94a3b8;margin-top:10px;line-height:1.7}.voicebox .novoice{color:#fbbf24}
+.vsel{background:#0b1426;color:#e2e8f0;border:1px solid rgba(0,229,255,.45);border-radius:10px;padding:4px 8px;max-width:210px;direction:ltr;font-size:12px}
+.ov-x{position:sticky;top:0;float:right;margin:-12px -8px 0 8px;z-index:3}
+/* ===== layout fixes: nothing overlaps, phone friendly ===== */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+.ov .ov-x{position:static;float:none;margin:0;flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:16px;line-height:1;padding:0}
+.ov-bar,.qz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;color:#94a3b8;font-size:13px}
+.qz-sc{margin-left:auto;white-space:nowrap;color:#e2e8f0}
+#menuBtn{top:calc(70px + env(safe-area-inset-top,0px))}
+#inv{top:calc(70px + env(safe-area-inset-top,0px));left:14px}
+#quest{max-width:calc(100% - 170px)}
+#toast{top:42%;bottom:auto;transform:translate(-50%,-10px) scale(.96);max-width:min(88vw,520px);text-align:center}
+#toast.show{transform:translate(-50%,0) scale(1)}
+.ov{padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+#tx{padding:7px 12px;font-size:13px}
+#loc{max-width:calc(100% - 128px);padding:6px 10px;font-size:11.5px;line-height:1.3;text-align:center}
+#th{display:none}
+#joy{width:108px;height:108px;left:14px;bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+#dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);right:12px;bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+#quizFab{bottom:calc(160px + env(safe-area-inset-bottom,0px));padding:10px 16px;font-size:14px;white-space:nowrap;max-width:92vw}
+.wc-box h3{font-size:24px}.wc-ico{font-size:38px}.ex .de{font-size:15px}.ov-box{padding:18px 14px}
+.qz-q{font-size:16px}.vsel{font-size:16px;max-width:100%}
+.ld-card h3{font-size:14px}.ld-stats span,.rst{font-size:12px}
+header{padding:36px 14px 18px}.stage{padding:16px 12px;gap:16px;border-radius:22px}
+#stage{height:min(62vh,430px)}
+.bar button{padding:6px 10px;font-size:12px}
+#vm{padding:60px 8px 16px}
+.dr-quiz{font-size:14px}
+}
+@media(max-height:520px){#quizFab{bottom:14px}#vm #vcv{height:36vh}}
+/* find-the-object game */
+#gameBar{display:none;position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 170px));z-index:6;padding:10px 12px;border-radius:16px;background:rgba(7,11,18,.93);border:1.5px solid #f59e0b;box-shadow:0 0 20px rgba(245,158,11,.35);text-align:center;direction:ltr}
+#gameBar.on{display:block}body:not(.learning-mode) #gameBar{display:none!important}
+.gb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#fde68a}
+.gb-x{width:30px;height:30px;border-radius:50%;background:rgba(239,68,68,.25);border:1px solid #ef4444;flex:none}
+.gb-q{font-size:15px;margin:6px 0}.gb-q b{font:700 20px Poppins,sans-serif;color:#fff;margin-left:4px}
+.gb-btns{display:flex;gap:8px;justify-content:center}.gb-btns button{padding:6px 14px;border-radius:20px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);color:#fde68a;font-size:13px}
+.gb-sub{font-size:12px;color:#94a3b8;margin-top:6px;min-height:16px;line-height:1.5}
+.dr-game{margin-top:8px;padding:11px;border-radius:14px;font-weight:700;background:rgba(245,158,11,.18);border:1px solid #f59e0b;color:#fde68a}.dr-game.lock{opacity:.5}
+@media(max-width:700px){#gameBar{width:calc(100% - 160px);padding:8px 8px}.gb-q b{font-size:17px}.gb-sub{font-size:11px}}
+/* ===== mobile: same interface as desktop, tidy icon controls ===== */
+p,small,h2,h3,.hint,.badge,.voicebox,.gb-sub,.dr-note,.dr-count,.wr .wt,.qz-sub,.qz-fb,.meta,.tag span,.mode-card small{unicode-bidi:plaintext}
+#hud,#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:700px){
+.bar .tx,#tx .tx{display:none}
+.bar{flex-wrap:nowrap;gap:6px;justify-content:space-between;padding-top:10px}
+.bar button{flex:1 1 0;min-width:0;height:44px;padding:0;font-size:18px;border-radius:14px}
+.bar input[type=range]{flex:2 1 0;width:auto;min-width:56px}
+#tx{width:44px;height:44px;padding:0;border-radius:50%;font-size:18px;display:grid;place-items:center}
+#loc{max-width:calc(100% - 84px)}
+#joy{width:124px;height:124px;left:14px;bottom:calc(30px + env(safe-area-inset-bottom,0px))}#knob{width:56px;height:56px}
+#quizFab{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
+header{padding:24px 14px 12px}.logo{width:54px;height:54px;font-size:26px;margin-bottom:10px;border-radius:16px}
+header p{font-size:14px;margin-top:6px}.sub{font-size:11px;margin-top:8px}
+.mode-select,.learn-dash{padding:16px 12px;border-radius:22px}.mode-card{padding:16px 12px;gap:8px}.mode-ico{width:56px;height:56px;font-size:30px;border-radius:16px}.mode-card strong{font-size:17px}.mode-card small{font-size:12.5px;line-height:1.5}.mode-go{font-size:11px}
+.ld-head h2{font-size:24px}.ld-head p{font-size:13px;line-height:1.7}.ld-card{padding:14px 8px}.ld-card .icon{font-size:26px}.ld-card h3{font-size:13.5px}.ld-card p{font-size:12px}.ld-card .meta{font-size:11px}
+.stage p{font-size:13.5px;line-height:1.75}.stage h2{font-size:24px}.hint{font-size:11.5px}.chip{font-size:12.5px;padding:6px 12px}
+.st h2{font-size:24px}.cta{padding:30px 12px}
+}
+/* mobile performance: no blur filters or looping glow animations on top of the 3D canvas */
+@media(pointer:coarse),(max-width:700px){
+.glow{display:none}body{background-attachment:scroll}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#menuBtn.pulse,#quizFab{animation:none!important}
+.ov{background:rgba(2,6,14,.92)}#vm{background:rgba(0,0,0,.93)}
+#stage,#drawer,.ov-box{box-shadow:none!important}
+}
+/* ===== mobile v2: everything fits, nothing overlaps ===== */
+html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
+#qic small{display:block;font-size:9px;line-height:1;opacity:.85}
+@media(max-width:700px){
+.wrap{width:94%}
+.stage>div:first-child p:nth-of-type(3){display:none}
+.stage>div:first-child p{font-size:13px;margin-top:6px!important}
+.stage .lab{margin-bottom:10px;padding:5px 12px;font-size:12px}
+.stage>div:first-child{text-align:center}.stage>div:first-child p{margin-inline:auto}
+.hint{display:none}.chips{padding-top:10px}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:10px}
+.bar button{height:48px;font-size:20px;border-radius:14px}
+.bar #zo{order:10;grid-column:1}.bar #zoom{order:11;grid-column:2/5;width:100%;min-width:0}.bar #zi{order:12;grid-column:5}
+.mode-grid{gap:12px}.mode-card{align-items:center;text-align:center}
+#quest{left:12px;right:68px;transform:none;width:auto;max-width:none;font-size:12.5px;padding:7px 12px;top:calc(62px + env(safe-area-inset-top,0px))}
+#inv{left:auto;right:12px;top:calc(62px + env(safe-area-inset-top,0px));font-size:26px}
+#gameBar{left:74px;right:12px;transform:none;width:auto;top:calc(62px + env(safe-area-inset-top,0px))}
+.gb-btns button{padding:6px 10px;font-size:12px}
+#menuBtn{width:50px;height:50px;padding:13px 11px;top:calc(62px + env(safe-area-inset-top,0px))}
+#loc{font-size:11px;max-width:calc(100% - 76px)}
+#toast{max-width:88vw;font-size:13px;padding:10px 16px;top:44%}
+#drawer{width:min(86vw,330px)}
+.qz-opts button{font-size:14px;padding:11px 6px}.ov-box{padding:18px 14px}
+}
+@media(max-height:480px){
+#joy{width:100px;height:100px;bottom:16px}#knob{width:46px;height:46px}#quizFab{bottom:12px}#loc{display:none}#toast{top:30%}
+#quest,#gameBar,#inv,#menuBtn{top:58px}#drawer{width:min(60vw,320px)}.ov-box{padding:14px}.wc-ico{font-size:30px}
+}
+
+/* ===== FINAL MOBILE-ONLY LAYOUT + 3D TOUCH/PERFORMANCE FIXES ===== */
+@media (max-width:700px), (pointer:coarse) {
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{min-width:0}
+  .wrap{width:min(94%,620px);max-width:620px}
+  header{padding:22px 12px 14px}
+  header h1{font-size:clamp(23px,7vw,34px);overflow-wrap:anywhere}
+  header p{font-size:13px;line-height:1.65}
+  .mode-select,.learn-dash{margin:10px auto 18px;padding:15px 11px}
+  .mode-head h2,.ld-head h2{font-size:clamp(21px,6vw,27px);line-height:1.3}
+  .mode-grid{grid-template-columns:1fr;gap:10px}
+  .mode-card{min-width:0;padding:14px 10px}
+  .stage{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:12px auto;padding:13px 10px;border-radius:19px;width:100%;min-width:0}
+  .stage>div:first-child{width:100%;min-width:0;text-align:center}
+  .stage>div:first-child p{max-width:100%;overflow-wrap:anywhere}
+  .stage>div:last-child{width:100%;min-width:0}
+  #stage{width:100%;height:clamp(340px,58svh,540px);min-height:340px;max-height:540px;border-radius:16px;touch-action:none;overscroll-behavior:contain}
+  #cv{width:100%;height:100%;display:block;touch-action:none}
+  #tags{overflow:hidden}
+  .tag{font-size:10px;padding:3px 6px;max-width:46%;white-space:normal}
+  .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;padding-top:9px}
+  .bar button{width:100%;min-width:0;height:43px;padding:0 4px;font-size:17px;border-radius:12px}
+  .bar #zo{grid-column:auto;order:initial}
+  .bar #zoom{grid-column:span 2;order:initial;width:100%;min-width:0}
+  .bar #zi{grid-column:auto;order:initial}
+  .bar #auto,.bar #reset,.bar #tourb,.bar #lbl,.bar #qbtn{grid-column:span 1}
+  .chips{max-width:100%;gap:7px}
+  .chip{min-height:38px}
+  .room,.sim,.ctl{min-width:0}
+  .dash{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tiles,.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .rg{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ld-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #tx{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:12}
+  #loc{right:12px;left:auto;top:calc(12px + env(safe-area-inset-top));max-width:calc(100% - 82px)}
+  #menuBtn{top:calc(62px + env(safe-area-inset-top));left:12px;z-index:13}
+  #quest{top:calc(62px + env(safe-area-inset-top));left:72px;right:12px;width:auto;max-width:none}
+  #gameBar{top:calc(62px + env(safe-area-inset-top));left:72px;right:12px;width:auto;max-width:none}
+  #joy{left:12px;bottom:calc(22px + env(safe-area-inset-bottom));width:112px;height:112px}
+  #knob{width:50px;height:50px}
+  #dpad{right:12px;bottom:calc(22px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:5px}
+  #dpad button{font-size:17px}
+  #learnhud{right:10px;left:auto;bottom:calc(150px + env(safe-area-inset-bottom));width:min(180px,48vw);padding:8px}
+  #quizFab{left:50%;bottom:calc(145px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);white-space:normal}
+  #drawer{width:min(86vw,340px);max-width:340px}
+  .ov{padding:calc(10px + env(safe-area-inset-top)) 9px calc(10px + env(safe-area-inset-bottom))}
+  .ov-box{width:100%;max-width:560px;max-height:100%;overflow-y:auto;padding:15px 12px}
+  .qz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qz-opts button{min-width:0;overflow-wrap:anywhere}
+  #vm{padding:58px 8px 12px}
+  #vm .vbox{width:100%;max-width:560px}
+  #vm #vcv{width:100%;height:clamp(170px,32svh,300px)}
+  footer{padding:18px 12px}
+}
+@media (max-width:380px) {
+  .wrap{width:96%}
+  #stage{height:52svh;min-height:310px}
+  .bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar #zoom{grid-column:span 1}
+  .bar button{height:41px}
+  #dpad{grid-template-columns:repeat(3,37px);grid-template-rows:repeat(2,37px)}
+  #joy{width:100px;height:100px}
+  .qz-opts,.qz-opts.three{grid-template-columns:1fr}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #stage{height:70svh;min-height:250px;max-height:420px}
+  /* Keep movement controls comfortably above the bottom edge in landscape. */
+  #joy{bottom:calc(48px + env(safe-area-inset-bottom));width:96px;height:96px;left:16px}
+  #knob{width:44px;height:44px}
+  #dpad{bottom:calc(48px + env(safe-area-inset-bottom));right:16px}
+  #learnhud{bottom:calc(132px + env(safe-area-inset-bottom))}
+  #quizFab{bottom:calc(132px + env(safe-area-inset-bottom))}
+  #th{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header>
+ <div class="logo">🏠</div>
+ <h1>Willkommen im <span>Haus!</span></h1>
+ <p>Welcome to our smart home · مرحباً بك في منزلنا الذكي</p>
+ <div class="sub">SMART HOME EXPERIENCE</div>
+</header>
+<main class="wrap">
+ <section id="modeSelect" class="mode-select">
+  <div class="mode-head"><span class="badge">CHOOSE YOUR EXPERIENCE</span><h2>Two journeys. <span>One smart home.</span></h2><p>استكشف البيت أو ابدأ رحلة تعليم الألماني — كل تجربة مستقلة عن التانية.</p></div>
+  <div class="mode-grid">
+   <button class="mode-card visitor" onclick="startVisitorMode()"><span class="mode-ico">🚶</span><strong>Visitor Journey</strong><small>Explore the house freely · استكشف البيت بدون تعلم</small><span class="mode-go">EXPLORE THE HOUSE ↗</span></button>
+   <button class="mode-card learner" onclick="startLearningMode()"><span class="mode-ico">🎓</span><strong>Learning Journey</strong><small>Learn German room by room · تعلم الألماني غرفة بغرفة</small><span class="mode-go">START LEARNING ↗</span></button>
+  </div>
+ </section>
+ <section id="learnDash" class="learn-dash" hidden>
+  <div class="ld-head"><button class="backmode" onclick="backToModes()">← Back to journeys</button><div class="badge">GERMAN A1 · LEARNING PATH</div><h2>Learn German <span>at Home</span></h2><p>Start with Lesson 1. Reveal every word, then pass the quiz (6 / 8) to unlock the next lesson. Bonus: play the Find game for extra XP ⭐. · ابدأ بالدرس الأول، اكشف كل الكلمات، واجتز الاختبار (6 من 8) عشان يفتح اللي بعده.</p></div>
+  <div class="ld-stats" id="ldStats"></div><div class="voicebox" style="text-align:center;margin:-6px 0 16px"></div><div class="ld-grid" id="ldGrid"></div>
+ </section>
+ <section class="stage" id="top">
+  <div>
+   <div class="lab">● System Online</div>
+   <h2>Unser <span>Smart Home</span></h2>
+   <p>Das ist unser Haus. Jedes Zimmer ist anders.</p>
+   <p style="margin-top:12px">استكشف البيت في رحلة الزائر، أو اختار رحلة التعلم لدراسة مفردات الألماني داخل كل غرفة مع النطق والكويز.</p>
+   <p dir="ltr" style="margin-top:12px;text-align:left">Choose Visitor Journey to explore freely, or Learning Journey to study German room by room with vocabulary, pronunciation, and mini quizzes.</p>
+  </div>
+  <div>
+   <div id="stage" tabindex="0"><canvas id="cv" aria-label="مجسم ثلاثي الأبعاد للبيت الذكي"></canvas><img id="photo" alt="صورة الماكيت الأصلية" hidden><div id="tags"></div><div id="hud"><button id="tx" aria-label="Exit · خروج">✕<span class="tx"> Exit · خروج</span></button><div id="loc"></div><div id="joy"><div id="knob"></div></div><div id="quest"></div><div id="inv"></div><button id="menuBtn" aria-label="Word list · قائمة الكلمات"><i></i><i></i><i></i><b id="menuBadge">0</b></button><aside id="drawer"></aside><div id="gameBar"></div><button id="quizFab">🧠 Take the quiz · ابدأ الاختبار</button><div class="ov" id="wcard"></div><div class="ov" id="qz"></div><div id="learnhud"><div class="lh-title">GERMAN LEARNING JOURNEY</div><div class="lh-count"><span id="learnedCount">0</span> / <span id="totalWords">46</span> words</div><div class="lh-sub" id="learnhint">Enter the house to unlock vocabulary. Tap an object to learn its German word.</div><div id="learnbar"><i id="learnfill"></i></div></div><p id="th">Joystick / arrows = walk · drag = look · click the key, lock and objects · Esc = exit</p></div></div>
+   <div class="bar">
+    <button id="auto" aria-pressed="false" title="Auto-rotate · تدوير"><span class="ic">🔄</span><span class="tx"> Auto-rotate · تدوير</span></button><button id="reset" title="Reset · إعادة"><span class="ic">↺</span><span class="tx"> Reset · إعادة</span></button>
+    <button id="zo" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0.6" max="3" step="0.05" value="1" aria-label="Zoom"><button id="zi" aria-label="Zoom in">+</button>
+    <button id="tourb" title="Visitor tour · رحلة زائر"><span class="ic">🚶</span><span class="tx"> Visitor tour · رحلة زائر</span></button><button id="lbl" aria-pressed="true" title="Labels · الوسوم"><span class="ic">🏷️</span><span class="tx"> Labels · الوسوم</span></button><button id="pbtn" aria-pressed="false" title="Photo · الصورة" style="display:none"><span class="ic">🖼️</span></button><button id="qbtn" title="Quality · الجودة"><span class="ic" id="qic">💎</span><span class="tx" id="qtx"> Quality · الجودة</span></button>
+   </div>
+   <p class="hint" id="hint">Explore freely outside. Vocabulary stays hidden until you enter the house on the Visitor Journey. · استكشف الخارج، والمفردات تفتح بعد دخول البيت</p>
+   <div class="chips" id="chips"></div>
+  </div>
+ </section>
+
+ <section class="room" id="panel"></section>
+
+ <section id="rooms">
+  <div class="st"><h2>Unser <span>Haus</span></h2><p>Discover the rooms · اكتشف أقسام المنزل الذكي</p></div>
+  <div class="rg" id="rg"></div>
+ </section>
+ <div class="cta"><button onclick="startLearningMode()">🎓 Start Learning Journey ←</button></div>
+</main>
+<footer><p>Smart Home Graduation Project</p><p style="margin-top:6px">Designed with <span>♥</span> using HTML, CSS &amp; JavaScript</p></footer>
+<div id="vm"><button id="vx">✕ Close · إغلاق</button><div class="vbox"><canvas id="vcv"></canvas><div class="vt"><b id="vde"></b><span id="ven"></span><span id="var"></span><div class="vbtns"><button id="vsp">🔊 Pronunciation · النطق</button><button id="vsp2">🐢 Slow · أبطأ</button><button id="vzo" aria-label="Zoom out">−</button><button id="vz" aria-label="Zoom in">+</button></div><div class="voicebox"></div><div id="vex"></div><div class="vh2">Drag to rotate · scroll or +/− to zoom · tap outside or Esc to close · اسحب للف الجسم</div></div></div></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const MODEL_IMAGES=[];
+const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Das Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
+function en(d,a){return EA[a]||EN[d]||''}
+const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cv=$('cv');
+const MOB=(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||Math.min(screen.width,screen.height)<700);
+const SQ=(()=>{try{return localStorage.getItem('smh_q2')}catch(e){return null}})();
+const FORCED=(SQ==='smooth'||SQ==='hq')?SQ:(window.name==='smh_smooth'?'smooth':window.name==='smh_hq'?'hq':null);
+const MOBILE_VIEW=matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+let AUTO=!FORCED,LOW=FORCED==='smooth'||(!FORCED&&MOBILE_VIEW),DPRM=LOW?1.25:2;
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(!R){if(MODEL_IMAGES[0]){$('photo').src=MODEL_IMAGES[0];$('photo').hidden=false}$('hint').textContent='المتصفح مش داعم WebGL، فبعرض الصورة الأصلية.'}
+else{
+R.setPixelRatio(Math.min(devicePixelRatio,DPRM));R.setClearColor(0x000000,0);R.shadowMap.enabled=!LOW;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{R.shadowMap.needsUpdate=true});
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.rotation.order='YXZ';
+S.add(new THREE.HemisphereLight(0xdfefff,0x223344,LOW?1.1:.8));
+const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(11,20,2);sun.target.position.set(1,0,-4.25);S.add(sun.target);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.castShadow=!LOW;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:70});S.add(sun);
+const G=new THREE.Group();S.add(G);
+const WALLS=[],WM=[],ITEMS=[],rn=Math.random;let RM=0,tw=null,DOOR,CEIL,DP,KEY;
+const MC={},MK=['map','transparent','opacity','emissive','emissiveIntensity','side'];
+const mat=(c,o)=>{o=o||{};const key=o.map?null:[c,o.transparent?1:0,o.opacity,o.emissive,o.emissiveIntensity,o.metalness,o.roughness].join('|');if(key&&MC[key])return MC[key];
+let m;if(LOW){const q={color:c};MK.forEach(k=>{if(o[k]!==undefined)q[k]=o[k]});m=new THREE.MeshLambertMaterial(q)}else m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o));if(key)MC[key]=m;return m};
+function box(w,h,d,x,y,z,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;G.add(m);return m}
+const GR=.4,H=1.6,T=.14,GY=0x8d9096,MU=0xc9a43f,MU2=0xd6b86c,CR=0xe8dab0,BL=0xaab6bd,WD=0xa97c50,ST={metalness:.7,roughness:.35};
+function tex(w,h,fn,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=LOW?1:8;return t}
+const woodT=tex(512,512,(q,w,h)=>{for(let i=0;i<8;i++){const l=205+rn()*25|0;q.fillStyle='rgb('+l+','+(l-28)+','+(l-70)+')';q.fillRect(i*64,0,64,h);q.fillStyle='rgba(90,60,30,.35)';q.fillRect(i*64,0,3,h);for(let k=0;k<18;k++){q.fillStyle='rgba(120,80,40,.08)';q.fillRect(i*64+rn()*60,rn()*h,2,30+rn()*90)}}},3.2,4.3);
+const grassT=tex(512,512,(q,w,h)=>{q.fillStyle='#4d9a3d';q.fillRect(0,0,w,h);for(let i=0;i<9000;i++){q.fillStyle=rn()<.5?'#3f8a33':'#63b04c';q.fillRect(rn()*w,rn()*h,2,7)}},4,3);
+const asphT=tex(128,128,(q,w,h)=>{q.fillStyle='#32363c';q.fillRect(0,0,w,h);for(let i=0;i<900;i++){const l=40+rn()*30|0;q.fillStyle='rgb('+l+','+l+','+(l+4)+')';q.fillRect(rn()*w,rn()*h,2,2)}},2,2);
+const tileT=tex(128,128,(q,w,h)=>{q.fillStyle='#dfe5e8';q.fillRect(0,0,w,h);q.strokeStyle='#aab4ba';q.lineWidth=3;q.strokeRect(0,0,w,h);q.beginPath();q.moveTo(w/2,0);q.lineTo(w/2,h);q.moveTo(0,h/2);q.lineTo(w,h/2);q.stroke()},4,2.5);
+const solarT=tex(256,256,(q,w,h)=>{const g=q.createLinearGradient(0,0,w,h);g.addColorStop(0,'#16408a');g.addColorStop(1,'#0c2a63');q.fillStyle=g;q.fillRect(0,0,w,h);q.strokeStyle='#9fbfff';q.lineWidth=1.5;for(let i=0;i<=w;i+=64){q.beginPath();q.moveTo(i,0);q.lineTo(i,h);q.stroke();q.beginPath();q.moveTo(0,i);q.lineTo(w,i);q.stroke()}},1,1);
+function wall(x1,z1,x2,z2,cols){cols=cols||{};const w=Math.abs(x2-x1)||T,d=Math.abs(z2-z1)||T,f=k=>mat(cols[k]||GY);
+const m=new THREE.Mesh(new THREE.BoxGeometry(w,H,d),[f('+x'),f('-x'),mat(0xb5b7bb),f('-y'),f('+z'),f('-z')]);m.position.set((x1+x2)/2,GR+H/2,(z1+z2)/2);m.castShadow=m.receiveShadow=true;G.add(m);WM.push(m);WALLS.push([m.position.x-w/2,m.position.z-d/2,m.position.x+w/2,m.position.z+d/2])}
+const glow=(w,h,d,x,y,z,c)=>box(w,h,d,x,y,z,c,{emissive:c,emissiveIntensity:.8});
+function grp(x,z,ry,y){const g=new THREE.Group();g.position.set(x,y===undefined?.44:y,z);g.rotation.y=ry||0;G.add(g);return g}
+function lb(g,w,h,d,x,y,z,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+function lc(g,r,h,x,y,z,c,o){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=true;g.add(m);return m}
+function item(de,ar,fn){const n=G.children.length;fn();const og=new THREE.Group();G.children.slice(n).forEach(c=>og.add(c));G.add(og);
+const i=ITEMS.length;og.userData.item=i;const b=new THREE.Box3().setFromObject(og),el=document.createElement('div');el.className='tag'+(de==='Die Tür'?' door':'');el.innerHTML='<b>'+de+'</b><span>'+en(de,ar)+'</span><span>'+ar+'</span>';
+el.onpointerdown=e=>e.stopPropagation();el.onclick=()=>hit(i);$('tags').appendChild(el);
+ITEMS.push({de,ar,rm:RM,g:og,b,top:new THREE.Vector3((b.min.x+b.max.x)/2,b.max.y+.1,(b.min.z+b.max.z)/2),el,vis:false});return og}
+function win(x,y,z,w,h,ax){const q=ax==='z';box(q?w+.14:.05,h+.14,q?.05:w+.14,x,y,z,0xf2f2ee);
+box(q?w:.07,h,q?.07:w,x,y,z,0xcfe6f2,{transparent:true,opacity:.75,emissive:0xffe9b8,emissiveIntensity:.35,metalness:.3,roughness:.1});box(q?.03:.09,h,q?.09:.03,x,y,z,0xf2f2ee)}
+function sofa(x,z,ry,len){const g=grp(x,z,ry),c=0x9da1a6,inner=len-.36,n=len>1.5?2:1,w=(inner-(n-1)*.02)/n;lb(g,len,.38,.9,0,0,0,c,{roughness:.95});
+for(let i=0;i<n;i++)lb(g,w,.14,.72,-inner/2+w/2+i*(w+.02),.38,.09,0xaeb2b7,{roughness:.95});
+[-1,1].forEach(k=>lb(g,.18,.3,.9,k*(len/2-.09),.38,0,c,{roughness:.95}));
+lb(g,len,.45,.18,0,.38,-.36,c,{roughness:.95});(n===1?[0]:[-len/4,len/4]).forEach((px,i)=>lb(g,.4,.34,.12,px,.52,-.2,i?0x7b8794:0xe0d3b5))}
+const bedF=(x,z,r)=>{const g=grp(x,z,r);lb(g,1.75,.28,2.15,0,0,0,WD);lb(g,1.85,.8,.1,0,0,-1.1,WD)};
+const matr=(x,z,r)=>lb(grp(x,z,r),1.65,.2,2.05,0,.28,0,0xf4f1ea,{roughness:1});
+const blan=(x,z,r)=>lb(grp(x,z,r),1.67,.06,1.1,0,.48,.45,0x9a9792,{roughness:1});
+const pill=(x,z,r)=>{const g=grp(x,z,r);[-.4,.4].forEach(k=>lb(g,.6,.12,.38,k,.48,-.8,0xffffff,{roughness:1}))};
+const nt=(x,z)=>lb(grp(x,z,0),.45,.5,.4,0,0,0,WD);
+function lamp(x,z,y){const g=grp(x,z,0);lc(g,.04,.18,0,y,0,0xd8d8d8);lc(g,.12,.16,0,y+.18,0,0xffe0a0,{emissive:0xffd68a,emissiveIntensity:.9})}
+function wardrobe(x,z,ry,w){const g=grp(x,z,ry);lb(g,w,1.55,.6,0,0,0,WD);lb(g,.015,1.5,.02,0,.03,.31,0x5a3f26);[-.07,.07].forEach(k=>lb(g,.02,.28,.03,k,.65,.32,0xd0d0d0,ST))}
+function chair(x,z,ry,c){const g=grp(x,z,ry);c=c||0x9a8f84;lb(g,.4,.05,.4,0,.43,0,c);[-1,1].forEach(a=>[-1,1].forEach(b=>lb(g,.04,.43,.04,a*.16,0,b*.16,0x6b5a48)));lb(g,.4,.4,.04,0,.48,-.18,c)}
+function bush(x,z,s){const m=new THREE.Mesh(new THREE.SphereGeometry(.3*s,12,12),mat(0x2f7d32,{roughness:1}));m.position.set(x,.46+.2*s,z);m.castShadow=true;G.add(m)}
+function gcar(x,z){const g=grp(x,z,0,.43),B={metalness:.65,roughness:.22},K=0x0d0d10;
+lb(g,1.2,.5,2.35,0,.22,0,K,B);lb(g,1.14,.5,1.55,0,.72,-.12,K,B);lb(g,1.16,.05,1.6,0,1.22,-.12,K,B);lb(g,1.16,.3,1.3,0,.82,-.1,0x1c2833,{metalness:.6,roughness:.12});lb(g,.55,.22,.05,0,.45,1.19,0x222226);
+const sp=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.1,18),mat(0x111111));sp.rotation.x=Math.PI/2;sp.position.set(0,.72,-1.24);g.add(sp);
+[-1,1].forEach(k=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,14),mat(0xffffff,{emissive:0xffffff,emissiveIntensity:.8}));h.rotation.x=Math.PI/2;h.position.set(k*.42,.6,1.19);g.add(h);
+lb(g,.14,.18,.03,k*.5,.52,-1.19,0xff2a2a,{emissive:0xff2a2a,emissiveIntensity:.8});lb(g,.12,.1,.08,k*.66,.85,.55,K);
+[.8,-.75].forEach(zz=>{lb(g,.1,.12,.75,k*.64,.5,zz,K);const w=lc(g,.27,.2,k*.62,0,zz,0x111111);w.rotation.z=Math.PI/2;w.position.y=.27;const r=lc(g,.14,.21,k*.62,0,zz,0xbfc3c8,ST);r.rotation.z=Math.PI/2;r.position.y=.27})})}
+// ---------- base, floors, walls ----------
+box(10,.4,16.5,1,.2,-4.25,0x16181c);
+box(9,.04,12,1,.42,-6,0xffffff,{map:woodT,roughness:.5});
+box(3.5,.02,4.5,3.75,.44,-9.75,0xcfc3ad,{roughness:1});box(3.5,.02,2.5,3.75,.44,-6.25,0xffffff,{map:tileT,roughness:.3});box(3.5,.02,5,3.75,.44,-2.5,0xcfc3ad,{roughness:1});
+wall(-3.5,-12,2,-12,{'+z':GY});wall(2,-12,5.5,-12,{'+z':CR});wall(-3.5,-12,-3.5,0);wall(5.5,-12,5.5,0,{'+x':MU2,'-x':CR});
+wall(-3.5,0,-.1,0,{'+z':MU});wall(.9,0,2,0,{'+z':MU});wall(2,0,5.5,0,{'+z':MU,'-z':CR});
+[[-12,-10.5],[-9.7,-6.5],[-5.7,-1.8],[-1,0]].forEach(a=>wall(2,a[0],2,a[1],{'+x':CR,'-x':GY}));
+wall(2,-7.5,5.5,-7.5,{'+z':BL,'-z':CR});wall(2,-5,5.5,-5,{'-z':BL,'+z':CR});
+CEIL=box(9,.05,12,1,2.03,-6,0xe8e4dc);CEIL.visible=false;CEIL.castShadow=false;CEIL.raycast=()=>{};
+win(-2.3,1.35,.095,1.2,.7,'z');win(-2.3,1.35,-.095,1.2,.7,'z');win(5.595,1.35,-10,1,.7,'x');win(5.405,1.35,-10,1,.7,'x');win(5.595,1.35,-1.2,1,.7,'x');win(5.405,1.35,-1.2,1,.7,'x');win(-3.595,1.35,-.8,1,.7,'x');win(-3.405,1.35,-.8,1,.7,'x');
+box(.5,.35,.04,-1.6,1.2,.09,0x1c6b3a);glow(.04,.04,.04,-1.75,1.3,.115,0x33ff66);glow(.04,.04,.04,-1.65,1.3,.115,0xff3b3b);box(.22,.18,.05,-1.45,1.12,.11,0x2a6fd6);
+// kitchen (small, back-left) + bar partition beside the fridge
+box(4.5,.85,.6,-.75,.825,-11.63,0xe9e1d3);box(4.6,.05,.65,-.75,1.275,-11.63,0xd8d4cc,{roughness:.3});
+for(let i=1;i<6;i++)box(.015,.8,.01,-3+i*.75,.45,-11.32,0x8a8070);
+// Upper cabinet removed to uncover the sink area.
+box(3.2,1,.14,-1.9,.9,-9.9,GY);box(3.3,.05,.4,-1.9,1.425,-9.9,0xb08a5f);
+// ---------- items (name appears above, click = 3D) ----------
+RM=0;
+item('Die Straße','الطريق',()=>{box(1,.03,4,.3,.415,2,0xffffff,{map:asphT});[.8,2,3.2].forEach(z=>box(.1,.01,.6,.3,.43,z,0xf2f2f2))});
+item('Der Garten','الحديقة',()=>{box(.8,.06,4,-.6,.43,2,0xffffff,{map:grassT,roughness:1});box(5.2,.06,4,3.4,.43,2,0xffffff,{map:grassT,roughness:1})});
+item('Die Pflanze','النبات',()=>{bush(2,1.2,1);bush(4.6,1.1,1.2);bush(5.3,2.6,.9);bush(2.8,3.2,.8)});
+item('Die Garage','الجراج',()=>{box(3,.03,4,-2.5,.415,2,0xffffff,{map:asphT});[[-3.8,.6],[-1.2,.6],[-3.8,3.6],[-1.2,3.6]].forEach(a=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.9,10),mat(0xb07a4f,{metalness:.6,roughness:.4}));c.position.set(a[0],GR+.95,a[1]);c.castShadow=true;G.add(c)})});
+item('Das Solarpanel','لوح شمسي',()=>{const P=grp(-2.5,2.1,0,2.35);P.rotation.x=.1;const wm=mat(0xdde3ea),m=new THREE.Mesh(new THREE.BoxGeometry(3,.08,3.2),[wm,wm,mat(0xffffff,{map:solarT,roughness:.25,metalness:.5}),wm,wm,wm]);m.castShadow=true;P.add(m);
+[[3.1,.1,.06,0,1.6],[3.1,.1,.06,0,-1.6],[.06,.1,3.2,1.5,0],[.06,.1,3.2,-1.5,0]].forEach(a=>{const f=new THREE.Mesh(new THREE.BoxGeometry(a[0],a[1],a[2]),mat(0xc9ced4,ST));f.position.set(a[3],0,a[4]);P.add(f)})});
+item('Das Auto','سيارة مرسيدس G-Class سوداء',()=>gcar(-2.5,2.1));
+item('Der Eingang','مدخل المنزل',()=>{box(1.3,.04,.6,.4,.45,.4,0x3a3a3a);box(.08,1.5,.12,-.14,1.2,0,0xf2f2ee);box(.08,1.5,.12,.94,1.2,0,0xf2f2ee);box(1.2,.08,.14,.4,1.95,0,0xf2f2ee)});
+DOOR=item('Die Tür','اضغط هنا ← رحلة زائر 🚶',()=>{DP=new THREE.Group();DP.position.set(-.08,0,0);G.add(DP);const d=new THREE.Mesh(new THREE.BoxGeometry(.96,1.4,.06),mat(0x6b4a2f));d.position.set(.48,1.1,0);d.castShadow=true;DP.add(d);const hd=new THREE.Mesh(new THREE.SphereGeometry(.03,10,10),mat(0xd4af37,{metalness:.9}));hd.position.set(.85,1.1,.05);DP.add(hd)});
+item('Das Schloss','القفل',()=>{box(.07,.16,.03,.8,1.1,.05,0xd4af37,{metalness:.9,roughness:.3});box(.03,.03,.12,.78,1.1,.1,0xd4af37,{metalness:.9,roughness:.3})});
+item('Die Klingel','الجرس',()=>{box(.1,.16,.04,1.15,1.25,.09,0xdddddd);box(.04,.04,.03,1.15,1.25,.12,0xffd23f)});
+box(.2,.3,.03,1.55,1.2,.09,WD);KEY=item('Der Schlüssel','المفتاح',()=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.04,.012,8,16),mat(0xd4af37,{metalness:.9,roughness:.3}));r.position.set(1.55,1.28,.12);G.add(r);box(.015,.1,.01,1.55,1.18,.12,0xd4af37,{metalness:.9,roughness:.3})});
+item('Die Kamera','كاميرا المراقبة',()=>{box(.1,.1,.26,-.3,1.85,.22,0xf4f4f4);box(.04,.04,.14,-.3,1.95,.1,0x888888);box(.06,.06,.03,-.3,1.85,.36,0x111111);glow(.02,.02,.02,-.3,1.88,.37,0xff3b3b)});
+item('Das Tor','البوابة',()=>{[-.22,.82].forEach(x=>box(.1,1,.1,x,.94,3.85,0xf2f2ee));[.7,1,1.3].forEach(y=>box(1.0,.05,.04,.3,y,3.85,0xf2f2ee))});
+function fence(x1,z1,x2,z2){const L=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(L/1.1)),dx=(x2-x1)/n,dz=(z2-z1)/n,W=0xf2f2ee,a=Math.atan2(-(z2-z1),x2-x1);
+for(let k=0;k<=n;k++)box(.1,1,.1,x1+dx*k,.94,z1+dz*k,W);[.7,1,1.3].forEach(y=>{const m=box(L,.05,.04,(x1+x2)/2,y,(z1+z2)/2,W);m.rotation.y=a})}
+fence(-3.9,3.85,-.22,3.85);fence(.82,3.85,5.9,3.85);fence(-3.9,3.85,-3.9,.05);fence(5.9,3.85,5.9,.05);fence(-3.9,.05,-3.5,.05);fence(5.5,.05,5.9,.05);
+[[-.9,.6],[.9,.6],[-.9,3.6],[.9,3.6]].forEach(a=>item('Das Licht','إنارة الحديقة',()=>{const g=grp(a[0],a[1],0,.46);lc(g,.025,.18,0,0,0,0x333333);const m=new THREE.Mesh(new THREE.SphereGeometry(.09,12,12),new THREE.MeshBasicMaterial({color:0xffe2a0}));m.position.set(0,.24,0);g.add(m)}));
+item('Der Sensor','حساس الضوء LDR',()=>{box(.06,.12,.12,5.6,1.75,-9,0xdddddd);glow(.03,.05,.05,5.64,1.75,-9,0xff9a2a)});
+// living room (biggest): TV on left wall, sofa in the middle facing it, dining inside the living area
+RM=1;
+item('Der Fernseher','التلفاز',()=>{const g=grp(-3.2,-3,Math.PI/2);lb(g,1.5,.45,.4,0,0,0,0x6b4a2f);lb(g,.4,.04,.2,0,.45,0,0x222222);lb(g,1.2,.7,.05,0,.49,0,0x0b0c0e);lb(g,1.15,.65,.01,0,.52,.03,0x10202e,{emissive:0x1b3a52,emissiveIntensity:.5})});
+item('Das Sofa','الكنبة',()=>sofa(-.4,-3,-Math.PI/2,2.6));
+item('Der Sessel','الكرسي المفرد',()=>sofa(-1.9,-1,Math.PI,.95));
+item('Der Teppich','السجادة',()=>lb(grp(-1.9,-3,0),2.2,.01,2.8,0,0,0,0xcbbd9f,{roughness:1}));
+item('Der Tisch','طاولة الصالة',()=>lb(grp(-1.9,-3,0),.7,.35,1.1,0,.01,0,0xa27c55));
+item('Die Fernbedienung','الريموت',()=>lb(grp(-1.9,-3.2,0),.06,.02,.18,0,.36,0,0x111111));
+item('Die Lampe','الأباجورة',()=>{const g=grp(1.6,-5.2,0);lc(g,.12,.03,0,0,0,0x333333);lc(g,.015,1.4,0,.03,0,0x333333);lc(g,.18,.3,0,1.3,0,0xffe8b0,{emissive:0xffd68a,emissiveIntensity:.8})});
+item('Die Pflanze','النبات',()=>{const g=grp(-3.1,-.45,0);lc(g,.14,.25,0,0,0,0xb5651d);const m=new THREE.Mesh(new THREE.SphereGeometry(.28,12,12),mat(0x2f7d32,{roughness:1}));m.position.set(0,.55,0);g.add(m)});
+item('Das Fenster','النافذة',()=>{win(-3.595,1.35,-6.5,1,.7,'x');win(-3.405,1.35,-6.5,1,.7,'x')});
+item('Die Klimaanlage','المكيف',()=>{box(.2,.28,.95,-3.33,1.55,-5,0xf4f4f4);box(.04,.05,.8,-3.22,1.45,-5,0xcfd3d8);glow(.03,.03,.03,-3.22,1.62,-4.6,0x33ff66)});
+item('Der Sensor','حساس الحركة PIR',()=>{box(.1,.2,.2,-3.38,1.7,-8,0xf4f4f4);const d=new THREE.Mesh(new THREE.SphereGeometry(.08,12,12),mat(0xffffff,{transparent:true,opacity:.8}));d.position.set(-3.3,1.7,-8);G.add(d)});
+// kitchen (small, at the back)
+RM=2;
+item('Der Kühlschrank','الثلاجة',()=>{const g=grp(-3.08,-10.8,Math.PI/2);lb(g,.7,1.55,.7,0,0,0,0xb9bec4,ST);lb(g,.7,.02,.01,0,.5,.36,0x333333);[.7,1.1].forEach(y=>lb(g,.03,.4,.03,.25,y,.38,0x888888,ST))});
+item('Der Herd','الموقد',()=>{box(.6,.02,.5,-.5,1.31,-11.63,0x15171a);[[-.65,-11.75],[-.35,-11.75],[-.65,-11.52],[-.35,-11.52]].forEach(a=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.02,14),mat(0x333333));c.position.set(a[0],1.33,a[1]);G.add(c)});box(.7,.12,.45,-.5,1.78,-11.68,0xb9bec4,ST);box(.25,.25,.25,-.5,1.95,-11.76,0xb9bec4,ST)});
+item('Die Spüle','الحوض',()=>{box(.7,.03,.45,-2,1.3,-11.63,0xb9bec4,ST);box(.03,.2,.03,-2,1.4,-11.8,0xc0c4c8,ST);box(.03,.03,.12,-2,1.5,-11.74,0xc0c4c8,ST)});
+item('Die Kaffeemaschine','ماكينة القهوة',()=>{box(.22,.32,.28,-1.2,1.46,-11.72,0x1d1f23);box(.12,.02,.1,-1.2,1.32,-11.55,0xdddddd)});
+item('Die Mikrowelle','الميكروويف',()=>{box(.5,.3,.38,1,1.45,-11.72,0xd0d3d6,ST);box(.34,.22,.02,.95,1.45,-11.52,0x111820)});
+item('Der Esstisch','سفرة الطعام',()=>{const g=grp(-1,-8.2,0);lb(g,1.5,.06,.9,0,.72,0,0xb08a5f);[-1,1].forEach(a=>[-1,1].forEach(b=>lb(g,.06,.72,.06,a*.68,0,b*.38,0x8a6a45)))});
+[[-1.75,-8.2,Math.PI/2],[-.25,-8.2,-Math.PI/2],[-1,-8.95,0],[-1,-7.45,Math.PI]].forEach(a=>item('Der Stuhl','الكرسي',()=>chair(a[0],a[1],a[2])));
+item('Der Teller','الطبق',()=>lc(grp(-1.25,-8.2,0),.15,.015,0,.78,0,0xf5f5f5));
+item('Die Tasse','الفنجان',()=>{const g=grp(-.75,-8.35,0);lc(g,.05,.09,0,.78,0,0xe8e8e8);lb(g,.03,.02,.03,.06,.82,0,0xe8e8e8)});
+item('Das Glas','الكأس',()=>lc(grp(-.75,-8.05,0),.04,.12,0,.78,0,0xcfe6f2,{transparent:true,opacity:.5}));
+item('Der Sensor','حساس اللهب والصفارة',()=>{box(.14,.14,.04,-1,1.6,-11.88,0x1f4fbf);glow(.05,.05,.05,-1,1.6,-11.84,0xff3b3b);const b=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.06,14),mat(0x111111));b.rotation.x=Math.PI/2;b.position.set(-1.45,1.6,-11.9);G.add(b)});
+// bedroom (back right)
+RM=3;
+item('Das Bett','السرير',()=>bedF(4,-10.85,0));item('Die Matratze','المرتبة',()=>matr(4,-10.85,0));item('Die Decke','البطانية',()=>blan(4,-10.85,0));item('Das Kissen','المخدة',()=>pill(4,-10.85,0));
+item('Die Kleidung','الملابس',()=>{const g=grp(4.3,-10.3,0);lb(g,.4,.05,.3,0,.54,0,0x3b6ea5);lb(g,.38,.05,.28,0,.59,0,0x8c2f39);lb(g,.36,.05,.26,0,.64,0,0xe8e0d0)});
+[[5.15,-11.6],[2.4,-11.6]].forEach(a=>item('Der Nachttisch','الكومودينو',()=>nt(a[0],a[1])));
+item('Die Nachttischlampe','أباجورة السرير',()=>lamp(5.15,-11.6,.5));
+item('Der Wecker','المنبه',()=>{const g=grp(2.4,-11.6,0);lb(g,.14,.1,.06,0,.5,0,0x222222);lb(g,.1,.06,.01,0,.52,.04,0x66ffcc,{emissive:0x66ffcc,emissiveIntensity:.8})});
+item('Der Schrank','الدولاب',()=>wardrobe(2.4,-8.3,Math.PI/2,1.2));
+item('Der Vorhang','الستارة',()=>{const g=grp(5.38,-10,0);lb(g,.06,1.35,.3,0,.05,-.66,0xcdbfa3);lb(g,.06,1.35,.3,0,.05,.66,0xcdbfa3)});
+item('Das Bett','السرير (الغرفة الأمامية)',()=>{bedF(4.3,-3.6,-Math.PI/2);matr(4.3,-3.6,-Math.PI/2);blan(4.3,-3.6,-Math.PI/2);pill(4.3,-3.6,-Math.PI/2)});
+[[5.15,-2.4],[5.15,-4.8]].forEach(a=>item('Der Nachttisch','الكومودينو',()=>nt(a[0],a[1])));
+item('Der Schrank','الدولاب',()=>wardrobe(2.4,-.6,Math.PI/2,.9));
+// bathroom
+RM=4;
+item('Die Badewanne','البانيو',()=>lb(grp(4.3,-7.05,0),1.7,.5,.75,0,0,0,0xffffff,{roughness:.2}));
+item('Das Wasser','الماء',()=>lb(grp(4.3,-7.05,0),1.5,.02,.55,0,.5,0,0x6ec6ff,{transparent:true,opacity:.7,emissive:0x2a6fb0,emissiveIntensity:.3}));
+item('Die Dusche','الدش',()=>{const g=grp(4.3,-7.38,0);lc(g,.012,.85,0,.5,0,0xc0c4c8,ST);lc(g,.07,.02,0,1.33,.12,0xc0c4c8,ST)});
+item('Das Waschbecken','حوض الغسيل',()=>{const g=grp(2.9,-7.2,0);lb(g,.7,.75,.45,0,0,0,0xe9e1d3);lb(g,.74,.04,.5,0,.75,0,0xd8d4cc);lb(g,.4,.02,.3,0,.79,0,0xffffff,{roughness:.2})});
+item('Der Wasserhahn','الحنفية',()=>{const g=grp(2.9,-7.2,0);lc(g,.015,.15,0,.79,-.12,0xc0c4c8,{metalness:.9,roughness:.2});lb(g,.015,.015,.1,0,.93,-.07,0xc0c4c8,{metalness:.9,roughness:.2})});
+item('Der Spiegel','المرآة',()=>lb(grp(2.9,-7.2,0),.55,.65,.02,0,.85,-.22,0xcfe3ee,{metalness:.8,roughness:.1}));
+item('Die Seife','الصابون',()=>lb(grp(3.15,-7.1,0),.1,.04,.07,0,.79,0,0xffd1dc));
+item('Die Toilette','المرحاض',()=>{const g=grp(5.1,-5.7,-Math.PI/2),o={roughness:.2};lb(g,.36,.36,.5,0,0,.05,0xfdfdfd,o);lb(g,.38,.42,.18,0,0,-.24,0xfdfdfd,o);lb(g,.34,.03,.42,0,.36,.07,0xeeeeee,o)});
+item('Das Handtuch','المنشفة',()=>{const g=grp(2.13,-6.9,0);lb(g,.03,.03,.5,0,1.5,0,0xc0c4c8,ST);lb(g,.03,.5,.4,0,1,0,0x5aa0d8,{roughness:1})});
+item('Der Ventilator','الشفاط',()=>{const g=grp(5.41,-6.2,0);lb(g,.04,.28,.28,0,1.2,0,0xf4f4f4);lb(g,.05,.2,.2,-.01,1.24,0,0x333333)});
+// study corner in the front bedroom: desk with laptop beside the bed
+RM=5;
+item('Der Schreibtisch','المكتب',()=>{const g=grp(5.1,-1.2,0);lb(g,.7,.05,1.6,0,.7,0,0xb08a5f);[-1,1].forEach(a=>[-1,1].forEach(b=>lb(g,.05,.7,.05,a*.3,0,b*.75,0x6b4a2f)))});
+item('Der Computer','اللابتوب',()=>{const g=grp(5.1,-1.5,-Math.PI/2);lb(g,.32,.02,.22,0,.75,0,0x9aa0a6,ST);const s=new THREE.Mesh(new THREE.BoxGeometry(.32,.21,.01),mat(0x10202e,{emissive:0x1b4a7a,emissiveIntensity:.6}));s.position.set(0,.88,-.1);s.rotation.x=-.2;g.add(s)});
+item('Das Buch','الكتاب',()=>{const g=grp(5.1,-1.85,0);lb(g,.2,.04,.28,0,.75,0,0x8c2f39);lb(g,.19,.04,.27,0,.79,0,0x2f5d8c);lb(g,.18,.04,.26,0,.83,0,0x3d7a4a)});
+item('Das Notizbuch','دفتر الملاحظات',()=>lb(grp(5.25,-1.05,0),.14,.015,.2,0,.75,0,0xf2d46b));
+item('Die Tastatur','الكيبورد',()=>lb(grp(5,-.8,0),.14,.015,.4,0,.75,0,0x222226));
+item('Die Maus','الماوس',()=>lb(grp(5,-.5,0),.06,.03,.1,0,.75,0,0x222226));
+item('Der Stuhl','الكرسي',()=>chair(4.45,-1.2,Math.PI/2,0x2b2d33));
+item('Der Drucker','الطابعة',()=>{const g=grp(3.4,-.25,0);lb(g,.5,.5,.4,0,0,0,WD);lb(g,.4,.15,.3,0,.5,0,0xe8e8e8);lb(g,.3,.02,.2,0,.65,.05,0xffffff)});
+// room lights (index order: living, kitchen, dining, bed1, bath, bed2)
+const LP=[[-1.2,-3.5,0xffe2b0],[-1,-10.8,0xfff0d8],[-1,-8.2,0xfff0d8],[3.7,-9.8,0xffd9a0],[3.7,-6.2,0xcfe8ff],[3.7,-2.8,0xffd9a0]],NPL=LOW?0:(MOB?3:6),PL=[];
+LP.slice(0,NPL).forEach(a=>{const l=new THREE.PointLight(a[2],.9,5);l.position.set(a[0],1.5,a[1]);G.add(l);PL.push(l)});
+function relight(fx,fz){if(!MOB||LOW)return;LP.map((a,i)=>[Math.hypot(a[0]-fx,a[1]-fz),i]).sort((a,b)=>a[0]-b[0]).slice(0,NPL).forEach((n,k)=>{const a=LP[n[1]];PL[k].position.set(a[0],1.5,a[1]);PL[k].color.setHex(a[2]);PL[k].updateMatrixWorld(true)})}
+relight(1,-4.25);
+// project name tags (overview)
+const L=new THREE.Group();G.add(L);
+function tag(t,x,y,z,ty){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');
+q.fillStyle='rgba(7,11,18,.88)';q.strokeStyle='#22e5ff';q.lineWidth=4;q.beginPath();q.rect(6,6,500,84);q.fill();q.stroke();
+q.fillStyle='#e6f1fa';q.font='bold 34px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(t,256,50);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));
+sp.scale.set(2.7,.5,1);sp.position.set(x,y,z);sp.renderOrder=9;L.add(sp);
+L.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y-.25,z),new THREE.Vector3(x,ty,z)]),new THREE.LineBasicMaterial({color:0x22e5ff})))}
+tag('Sensor: Bewegung',-3.4,3.3,-8,1.8);tag('Sensor: Feuer',-1,3.3,-11.8,1.7);tag('Sensor: Licht',5.6,3.3,-9,1.85);tag('Solar: Sonne',-2.5,3.5,2.1,2.45);
+const nc=document.createElement('canvas');nc.width=512;nc.height=96;const nq=nc.getContext('2d');
+nq.fillStyle='#d9b878';nq.fillRect(0,0,512,96);nq.fillStyle='#2a1f0c';nq.font='bold 32px sans-serif';nq.textAlign='center';nq.textBaseline='middle';nq.fillText('SMART HOME - SUSTAINABLE LIVING',256,50);
+const np=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(nc)}));np.rotation.x=-Math.PI/2;
+// collisions for the visitor tour
+const COL=WALLS.slice();COL.push([-3.3,-11.95,1.55,-11.3],[-3.5,-9.97,-.3,-9.83],[-3.95,3.8,-.17,3.9],[.77,3.8,5.95,3.9],[-3.95,0,-3.85,3.9],[5.85,0,5.95,3.9],[-3.95,0,-3.5,.1],[5.5,0,5.95,.1]);
+ITEMS.forEach(it=>{const b=it.b;if(b.min.y<.9&&b.max.y-b.min.y>.3&&it.de!=='Der Eingang'&&it.de!=='Die Tür')COL.push([b.min.x,b.min.z,b.max.x,b.max.z])});
+S.updateMatrixWorld(true);S.autoUpdate=false;
+let SG='',FR=0,PR=Math.min(devicePixelRatio,DPRM),PRMAX=PR,ft=[],lt=performance.now();
+let slow=0,warm=performance.now()+8000;
+function adapt(){const n=performance.now(),d=n-lt;lt=n;if(d>250||n<warm)return;ft.push(d);if(ft.length>=90){const a=ft.reduce((x,y)=>x+y,0)/ft.length,FL=MOB?.85:.7;ft=[];
+if(a>40&&PR>FL){PR=Math.max(FL,PR*.88);R.setPixelRatio(PR);size();slow=0;qres()}
+else if(a<24&&PR<PRMAX){PR=Math.min(PRMAX,PR*1.12);R.setPixelRatio(PR);size();slow=0;qres()}
+else if(a>45&&PR<=FL*1.02&&AUTO&&!LOW){if(++slow>=3){applyQualityMode('smooth',true);slow=-99}}else slow=0}}
+function qres(){const p=Math.round(PR/Math.min(devicePixelRatio,DPRM)*100);$('qic').innerHTML=(LOW?'🐇':'💎')+'<small>'+(LOW?'smooth':p+'%')+'</small>'}
+// ---------- camera, orbit controls ----------
+const TG=new THREE.Vector3(1,.9,-4.25);let az=-.7,pol=1,zoom=1,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=false,lx=0,ly=0,mv=0;
+function cam(){const d=31/zoom*Math.max(1,.95/Math.max(C.aspect,.4));C.position.set(TG.x+d*Math.sin(pol)*Math.sin(az),TG.y+d*Math.cos(pol),TG.z+d*Math.sin(pol)*Math.cos(az));C.lookAt(TG)}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();
+// ---------- visitor tour ----------
+let hasKey=false,doorOpen=false;const DCOL=[-.1,-.07,.9,.07];
+// Storage wrapper: use localStorage normally, and sessionStorage as a same-tab fallback.
+// Unlike the previous silent catches, failed writes are detected and reported.
+const STORAGE_WARN_KEY='smh_storage_warning_seen';
+function storageGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}}
+function storageSet(k,v){let saved=false;try{localStorage.setItem(k,String(v));saved=localStorage.getItem(k)===String(v)}catch(e){}if(!saved){try{sessionStorage.setItem(k,String(v));saved=sessionStorage.getItem(k)===String(v)}catch(e){}}if(!saved)console.warn('Smart Home progress could not be saved:',k);if(saved&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();return saved}
+function storageRemove(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}}
+const VISITOR_KEY='smh_visitor_progress';
+function loadVisitorProgress(){try{const v=JSON.parse(storageGet(VISITOR_KEY)||'{}');return{hasKey:!!v.hasKey,doorOpen:!!v.doorOpen}}catch(e){return{hasKey:false,doorOpen:false}}}
+function saveVisitorProgress(){storageSet(VISITOR_KEY,JSON.stringify({hasKey,doorOpen}));}
+function restoreVisitorProgress(){const v=loadVisitorProgress();hasKey=v.hasKey;doorOpen=v.doorOpen;if(hasKey){KEY.visible=false;$('inv').textContent='🔑';$('quest').textContent='🔑 You found the key! · لقيت المفتاح'}if(doorOpen){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=1.75;$('inv').textContent='';$('quest').textContent='✅ Door already unlocked · الباب مفتوح بالفعل';doorTxt('الباب مفتوح ✅','Door open ✅')}else if(hasKey){$('quest').textContent='🔑 You found the key! Now open the door · لقيت المفتاح، افتح الباب'}}
+const learnedWords=new Set();const store={get(k){return storageGet(k)},set(k,v){return storageSet(k,v)}};let _completed=[],_stars={};try{_completed=JSON.parse(store.get('smh_completed_lessons')||'[]')}catch(e){}try{_stars=JSON.parse(store.get('smh_stars')||'{}')}catch(e){}const completedLessons=new Set(_completed);const STARS=_stars&&typeof _stars==='object'?_stars:{};let XP=+store.get('smh_xp')||0;const revealed={};try{const rv=JSON.parse(store.get('smh_revealed')||'{}');for(const k in rv){revealed[k]=new Set(rv[k]);rv[k].forEach(w=>learnedWords.add(w))}}catch(e){}
+function saveRevealed(){const o={};for(const k in revealed)o[k]=[...revealed[k]];store.set('smh_revealed',JSON.stringify(o));store.set('smh_save_version','3')}
+function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress()}
+window.addEventListener('pagehide',flushProgress);window.addEventListener('beforeunload',flushProgress);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});let LB=null,learnSet=new Set();let learningUnlocked=false;let journeyMode='';const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
+function updateLearningHUD(){const n=learnedWords.size,total=new Set(ROOMS.flatMap(r=>r.w.map(w=>w[0]))).size;$('learnedCount').textContent=n;$('totalWords').textContent=total;$('learnfill').style.width=(n/total*100)+'%'}
+function unlockLearning(){if(learningUnlocked)return;learningUnlocked=true;$('learnhud').classList.add('on');$('learnhint').textContent='Vocabulary unlocked! Tap objects to learn meaning, hear pronunciation, and collect words.';$('quest').textContent='🎓 Learning unlocked! Explore objects, listen, and collect German words.';toast('🎓 Vocabulary unlocked! · بدأ التعلم داخل البيت');}
+function roomAt(x,z){if(z>0)return'Garden & entrance | الحديقة والمدخل';if(x<2)return z<-9.9?'Kitchen | المطبخ':'Living & dining | الصالة والسفرة';return z>-5?'Front bedroom & desk | غرفة النوم الأمامية':z>-7.5?'Bathroom | الحمام':'Back bedroom | غرفة النوم الخلفية'}
+function doorTxt(a,e){const el=ITEMS[DOOR.userData.item].el;el.lastChild.textContent=a;el.children[1].textContent=e}
+function resetQuest(){hasKey=false;doorOpen=false;DP.rotation.y=0;KEY.visible=true;if(!COL.includes(DCOL))COL.push(DCOL);$('inv').textContent='';$('quest').textContent='';doorTxt('🔒 مقفول — محتاج المفتاح','🔒 Locked — you need the key')}
+function clearQuest(){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=0;KEY.visible=true;$('quest').textContent='';$('inv').textContent='';doorTxt('اضغط هنا ← رحلة زائر 🚶','Click to start the visitor tour 🚶')}
+function tourStart(){journeyMode='visitor';document.body.classList.add('visitor-mode');document.body.classList.remove('learning-mode');TOUR.on=true;learningUnlocked=false;$('learnhud').classList.remove('on');TOUR.x=.4;TOUR.z=1.2;TOUR.yaw=0;TOUR.pit=0;TOUR.r='';window.toast&&toast('🚶 Visitor tour · Walk with joystick/arrows, drag to look · Esc exits');C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';resetQuest();restoreVisitorProgress()}
+function tourEnd(){if(journeyMode==='learning'&&TOUR.on){exitLesson();return}TOUR.on=false;TOUR.jx=TOUR.jy=0;C.fov=35;C.updateProjectionMatrix();stage.classList.remove('tour');$('hud').style.display='none';clearQuest();CEIL.visible=false;document.body.style.overflow='';document.body.classList.remove('visitor-mode','learning-mode');if(journeyMode==='learning'){$('learnDash').hidden=false;$('modeSelect').hidden=true;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show')}}
+function startVisitorMode(){document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');journeyMode='visitor';$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');tourStart()}
+function startLearningMode(){journeyMode='learning';document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');$('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');renderLessonCards();$('learnDash').hidden=false}
+function renderLessonCards(){
+ $('ldStats').innerHTML=`<span>⭐ XP: <b>${XP}</b></span><span>🏅 Lessons: <b>${completedLessons.size} / ${ROOMS.length}</b></span><button class="rst" onclick="resetProgress()">↺ Reset progress · مسح التقدم</button>`;
+ $('ldGrid').innerHTML=ROOMS.map((r,i)=>{const un=i===0||completedLessons.has(i-1),dn=completedLessons.has(i),st=STARS[i]||0;return `<button class="ld-card ${un?'':'locked'} ${dn?'done':''}" style="--c:${r.c}" ${un?`onclick="startLesson(${i})"`:'disabled'}><div class="icon">${un?r.ic:'🔒'}</div><h3>Lesson ${i+1} · ${r.de}</h3><p>${r.ar}</p><div class="meta">${dn?'✅ Passed '+'⭐'.repeat(st):un?`${r.w.length} words · pass the quiz ${PASS}/${QN}`:'🔒 Pass Lesson '+i+' quiz first · اجتز اختبار الدرس '+i}</div></button>`}).join('')}
+function backToModes(){if(TOUR.on)tourEnd();journeyMode='';$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show')}
+let LSN=-1,curW=0,rstArm=0;
+const LSTART=[[.4,2.4,0],[1,-1,1],[.3,-8.6,.3],[3.6,-8.6,-.2],[2.9,-5.6,-.77],[3.4,-1.5,-1.75]];
+const LBOUNDS=[[-5.7,5.7,.3,4.2],[-3.3,1.8,-9.7,-.25],[-3.3,1.8,-11.8,-6],[2.3,5.2,-11.8,-7.7],[2.3,5.2,-7.3,-5.2],[2.3,5.2,-4.8,-.25]];
+const QN=8,PASS=6;
+let Q={i:0,list:[],idx:0,score:0,streak:0,miss:[],ans:false,cur:null};
+const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
+function resetProgress(){if(Date.now()-rstArm>3000){rstArm=Date.now();toast('Tap again to confirm reset · اضغط تاني للتأكيد');return}completedLessons.clear();for(const k in STARS)delete STARS[k];XP=0;for(const k in revealed)delete revealed[k];learnedWords.clear();store.set('smh_revealed','{}');store.set('smh_completed_lessons','[]');store.set('smh_stars','{}');store.set('smh_xp','0');store.set(VISITOR_KEY,'{}');hasKey=false;doorOpen=false;updateLearningHUD();renderLessonCards();toast('Progress reset · تم مسح التقدم')}
+function startLesson(i){
+if(i>0&&!completedLessons.has(i-1)){toast('🔒 Pass the previous lesson quiz first · اجتز اختبار الدرس السابق لفتح هذا الدرس');return}
+journeyMode='learning';document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');
+$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');
+learningUnlocked=true;LSN=i;learnSet=new Set(ROOMS[i].w.map(w=>w[0]));LB=LBOUNDS[i];revealed[i]=revealed[i]||new Set();
+const s=LSTART[i];TOUR.on=true;TOUR.x=s[0];TOUR.z=s[1];TOUR.yaw=s[2];TOUR.pit=0;TOUR.r='';
+C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';
+resetQuest();hasKey=true;doorOpen=true;const dc=COL.indexOf(DCOL);if(dc>=0)COL.splice(dc,1);DP.rotation.y=1.75;KEY.visible=true;doorTxt('باب','door');
+$('quest').textContent='';$('inv').textContent='';closeOverlays();renderDrawer();$('drawer').classList.remove('open');$('menuBtn').classList.add('pulse');
+toast('📚 Lesson '+(i+1)+': '+ROOMS[i].de+' — tap ☰ for the word list · اضغط ☰ لقائمة الكلمات')}
+function renderDrawer(){const i=LSN,r=ROOMS[i],rv=revealed[i],n=r.w.length,k=rv.size,all=k===n;
+$('menuBadge').textContent=k+'/'+n;$('quizFab').classList.toggle('on',all&&!GM.on);$('drawer').style.setProperty('--ac',r.c);
+$('drawer').innerHTML=`<div class="dr-head"><b>${r.ic} Lesson ${i+1} · ${r.de}</b><button class="dr-x" onclick="toggleDrawer(false)">✕</button></div><div class="dr-bar"><i style="width:${k/n*100}%"></i></div><div class="dr-count">${k} / ${n} words revealed · ${r.ar}</div><div class="dr-list">${r.w.map((w,j)=>{const d=rv.has(w[0]);return`<button class="wr ${d?'done':''}" onclick="revealWord(${j})"><span class="no">${j+1}</span><span class="wt">${d?w[3]+' '+w[0]:'Tap to reveal · اضغط للكشف'}</span><span class="ck">${d?'✓':''}</span></button>`}).join('')}</div><button class="dr-quiz ${all?'':'lock'}" onclick="startQuiz()">${all?'🧠 Start quiz · ابدأ الاختبار':'🔒 Reveal all words to unlock the quiz'}</button><button class="dr-game ${all?'':'lock'}" onclick="startGame()">${all?'🎯 Play: Find the object · العب':'🔒 The game unlocks after all words'}</button><div class="voicebox"></div><div class="dr-note">Pass ${PASS} / ${QN} to unlock the next lesson · لازم تجاوب ${PASS} من ${QN} صح عشان يفتح الدرس اللي بعده.</div>`;refreshVoiceUI()}
+function toggleDrawer(o){const d=$('drawer');d.classList.toggle('open',o===undefined?!d.classList.contains('open'):o);$('menuBtn').classList.remove('pulse')}
+function revealWord(j){const i=LSN,w=ROOMS[i].w[j];let first=false;if(!revealed[i].has(w[0])){revealed[i].add(w[0]);learnedWords.add(w[0]);saveRevealed();updateLearningHUD();first=true;if(window.tone)tone(740,.12)}curW=j;renderDrawer();showWord(j);if(first&&revealed[i].size===ROOMS[i].w.length)setTimeout(()=>toast('🎉 All words revealed! Take the quiz · اتكشفت كل الكلمات! ابدأ الاختبار'),400)}
+function viewReveal(de){if(LSN<0||!learnSet.has(de)||revealed[LSN].has(de))return;revealed[LSN].add(de);learnedWords.add(de);saveRevealed();renderDrawer()}
+function showWord(j){const i=LSN,r=ROOMS[i],w=r.w[j],a=w[0].split(' ')[0].toLowerCase(),s=SENT[w[0]],k=find(i,w[0]);
+$('wcard').innerHTML=`<div class="ov-box"><div class="ov-bar"><span>Word ${j+1} / ${r.w.length}</span><button class="ov-x" onclick="closeWord()" aria-label="Close">✕</button></div><div class="wc-box"><div class="wc-ico">${w[3]}</div><span class="ab ${a}">${a.toUpperCase()}</span><h3>${w[0]}</h3><div class="en">${en(w[0],w[1])}</div><div class="ar">${w[1]}</div><div class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</div>${s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de">${s[0]}</div><div class="en2">${s[1]}</div><div class="ar2">${s[2]}</div></div>`:''}<div class="btns"><button onclick="speak('${w[0]}','${w[1]}')">🔊 Word</button><button onclick="speak('${w[0]}','${w[1]}',.36)">🐢 Slower</button>${s?`<button onclick="speakSent('${w[0]}')">🔊 Sentence</button>`:''}${k>=0?`<button onclick="SH.open(${k})">🧊 See in 3D</button>`:''}</div><div class="voicebox"></div><div class="wc-nav"><button class="qz-next" onclick="stepWord(-1)">← Prev</button><span>${j+1} / ${r.w.length}</span><button class="qz-next" onclick="stepWord(1)">Next →</button></div></div></div>`;
+$('wcard').classList.add('on');refreshVoiceUI()}
+function stepWord(d){const n=ROOMS[LSN].w.length;revealWord((curW+d+n)%n)}
+function closeWord(){$('wcard').classList.remove('on')}
+function sentHTML(de){const s=SENT[de];return s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de" dir="ltr">${s[0]}</div><div class="en2" dir="ltr">${s[1]}</div><div class="ar2">${s[2]}</div><div class="btns"><button data-w="${de}" onclick="speakSent(this.dataset.w)">🔊 Sentence · الجملة</button></div></div>`:''}
+function closeOverlays(){['wcard','qz'].forEach(id=>$(id).classList.remove('on'));$('drawer').classList.remove('open')}
+// ---------- quiz (must be passed to unlock the next lesson) ----------
+function startQuiz(){const i=LSN,r=ROOMS[i];if(revealed[i].size<r.w.length){toast('Reveal all words first · اكشف كل الكلمات الأول');return}
+toggleDrawer(false);closeWord();const types=['mean','article','listen','word','sent','mean','article','word'],ws=shuffle(r.w),list=[];
+for(let k=0;k<QN;k++)list.push({t:types[k],w:ws[k%ws.length]});
+Q={i,list:shuffle(list),idx:0,score:0,streak:0,miss:[],ans:false,cur:null};$('qz').style.setProperty('--ac',r.c);renderQ();$('qz').classList.add('on')}
+function renderQ(){const q=Q.list[Q.idx];if(!q)return renderResult();const r=ROOMS[Q.i],w=q.w,others=shuffle(r.w.filter(x=>x[0]!==w[0])).slice(0,3),E=x=>en(x[0],x[1]);let opts,txt,sub,correct=w[0];Q.ans=false;
+const deOpts=()=>shuffle([w,...others]).map(x=>({v:x[0],l:`<span dir="ltr">${x[0]}</span>`}));
+if(q.t==='mean'){txt=`What does <b dir="ltr">${w[0]}</b> mean?`;sub='معنى الكلمة إيه؟';opts=shuffle([w,...others]).map(x=>({v:x[0],l:`${E(x)}<br><small>${x[1]}</small>`}))}
+else if(q.t==='word'){txt=`Which German word means <b>«${E(w)}»</b>?`;sub='اختار الكلمة الألمانية · '+w[1];opts=deOpts()}
+else if(q.t==='listen'){txt='🎧 Listen and choose the word you hear';sub='اسمع واختار الكلمة اللي سمعتها';opts=deOpts()}
+else if(q.t==='article'){const p=w[0].split(' ');correct=p[0];txt=`Choose the article: <b dir="ltr">___ ${p.slice(1).join(' ')}</b> <small>(${E(w)})</small>`;sub='اختار الأداة الصح: der / die / das';opts=['Der','Die','Das'].map(x=>({v:x,l:x}))}
+else{const s=SENT[w[0]];txt=`Which translation matches? <b dir="ltr">«${s[0]}»</b>`;sub='اختار الترجمة الصح';opts=shuffle([w,...others]).map(x=>({v:x[0],l:SENT[x[0]]?SENT[x[0]][1]:E(x)}))}
+Q.cur={opts,correct};
+$('qz').innerHTML=`<div class="ov-box"><div class="qz-top"><span>Question ${Q.idx+1} / ${QN}</span><span class="qz-sc">🔥 ${Q.streak} · ✅ ${Q.score}</span><button class="ov-x" onclick="quitQuiz()" aria-label="Close">✕</button></div><div class="qz-bar"><i style="width:${Q.idx/QN*100}%"></i></div><div class="qz-q">${txt}</div><div class="qz-sub">${sub}</div>${q.t==='listen'?'<button class="qz-next" onclick="replayQ()">🔊 Play again</button>':''}<div class="qz-opts ${q.t==='article'?'three':q.t==='sent'?'one':''}">${opts.map((o,k)=>`<button onclick="qAns(${k})">${o.l}</button>`).join('')}</div><div class="qz-fb" id="qzfb"></div><button class="qz-next" id="qznext" disabled onclick="qNext()">Next →</button></div>`;
+if(q.t==='listen')setTimeout(()=>speakRaw(w[0],.55),350)}
+function replayQ(){const q=Q.list[Q.idx];if(q)speakRaw(q.w[0],.55)}
+function qAns(k){if(Q.ans)return;Q.ans=true;const q=Q.list[Q.idx],c=Q.cur,ok=c.opts[k].v===c.correct,bs=document.querySelectorAll('#qz .qz-opts button'),fb=$('qzfb');
+bs.forEach((b,x)=>{b.disabled=true;if(c.opts[x].v===c.correct)b.classList.add('ok')});if(!ok)bs[k].classList.add('bad');
+if(ok){Q.score++;Q.streak++;XP+=10;store.set('smh_xp',String(XP));fb.className='qz-fb ok';fb.textContent='Richtig! ✅ Correct · صح'+(Q.streak>=3?' · 🔥 '+Q.streak+' in a row!':'');tone(784,.15)}
+else{Q.streak=0;Q.miss.push(q.w[0]);fb.className='qz-fb bad';fb.innerHTML=`Leider falsch ❌ <span dir="ltr">${q.w[0]}</span> = ${en(q.w[0],q.w[1])} · ${q.w[1]}`;tone(220,.3)}
+const nx=$('qznext');nx.disabled=false;nx.textContent=Q.idx===QN-1?'See results · النتيجة':'Next →'}
+function qNext(){if(!Q.ans)return;Q.idx++;renderQ()}
+function quitQuiz(){$('qz').classList.remove('on')}
+function renderResult(){const pass=Q.score>=PASS,stars=Q.score===QN?3:Q.score>=QN-1?2:pass?1:0,last=Q.i===ROOMS.length-1;
+if(pass){completedLessons.add(Q.i);STARS[Q.i]=Math.max(STARS[Q.i]||0,stars);XP+=20+stars*10;store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS))}
+store.set('smh_xp',String(XP));flushProgress();const all=completedLessons.size===ROOMS.length;
+$('qz').innerHTML=`<div class="ov-box"><div class="score">${Q.score} / ${QN}</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h3>${pass?(all?'🎓 Du hast alles geschafft! You finished the whole course!':'Sehr gut! 🎉 Lesson passed'):'Noch einmal! Not yet — you need '+PASS+' / '+QN}</h3><p class="qz-sub">${pass?(last?'⭐ XP: '+XP:'The next lesson is now unlocked 🔓 · اتفتح الدرس اللي بعده'):'مش مشكلة! راجع الكلمات وحاول تاني — لازم '+PASS+' من '+QN+' عشان يفتح الدرس اللي بعده.'}</p>${Q.miss.length?`<div class="miss">Review · راجع: ${[...new Set(Q.miss)].map(m=>`<span>${m}</span>`).join('')}</div>`:''}<div class="btns">${pass&&!last?'<button onclick="goNext()">Next lesson → · الدرس التالي</button>':''}${pass?'<button onclick="startGame()">🎯 Bonus game · لعبة إضافية</button>':'<button onclick="startQuiz()">🔁 Try again · حاول تاني</button><button onclick="reviewWords()">📚 Review words · راجع الكلمات</button>'}<button onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;
+if(pass){tone(523,.15);setTimeout(()=>tone(659,.15),160);setTimeout(()=>tone(784,.3),320);confetti()}}
+function confetti(){const q=$('qz');for(let k=0;k<28;k++){const s=document.createElement('span');s.className='confetti';s.textContent=['🎉','⭐','✨','🎊','🇩🇪'][k%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.8+'s';q.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+function goNext(){$('qz').classList.remove('on');startLesson(Q.i+1)}
+function reviewWords(){$('qz').classList.remove('on');toggleDrawer(true)}
+function exitLesson(){GM.on=false;GM.hl=null;$('gameBar').classList.remove('on');closeOverlays();TOUR.on=false;TOUR.jx=TOUR.jy=0;LB=null;learnSet=new Set();C.fov=35;C.updateProjectionMatrix();stage.classList.remove('tour');$('hud').style.display='none';CEIL.visible=false;document.body.style.overflow='';$('panel').classList.remove('show');$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('quizFab').classList.remove('on');clearQuest();renderLessonCards();window.scrollTo({top:0,behavior:'smooth'})}
+let GM={on:false,list:[],idx:0,pts:0,tries:0,lvl:0,first:0,hl:null};
+function startGame(){const i=LSN,r=ROOMS[i];if(revealed[i].size<r.w.length){toast('Reveal all words first · اكشف كل الكلمات الأول');return}
+const cand=r.w.filter(w=>find(i,w[0])>=0&&w[0]!=='Das Wasser'&&w[0]!=='Die Kleidung'),list=shuffle(cand).slice(0,6);if(!list.length)return;
+GM={on:true,list,idx:0,pts:0,tries:0,lvl:0,first:0,hl:null};closeOverlays();$('quizFab').classList.remove('on');$('gameBar').classList.add('on');renderGame()}
+function renderGame(){const w=GM.list[GM.idx];GM.tries=0;GM.lvl=0;GM.hl=null;
+$('gameBar').innerHTML=`<div class="gb-top"><span>🎯 ${GM.idx+1} / ${GM.list.length}</span><span>⭐ ${GM.pts}</span><button class="gb-x" onclick="quitGame()" aria-label="Quit">✕</button></div><div class="gb-q">Finde: <b>${w[0]}</b></div><div class="gb-btns"><button onclick="speakRaw('${w[0]}',.5)">🔊</button><button onclick="gameHint()">💡 Hint · تلميح</button></div><div class="gb-sub" id="gbsub">Tap the right object in the room · دوس على الشيء الصح</div>`}
+function gameHint(){const w=GM.list[GM.idx];if(GM.lvl===0){GM.lvl=1;$('gbsub').textContent='💡 '+en(w[0],w[1])+' · '+w[1]}else if(GM.lvl===1){GM.lvl=2;GM.hl=ITEMS[find(LSN,w[0])];$('gbsub').textContent='💡 Look for the label above the object · دوّر على اسم الشيء'}}
+function gameTap(it){const w=GM.list[GM.idx];
+if(it.de===w[0]){const p=GM.tries===0&&GM.lvl===0?15:5;GM.pts+=p;if(p===15)GM.first++;XP+=p;store.set('smh_xp',String(XP));tone(784,.15);toast('✅ Richtig! '+it.de+' = '+en(it.de,it.ar)+' · +'+p+' XP');GM.idx++;if(GM.idx>=GM.list.length)endGame();else renderGame();return}
+GM.tries++;tone(220,.25);toast(learnSet.has(it.de)?'❌ That is '+it.de+' ('+en(it.de,it.ar)+') — try again · جرّب تاني':'❌ Not a word from this lesson · مش من كلمات الدرس');if(GM.tries>=2&&GM.lvl<2){GM.lvl=1;gameHint()}}
+function quitGame(){GM.on=false;GM.hl=null;$('gameBar').classList.remove('on');renderDrawer()}
+function endGame(){GM.on=false;GM.hl=null;$('gameBar').classList.remove('on');store.set('smh_xp',String(XP));flushProgress();const n=GM.list.length;renderDrawer();
+$('qz').innerHTML=`<div class="ov-box"><div class="score">${GM.first} / ${n}</div><h3>🏆 ${GM.first===n?'Perfekt!':'Gut gemacht!'}</h3><p class="qz-sub">First-try finds · لقيتهم من أول مرة — ⭐ +${GM.pts} XP (total ${XP})</p><div class="btns"><button onclick="startGame()">🔁 Play again · العب تاني</button><button onclick="startQuiz()">🧠 Take the quiz · الاختبار</button><button onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;$('qz').classList.add('on');if(GM.first>=n-1)confetti();if(window.tone){tone(523,.15);setTimeout(()=>tone(784,.3),170)}}
+['menuBtn','drawer','wcard','qz','quizFab','gameBar'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
+$('menuBtn').onclick=()=>toggleDrawer();$('wcard').addEventListener('click',e=>{if(e.target===$('wcard'))closeWord()});$('quizFab').onclick=()=>startQuiz();
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('vm').classList.contains('on')){closeViewer();e.stopImmediatePropagation();return}const o=['qz','wcard'].find(id=>$(id).classList.contains('on'));if(o){$(o).classList.remove('on');e.stopImmediatePropagation()}else if($('drawer').classList.contains('open')){toggleDrawer(false);e.stopImmediatePropagation()}},true);
+
+let last=performance.now();
+TOUR.step=function(){const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;const k=TOUR.k;
+let f=(k.w||k.arrowup?1:0)-(k.s||k.arrowdown?1:0)-TOUR.jy,s=(k.d?1:0)-(k.a?1:0)+TOUR.jx;
+if(k.arrowleft||k.q)TOUR.yaw+=1.8*dt;if(k.arrowright||k.e)TOUR.yaw-=1.8*dt;
+const l=Math.hypot(f,s);if(l>1){f/=l;s/=l}
+const dz=v=>Math.abs(v)<.12?0:v;f=dz(f);s=dz(s);TOUR.vf=(TOUR.vf||0)+(f-(TOUR.vf||0))*Math.min(1,dt*14);TOUR.vs=(TOUR.vs||0)+(s-(TOUR.vs||0))*Math.min(1,dt*14);f=TOUR.vf;s=TOUR.vs;const sp=2.4*dt,y=TOUR.yaw;let x=TOUR.x+(-Math.sin(y)*f+Math.cos(y)*s)*sp,z=TOUR.z+(-Math.cos(y)*f-Math.sin(y)*s)*sp;
+for(let i=0;i<3;i++)COL.forEach(c=>{const cx=Math.max(c[0],Math.min(x,c[2])),cz=Math.max(c[1],Math.min(z,c[3])),dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz);
+if(d<.24){if(d>1e-4){x+=dx/d*(.24-d);z+=dz/d*(.24-d)}else{const a=Math.min(x-c[0],c[2]-x),b=Math.min(z-c[1],c[3]-z);if(a<b)x+=(x-c[0]<c[2]-x?-1:1)*(a+.24);else z+=(z-c[1]<c[3]-z?-1:1)*(b+.24)}}});
+if(LB){x=Math.max(LB[0],Math.min(LB[1],x));z=Math.max(LB[2],Math.min(LB[3],z))}else{x=Math.max(-5.7,Math.min(5.7,x));z=Math.max(-12.3,Math.min(4.2,z))}TOUR.x=x;TOUR.z=z;
+C.position.set(x,1.45,z);C.rotation.set(TOUR.pit,TOUR.yaw,0);
+const r=roomAt(x,z);if(r!==TOUR.r){TOUR.r=r;$('loc').textContent=r}/* visitor mode deliberately does not unlock vocabulary */};
+addEventListener('keydown',e=>{if(!TOUR.on)return;const k=e.key.toLowerCase();if(k==='escape')return tourEnd();TOUR.k[k]=true;if(k.startsWith('arrow')||k===' ')e.preventDefault()});
+addEventListener('keyup',e=>{TOUR.k[e.key.toLowerCase()]=false});
+$('tx').onpointerdown=e=>e.stopPropagation();$('tx').onclick=tourEnd;
+(function(){const j=$('joy'),kn=$('knob');let id=null;
+const set=e=>{const r=j.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=r.width/2-18,l=Math.hypot(dx,dy);if(l>m){dx*=m/l;dy*=m/l}kn.style.transform='translate('+dx+'px,'+dy+'px)';TOUR.jx=dx/m;TOUR.jy=dy/m};
+j.addEventListener('pointerdown',e=>{e.stopPropagation();id=e.pointerId;j.setPointerCapture(id);set(e)});
+j.addEventListener('pointermove',e=>{if(e.pointerId===id)set(e)});
+['pointerup','pointercancel'].forEach(v=>j.addEventListener(v,()=>{id=null;TOUR.jx=TOUR.jy=0;kn.style.transform=''}))})();
+// ---------- picking + tags ----------
+const RC=new THREE.Raycaster(),V2=new THREE.Vector2(),IG=ITEMS.map(i=>i.g).concat(WM);
+function say(m){window.toast&&toast(m)}
+function near(it){return Math.hypot(it.top.x-TOUR.x,it.top.z-TOUR.z)<4}
+function unlock(){doorOpen=true;saveVisitorProgress();const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);$('inv').textContent='';$('quest').textContent='✅ Door open! Walk in and explore — click any object to see it in 3D\nاتفتح الباب! ادخل واستكشف';doorTxt('الباب مفتوح ✅','Door open ✅');setTimeout(()=>{const q=$('quest');if(doorOpen&&q.textContent.indexOf('Door open')>-1)q.textContent=''},5000);if(window.tone){tone(523,.2);setTimeout(()=>tone(784,.3),180)}say('🔓 Door unlocked! · اتفتح الباب')}
+function hit(i){const it=ITEMS[i];
+if(!TOUR.on){if(it.de==='Die Tür')startVisitorMode();else say('Visitor mode · استكشف البيت بدون مفردات تعليمية');return}
+if(journeyMode==='learning'){if(GM.on)gameTap(it);else openViewer(i);return}
+if(journeyMode==='visitor'&&it.de!=='Der Schlüssel'&&it.de!=='Das Schloss'&&it.de!=='Die Tür'){say('Visitor Journey · وضع الاستكشاف فقط');return}
+if(it.de==='Der Schlüssel'){if(!near(it))return say('Get closer to the key · اقرب من المفتاح 🚶');if(it.g.visible){hasKey=true;it.g.visible=false;saveVisitorProgress();$('inv').textContent='🔑';$('quest').textContent='🎯 Now click the lock or the door\nدلوقتي دوس على القفل أو الباب';if(window.tone)tone(880,.2);say('🔑 Key taken! · خدت المفتاح')}return}
+if(it.de==='Das Schloss'||it.de==='Die Tür'){if(doorOpen)return;if(!near(it))return say('Get closer to the door · اقرب من الباب 🚶');if(!hasKey)return say('🔒 Locked! Find the key beside the door · الباب مقفول! دوّر على المفتاح');return unlock()}
+if(journeyMode==='learning')openViewer(i);else say('Visitor Journey · استكشاف بدون كلمات أو ترجمة')}
+function pick(e){const r=stage.getBoundingClientRect();V2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));RC.setFromCamera(V2,C);
+const h=RC.intersectObjects(IG,true)[0];if(!h)return;if(TOUR.on&&h.distance>6)return;let o=h.object;while(o&&o.userData.item===undefined)o=o.parent;if(o)hit(o.userData.item)}
+function blocked(x1,z1,x2,z2){for(let t=.1;t<1;t+=.08){const x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;if(WALLS.some(c=>x>c[0]&&x<c[2]&&z>c[1]&&z<c[3]))return true}return false}
+const VV=new THREE.Vector3();
+function tags(){const w=stage.clientWidth,h=stage.clientHeight;ITEMS.forEach(it=>{let s=false;
+if(TOUR.on&&journeyMode==='learning'&&L.visible&&learnSet.has(it.de)&&(!GM.on||it===GM.hl))s=Math.hypot(it.top.x-TOUR.x,it.top.z-TOUR.z)<4.5&&!blocked(TOUR.x,TOUR.z,it.top.x,it.top.z);else s=false;
+if(s){VV.copy(it.top).project(C);if(VV.z>1||Math.abs(VV.x)>1.05||Math.abs(VV.y)>1.05)s=false;else{it.el.style.left=(VV.x+1)/2*w+'px';it.el.style.top=(1-VV.y)/2*h+'px'}}
+if(!it.g.visible)s=false;if(s!==it.vis){it.el.style.display=s?'block':'none';it.vis=s}})}
+const stagePointers=new Map();let pinchStart=0,pinchZoom=1,pinchActive=false,lookPointerId=null;
+const pointerDistance=()=>{const pts=[...stagePointers.values()];return pts.length<2?0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)};
+stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch')stagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(stagePointers.size>=2){pinchActive=true;lookPointerId=null;drag=false;pinchStart=pointerDistance();pinchZoom=zoom;stage.classList.remove('drag');e.preventDefault();return}
+  lookPointerId=e.pointerId;tw=null;drag=true;lx=e.clientX;ly=e.clientY;mv=0;stage.classList.add('drag');
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+});
+stage.addEventListener('pointermove',e=>{
+  if(stagePointers.has(e.pointerId))stagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinchActive&&stagePointers.size>=2){const d=pointerDistance();if(pinchStart>0)setZoom(pinchZoom*(d/pinchStart));e.preventDefault();return}
+  // Only the finger that began the look gesture may rotate the camera.
+  if(!drag||e.pointerId!==lookPointerId)return;
+  const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];let dx=0,dy=0;
+  for(const ev of events){dx+=ev.clientX-lx;dy+=ev.clientY-ly;lx=ev.clientX;ly=ev.clientY}
+  mv+=Math.abs(dx)+Math.abs(dy);
+  // Ignore rare touch-coordinate spikes that cause a sudden camera jump.
+  dx=Math.max(-55,Math.min(55,dx));dy=Math.max(-55,Math.min(55,dy));
+  if(TOUR.on){TOUR.yaw-=dx*.0062;TOUR.pit=Math.max(-1.2,Math.min(1.2,TOUR.pit-dy*.0050))}
+  else{az-=dx*(MOBILE_VIEW?.005:.008);pol=Math.max(.2,Math.min(1.7,pol-dy*(MOBILE_VIEW?.0038:.006)))}
+});
+['pointerup','pointercancel'].forEach(v=>stage.addEventListener(v,e=>{
+  const was=drag&&e.pointerId===lookPointerId,wasPinch=pinchActive;stagePointers.delete(e.pointerId);
+  if(stagePointers.size<2)pinchActive=false;
+  if(was){drag=false;lookPointerId=null;stage.classList.remove('drag');if(v==='pointerup'&&mv<8)pick(e)}
+}));
+stage.addEventListener('keydown',e=>{if(TOUR.on)return;if(e.key==='ArrowLeft')az-=.1;if(e.key==='ArrowRight')az+=.1});
+stage.addEventListener('wheel',e=>{if(!TOUR.on&&(e.ctrlKey||e.metaKey)){e.preventDefault();setZoom(zoom-e.deltaY*.002)}},{passive:false});
+function setZoom(v){zoom=Math.max(.6,Math.min(3,v));$('zoom').value=zoom}
+$('zoom').oninput=e=>setZoom(+e.target.value);$('zi').onclick=()=>setZoom(zoom+.15);$('zo').onclick=()=>setZoom(zoom-.15);
+$('reset').onclick=()=>{az=-.7;pol=1;setZoom(1);TG.set(1,.9,-4.25)};
+const ab=$('auto');ab.setAttribute('aria-pressed',auto);ab.onclick=()=>{auto=!auto;ab.setAttribute('aria-pressed',auto)};
+$('lbl').onclick=e=>{L.visible=!L.visible;e.currentTarget.setAttribute('aria-pressed',L.visible)};
+$('pbtn').onclick=e=>{const ph=$('photo');if(!ph.src)ph.src=MODEL_IMAGES[0];ph.hidden=!ph.hidden;e.currentTarget.setAttribute('aria-pressed',!ph.hidden)};
+$('tourb').onclick=()=>{if(!TOUR.on)startVisitorMode()};
+function applyQualityMode(mode,notify=false){
+  LOW=(mode==='smooth');DPRM=LOW?1.25:2;AUTO=false;
+  PRMAX=Math.min(devicePixelRatio,DPRM);PR=Math.min(PR,PRMAX);
+  if(!LOW&&PR<Math.min(devicePixelRatio,DPRM))PR= Math.min(devicePixelRatio,DPRM);
+  if(R){R.setPixelRatio(PR);R.shadowMap.enabled=!LOW;R.shadowMap.needsUpdate=true;}
+  if(typeof sun!=='undefined')sun.castShadow=!LOW;
+  if($('qtx'))$('qtx').textContent=LOW?' Smooth · سلس':' High quality · جودة عالية';
+  if($('qbtn'))$('qbtn').title=LOW?'Smooth mode — tap for high quality':'High quality — tap for smooth mode';
+  qres();size();
+  try{localStorage.setItem('smh_q2',LOW?'smooth':'hq')}catch(e){}
+  if(notify&&typeof toast==='function')toast(LOW?'تم تفعيل الوضع السلس':'تم تفعيل الجودة العالية');
+}
+qres();$('qtx').textContent=LOW?' Smooth · سلس':' High quality · جودة عالية';$('qbtn').title=LOW?'Smooth mode — tap for high quality':'High quality — tap for smooth mode';
+$('qbtn').onclick=()=>applyQualityMode(LOW?'hq':'smooth',true);
+// ---------- 3D object viewer ----------
+let VR,VS,VC,pv,vOn=false,vd=false,vx=0,vy=0,vz=1;
+function closeViewer(){vOn=false;$('vm').classList.remove('on')}
+function openViewer(i){const it=ITEMS[i];if(TOUR.on&&journeyMode==='learning'){learnedWords.add(it.de);updateLearningHUD();viewReveal(it.de)}$('vm').classList.add('on');$('vm').scrollTop=0;
+if(!VR){VR=new THREE.WebGLRenderer({canvas:$('vcv'),antialias:true,alpha:true});VR.setPixelRatio(Math.min(devicePixelRatio,DPRM));VS=new THREE.Scene();VC=new THREE.PerspectiveCamera(35,1,.1,100);
+VS.add(new THREE.HemisphereLight(0xffffff,0x334455,1));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(3,5,4);VS.add(d);const c=$('vcv');
+c.addEventListener('pointerdown',e=>{vd=true;vx=e.clientX;vy=e.clientY;c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!vd||!pv)return;pv.rotation.y+=(e.clientX-vx)*.01;pv.rotation.x=Math.max(-.2,Math.min(1.2,pv.rotation.x+(e.clientY-vy)*.01));vx=e.clientX;vy=e.clientY});
+['pointerup','pointercancel'].forEach(v=>c.addEventListener(v,()=>vd=false));
+c.addEventListener('wheel',e=>{e.preventDefault();vz=Math.max(.5,Math.min(2.5,vz-e.deltaY*.001))},{passive:false});
+$('vz').onclick=()=>vz=Math.min(2.5,vz+.2);$('vzo').onclick=()=>vz=Math.max(.5,vz-.2);$('vx').onclick=closeViewer;$('vm').addEventListener('pointerdown',e=>{if(e.target===$('vm'))closeViewer()})}
+if(pv)VS.remove(pv);
+const cl=it.g.clone(true);cl.visible=true;const b=new THREE.Box3().setFromObject(cl),ct=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());
+cl.position.sub(ct);pv=new THREE.Group();pv.add(cl);pv.scale.setScalar(2.2/Math.max(sz.x,sz.y,sz.z));pv.rotation.set(.45,.6,0);VS.add(pv);vz=1;
+$('vde').textContent=it.de;const dr=it.de==='Die Tür';$('ven').textContent=dr?'door':en(it.de,it.ar);$('var').textContent=dr?'باب':it.ar;$('vex').innerHTML=sentHTML(it.de);refreshVoiceUI();$('vsp').onclick=()=>speak(it.de,it.ar);$('vsp2').onclick=()=>speak(it.de,it.ar,.36);
+const cc=$('vcv'),w=cc.clientWidth,h=cc.clientHeight;VR.setSize(w,h,false);VC.aspect=w/h;VC.updateProjectionMatrix();
+if(!vOn){vOn=true;(function vl(){if(!vOn)return;if(!vd)pv.rotation.y+=.008;VC.position.set(0,.6/vz,5/vz);VC.lookAt(0,0,0);VR.render(VS,VC);requestAnimationFrame(vl)})()}}
+// ---------- main loop + public API ----------
+window.SH={lights:G.children.filter(o=>o.isPointLight),items:ITEMS,open:openViewer,tour:()=>{if(!TOUR.on)tourStart()},go(a,p,z,x,zz){tw={a,p,z,x,zz}}};
+(function loop(){if(stage.clientWidth===0){requestAnimationFrame(loop);return}DP.updateMatrixWorld(true);if(TOUR.on){TOUR.step();if(doorOpen)DP.rotation.y+=(1.75-DP.rotation.y)*.1}else{if(tw){const k=.08;az+=(tw.a-az)*k;pol+=(tw.p-pol)*k;zoom+=(tw.z-zoom)*k;TG.x+=(tw.x-TG.x)*k;TG.z+=(tw.zz-TG.z)*k;$('zoom').value=zoom}if(auto&&!drag)az+=.004;cam()}
+const sg=DP.rotation.y.toFixed(2)+KEY.visible;if(sg!==SG){SG=sg;R.shadowMap.needsUpdate=true}if(FR%25===0)relight(TOUR.on?TOUR.x:TG.x,TOUR.on?TOUR.z:TG.z);R.render(S,C);if(++FR%(LOW?4:2)===0)tags();adapt();requestAnimationFrame(loop)})();
+}
+
+</script>
+<script>
+const ROOMS=[
+{de:'Der Eingang',ar:'المدخل والحديقة',ic:'🚪',c:'#00e5ff',v:[-.4,1.1,1.7,-1,2],
+ cs:'Das Licht|إضاءة المدخل|💡;Die Tür|فتح الباب الذكي|🚪;Die Klingel|رن جرس الباب|🔔|-|m;Die Kamera|كاميرا المراقبة|📹|-|on',
+ w:'Das Solarpanel|لوح شمسي|Solarpanels|☀️;Das Auto|سيارة|Autos|🚗;Der Eingang|مدخل المنزل|Eingänge|🏠;Die Straße|الطريق|Straßen|🛣️;Der Garten|حديقة|Gärten|🌳;Die Pflanze|زرع / نبات|Pflanzen|🌿;Die Tür|باب|Türen|🚪;Die Kamera|كاميرا مراقبة|Kameras|📹;Die Klingel|جرس|Klingeln|🔔;Der Schlüssel|المفتاح|Schlüssel|🔑;Das Schloss|القفل|Schlösser|🔒;Das Tor|البوابة|Tore|⛩️;Das Licht|النور|Lichter|💡;Die Garage|الجراج|Garagen|🅿️;Der Sensor|الحساس|Sensoren|📡;Das Haus|البيت|Häuser|🏡'},
+{de:'Das Wohnzimmer',ar:'الصالة',ic:'🛋️',c:'#a855f7',v:[-.5,.85,2,-1.2,-3.5],
+ cs:'Der Fernseher|تشغيل التلفاز|📺;Das Licht|إضاءة الصالة|💡|0;Die Klimaanlage|مكيف 22°C|❄️;Das Kino|وضع السينما|🎬',
+ w:'Das Sofa|الكنبة|Sofas|🛋️;Der Fernseher|التلفاز|Fernseher|📺;Der Tisch|الطاولة|Tische|🪵;Die Lampe|المصباح|Lampen|💡;Das Fenster|النافذة|Fenster|🪟;Der Teppich|السجادة|Teppiche|🟫;Die Klimaanlage|المكيف|Klimaanlagen|❄️;Der Sessel|الكرسي المفرد|Sessel|💺;Die Pflanze|النبات|Pflanzen|🌿;Die Fernbedienung|الريموت|Fernbedienungen|📟'},
+{de:'Die Küche',ar:'المطبخ',ic:'🍳',c:'#10b981',v:[-.4,.85,2.8,-1,-10.6],
+ cs:'Der Herd|تشغيل الموقد|🔥;Der Kühlschrank|الثلاجة|🧊|-|on;Die Kaffeemaschine|تحضير قهوة|☕|-|m;Das Licht|إضاءة المطبخ|💡|1',
+ w:'Der Herd|الموقد|Herde|🔥;Der Kühlschrank|التلاجة|Kühlschränke|🧊;Der Esstisch|سفرة الطعام|Esstische|🍽️;Die Mikrowelle|الميكروويف|Mikrowellen|📡;Die Kaffeemaschine|ماكينة القهوة|Kaffeemaschinen|☕;Die Tasse|الكوب / الفنجان|Tassen|☕;Der Teller|الطبق|Teller|🍽️;Der Stuhl|الكرسي|Stühle|🪑;Die Spüle|الحوض|Spülen|🚰;Das Glas|الكأس|Gläser|🥛;Der Sensor|الحساس|Sensoren|📡'},
+{de:'Das Schlafzimmer',ar:'غرفة النوم',ic:'🛏️',c:'#6366f1',v:[.6,.85,2.4,3.7,-9.8],
+ cs:'Gute Nacht|وضع النوم|🌙;Der Vorhang|الستارة|🪟|-|on;Die Lampe|أباجورة السرير|💡|3;Der Wecker|منبه 07:00|⏰|-|m',
+ w:'Das Bett|السرير|Betten|🛏️;Die Nachttischlampe|الأباجورة|Nachttischlampen|💡;Der Schrank|الدولاب|Schränke|🚪;Der Wecker|المنبه|Wecker|⏰;Die Decke|البطانية|Decken|🧣;Die Kleidung|الملابس|-|👕;Der Nachttisch|الكوميدينو|Nachttische|🗄️;Das Kissen|المخدة|Kissen|🛌;Der Vorhang|الستارة|Vorhänge|🪟;Die Matratze|المرتبة|Matratzen|🛏️'},
+{de:'Das Badezimmer',ar:'الحمام',ic:'🛁',c:'#06b6d4',v:[.6,.8,2.8,3.7,-6.2],
+ cs:'Das Licht|إضاءة المرآة|💡|4;Die Dusche|الدش الدافئ|🚿;Der Ventilator|الشفاط|🌀;Das Wasser|ماء ساخن|♨️',
+ w:'Die Toilette|المرحاض|Toiletten|🚽;Die Dusche|الدش|Duschen|🚿;Das Wasser|الماء|-|💧;Der Wasserhahn|الحنفية|Wasserhähne|🚰;Der Spiegel|المرآة|Spiegel|🪞;Die Badewanne|البانيو|Badewannen|🛁;Der Ventilator|الشفاط|Ventilatoren|🌀;Die Seife|الصابون|Seifen|🧼;Das Handtuch|المنشفة|Handtücher|🧻;Das Waschbecken|حوض الغسيل|Waschbecken|🚰'},
+{de:'Das Arbeitszimmer',ar:'المكتب والدراسة',ic:'💻',c:'#f59e0b',v:[.6,.85,2.4,3.7,-2.8],
+ cs:'Der Computer|تشغيل اللابتوب|💻;Die Lampe|مصباح المكتب|💡|5;Lernen|وضع التركيز|🎯;Der Tisch|ارتفاع المكتب|↕️',
+ w:'Der Computer|كمبيوتر / لابتوب|Computer|💻;Der Schreibtisch|المكتب|Schreibtische|🖥️;Der Stuhl|الكرسي|Stühle|🪑;Das Buch|الكتاب|Bücher|📖;Der Drucker|الطابعة|Drucker|🖨️;Das Notizbuch|دفتر الملاحظات|Notizbücher|📓;Die Tastatur|الكيبورد|Tastaturen|⌨️;Die Maus|الماوس|Mäuse|🖱️'}
+].map(r=>({...r,cs:r.cs.split(';').map(s=>{const a=s.split('|');return{de:a[0],ar:a[1],ic:a[2],lt:a[3]===undefined||a[3]==='-'?-1:+a[3],m:a[4]==='m',on0:a[4]==='on'}}),w:r.w.split(';').map(s=>s.split('|'))}));
+const EN_R=['Entrance & garden','Living room','Kitchen','Bedroom','Bathroom','Desk & study'];
+const ST=ROOMS.map(r=>r.cs.map(c=>c.on0));
+let cur=-1,tt,DV=null;
+const $q=id=>document.getElementById(id);
+function toast(m){const t=$q('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+(function checkProgressStorage(){const k='smh_storage_test';const ok=storageSet(k,'ok')&&storageGet(k)==='ok';storageRemove(k);if(!ok&&!storageGet(STORAGE_WARN_KEY)){console.warn('Persistent browser storage is unavailable; progress may not survive closing Chrome.');storageSet(STORAGE_WARN_KEY,'1');setTimeout(()=>toast('⚠️ المتصفح مانع حفظ التقدم. جرّب السماح ببيانات الموقع في إعدادات Chrome.'),1800)}})();
+function tone(f,d){try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.16,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+// German pronunciation: prefer a female German voice; the user can pick another one from the voice list.
+const FEM=/katja|hedda|anna|petra|marlene|vicki|helena|sabine|amelie|nicole|elke|steffi|vera|claudia|lena|greta|natalie|ingrid|amala|seraphina|female|weiblich/i;
+const MAL=/conrad|stefan|markus|martin|yannick|hans|male|männlich|thomas|florian|killian|bernd|klaus|dieter|karsten|viktor|jonas/i;
+const sget=k=>storageGet(k),sset=(k,v)=>storageSet(k,v);
+function vscore(v){return(v.lang==='de-DE'?2:0)+(FEM.test(v.name)?4:0)-(MAL.test(v.name)?5:0)+(/natural|neural|online|google/i.test(v.name)?1:0)}
+function germanVoices(){return('speechSynthesis' in window)?speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a)):[]}
+function pickVoice(){const vs=germanVoices(),saved=sget('smh_voice');DV=vs.find(v=>v.name===saved)||vs[0]||null;refreshVoiceUI()}
+function voiceSelectHTML(){const vs=germanVoices();if(!vs.length)return'';
+return'🎙️ Voice · الصوت: <select class="vsel" onchange="setVoice(this.value)">'+vs.map(v=>'<option value="'+v.name+'"'+(DV&&v.name===DV.name?' selected':'')+'>'+v.name.replace(/Microsoft |Google /,'')+'</option>').join('')+'</select>'}
+function refreshVoiceUI(){document.querySelectorAll('.voicebox').forEach(e=>{e.innerHTML=voiceSelectHTML()})}
+function setVoice(n){const v=germanVoices().find(x=>x.name===n);if(!v)return;DV=v;sset('smh_voice',n);refreshVoiceUI();speakRaw('Hallo! Das ist meine Stimme.',.5)}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}
+function speakRaw(t,rate){if(!('speechSynthesis' in window))return;if(!DV)pickVoice();speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(DV)u.voice=DV;u.rate=rate||.5;u.pitch=DV&&MAL.test(DV.name)?1.35:1.05;speechSynthesis.speak(u)},90)}
+function speak(de,ar,rate){toast('🔊 '+de+' · '+en(de,ar)+' · '+ar);speakRaw(de,rate);}
+function speakSent(d){const x=SENT[d];if(x)speakRaw(x[0],.48)}
+function lights(){if(!window.SH)return;SH.lights.forEach(l=>l.intensity=.3);ROOMS.forEach((r,i)=>r.cs.forEach((c,j)=>{if(c.lt>=0&&ST[i][j])SH.lights[c.lt].intensity=1.7}))}
+function view(i){if(!window.SH)return;if(i<0)SH.go(-.7,1,1,1,-4.25);else{const v=ROOMS[i].v;SH.go(v[0],v[1],v[2],v[3],v[4])}}
+function find(room,name){if(!window.SH)return-1;const it=SH.items;let k=it.findIndex(x=>x.de===name&&x.rm===room);return k<0?it.findIndex(x=>x.de===name):k}
+function draw(){
+ const r=ROOMS[cur],s=ST[cur];
+ $q('tiles').innerHTML=r.cs.map((c,j)=>`<div class="tile ${s[j]?'on':''}"><i>${c.ic}</i><b>${c.de}</b><em>${s[j]?'ON · AN':'OFF · AUS'}</em></div>`).join('');
+ $q('cg').innerHTML=r.cs.map((c,j)=>`<button class="gb ${s[j]?'on':''}" onclick="tog(${j})"><div class="t"><span class="ic">${c.ic}</span><span class="p">${c.m?'OK · READY':s[j]?'ON · AN':'OFF · AUS'}</span></div><span class="de">${c.de}</span><span class="ar">${en(c.de,c.ar)} · ${c.ar}</span></button>`).join('');
+}
+function tog(j){const c=ROOMS[cur].cs[j];
+ if(c.m){tone(700,.2);setTimeout(()=>tone(900,.3),200);toast(c.de+' ✓ '+c.ar);const ci=cur,o=ST[ci][j];ST[ci][j]=true;draw();setTimeout(()=>{ST[ci][j]=o;if(cur===ci)draw()},1200);return}
+ ST[cur][j]=!ST[cur][j];tone(ST[cur][j]?659:330,.15);draw();lights();
+ toast(c.de+': '+(ST[cur][j]?'AN | تم التشغيل':'AUS | تم الإيقاف'))}
+function openRoom(i,scroll){
+
+ cur=i;const r=ROOMS[i],p=$q('panel'),rm=[0,1,2,3,4,5][i];
+ p.style.setProperty('--ac',r.c);p.classList.add('show');
+ p.innerHTML=`<div class="rh"><div><div class="badge">${r.ic} Das Zimmer</div><h2>${r.de.replace(/^(\S+ )(.*)$/,'$1<span>$2</span>')}</h2><p>${r.ar} · ${EN_R[i]} — control the devices, see the effect on the 3D model, and learn the German words with slow pronunciation · تحكّم في الأجهزة وتعلّم الكلمات الألمانية</p></div><button class="x" onclick="closeRoom()">✕ Close · إغلاق</button></div>
+ ${i===0?'<div style="text-align:center;margin-bottom:20px"><button class="enter" onclick="window.SH&&SH.tour()">🚶 Enter the house · ادخل البيت</button></div>':''}<div class="dash"><div class="sim"><div class="live"><span class="dot"></span> LIVE | ${r.ar}</div><div class="tiles" id="tiles"></div></div><div class="ctl"><div class="ct">🎛️ Controls · Knöpfe · التحكم</div><div class="cg" id="cg"></div></div></div>
+ <div class="vh"><h3>🎓 Wörter: <span>${r.de}</span></h3><p>Tap a card to hear the German word 🔊 · the 3D button opens the object in the model — اضغط على الكارت للاستماع</p></div>
+ <div class="vg">${r.w.map(w=>{const a=w[0].split(' ')[0].toLowerCase(),k=find(rm,w[0]);return`<button class="vc ${a}" onclick="speak('${w[0]}','${w[1]}')"><span class="ab">${a.toUpperCase()}</span><i>${w[3]}</i><span class="d">${w[0]}</span><span class="en">${en(w[0],w[1])}</span><span class="a">${w[1]}</span><span class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</span><span class="s">🔊 Listen · استمع</span>${k>=0?`<span class="v3" onclick="event.stopPropagation();SH.open(${k})">🧊 See in 3D · 3D</span>`:''}</button>`}).join('')}</div>`;
+ draw();view(i);
+ document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i+1));
+ if(scroll)$q('top').scrollIntoView({behavior:'smooth'});
+ toast('Willkommen! · Welcome! · '+r.ar)}
+function closeRoom(){cur=-1;$q('panel').classList.remove('show');view(-1);document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===0))}
+$q('chips').innerHTML='<button class="chip on" onclick="closeRoom()">🏠 All · الكل</button>'+ROOMS.map((r,i)=>`<button class="chip" style="--c:${r.c}" onclick="startLesson(${i})">${r.ic} ${r.de.replace(/^\S+ /,'')}</button>`).join('');
+$q('rg').innerHTML=ROOMS.map((r,i)=>`<div class="rc" style="--c:${r.c}" role="button" tabindex="0" onclick="startLesson(${i})" onkeydown="if(event.key==='Enter')startLesson(${i})"><span class="n">0${i+1}</span><div class="ri">${r.ic}</div><h3>${r.de}</h3><p>${r.ar}</p><span class="tg">⚡ Interactive · تفاعلي</span></div>`).join('');
+$('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document.body.classList.remove('visitor-mode','learning-mode');lights();
+
+
+
+// ===== Supabase cloud progress sync =====
+// Configure these with the project's public Project URL and Publishable key.
+(function(){
+  const SUPABASE_URL = 'https://rhvbmwrurtamhicwngev.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-BwR-ozMX7-vy2J-8FziBw_huG_K9le';
+  const TABLE = 'progress_state';
+  const ITEM_KEY_NAME = 'smh_cloud_item_key';
+  const $status = (msg) => {
+    const el = document.getElementById('toast');
+    if (el && typeof toast === 'function') toast(msg);
+    else console.info('[Smart Home cloud]', msg);
+  };
+  if (!window.supabase || SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) {
+    console.warn('Supabase not configured yet: add your sb_publishable key.');
+    return;
+  }
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let userId = null, timer = null, ready = false, applying = false, lastJson = '';
+  let itemKey = '';
+  try {
+    itemKey = localStorage.getItem(ITEM_KEY_NAME) || '';
+    if (!itemKey) {
+      itemKey = (crypto.randomUUID ? crypto.randomUUID() : 'smh-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+      localStorage.setItem(ITEM_KEY_NAME, itemKey);
+    }
+  } catch (e) {
+    itemKey = 'smh-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    console.warn('Could not persist this browser identifier:', e);
+  }
+
+  function snapshot(){
+    const rev = {};
+    for (const k in revealed) rev[k] = [...revealed[k]];
+    return {
+      version: 1,
+      revealed: rev,
+      completedLessons: [...completedLessons],
+      stars: {...STARS},
+      xp: Number(XP) || 0,
+      visitor: {hasKey: !!hasKey, doorOpen: !!doorOpen},
+      roomDevices: Array.isArray(ST) ? ST.map(row => row.slice()) : []
+    };
+  }
+  function applySnapshot(data){
+    if (!data || typeof data !== 'object') return;
+    applying = true;
+    try {
+      for (const k in revealed) delete revealed[k];
+      learnedWords.clear();
+      const rv = data.revealed && typeof data.revealed === 'object' ? data.revealed : {};
+      for (const k in rv) {
+        const arr = Array.isArray(rv[k]) ? rv[k] : [];
+        revealed[k] = new Set(arr);
+        arr.forEach(w => learnedWords.add(w));
+      }
+      completedLessons.clear();
+      (Array.isArray(data.completedLessons) ? data.completedLessons : []).forEach(x => completedLessons.add(Number(x)));
+      for (const k in STARS) delete STARS[k];
+      Object.assign(STARS, data.stars && typeof data.stars === 'object' ? data.stars : {});
+      XP = Math.max(0, Number(data.xp) || 0);
+      if (data.visitor) {
+        hasKey = !!data.visitor.hasKey;
+        doorOpen = !!data.visitor.doorOpen;
+      }
+      if (Array.isArray(data.roomDevices)) data.roomDevices.forEach((row,i)=>{
+        if (Array.isArray(ST[i])) row.forEach((v,j)=>{ if (j < ST[i].length) ST[i][j] = !!v; });
+      });
+      // Keep the local cache aligned with the cloud copy.
+      storageSet('smh_revealed', JSON.stringify(rv));
+      storageSet('smh_completed_lessons', JSON.stringify([...completedLessons]));
+      storageSet('smh_stars', JSON.stringify(STARS));
+      storageSet('smh_xp', String(XP));
+      storageSet(VISITOR_KEY, JSON.stringify({hasKey,doorOpen}));
+      if (typeof updateLearningHUD === 'function') updateLearningHUD();
+      if (typeof renderLessonCards === 'function') renderLessonCards();
+      if (typeof draw === 'function' && typeof cur === 'number' && cur >= 0) draw();
+      if (typeof lights === 'function') lights();
+    } finally { applying = false; }
+  }
+  async function saveNow(){
+    if (!ready || !userId || applying) return;
+    const data = snapshot();
+    const json = JSON.stringify(data);
+    if (json === lastJson) return;
+    const { error } = await client.from(TABLE).upsert({
+      item_key: itemKey,
+      user_id: userId,
+      data: {...data, updatedAt: new Date().toISOString()}
+    }, { onConflict: 'item_key' });
+    if (error) {
+      console.error('Supabase save failed:', error);
+      $status('⚠️ تعذر حفظ التقدم على السحابة. راجع إعدادات Supabase وRLS.');
+      return;
+    }
+    lastJson = json;
+    console.info('Smart Home progress synced to Supabase.');
+  }
+  window.SMH_REMOTE_SCHEDULE = function(){
+    if (!ready || applying) return;
+    clearTimeout(timer);
+    timer = setTimeout(saveNow, 700);
+  };
+  window.SMH_REMOTE_SAVE_NOW = saveNow;
+
+  async function init(){
+    try {
+      let { data: authData, error: authError } = await client.auth.getSession();
+      if (authError) throw authError;
+      let session = authData && authData.session;
+      if (!session) {
+        const signed = await client.auth.signInAnonymously();
+        if (signed.error) throw signed.error;
+        session = signed.data.session;
+      }
+      userId = session.user.id;
+      const { data: row, error } = await client.from(TABLE)
+        .select('data').eq('item_key', itemKey).maybeSingle();
+      if (error) throw error;
+      if (row && row.data) {
+        applySnapshot(row.data);
+        lastJson = JSON.stringify(snapshot());
+        $status('☁️ تم استرجاع تقدمك من السحابة');
+      } else {
+        ready = true;
+        await saveNow();
+        $status('☁️ الحفظ السحابي جاهز');
+      }
+      ready = true;
+      // Persist any local progress if it is newer or cloud row was empty.
+      await saveNow();
+    } catch (e) {
+      console.error('Supabase initialization failed:', e);
+      $status('⚠️ تعذر الاتصال بـ Supabase. تأكد من SQL وAnonymous Sign-ins.');
+    }
+  }
+  window.addEventListener('pagehide', () => { if (ready) saveNow(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+  init();
+})();
+
+</script>
+</body>
+</html>
