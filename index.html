@@ -6,7 +6,7 @@
 <title>Smart Home | SEU</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cyan:#00e5ff;--ac:#00e5ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root{--cyan:#00e5ff;--ac:#00e5ff;--electric:#2563eb;--navy:#0b1326;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b,#111827);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -121,12 +121,52 @@ footer{text-align:center;padding:24px;border-top:1px solid rgba(255,255,255,.07)
 @media(max-width:600px){.rg{gap:10px;grid-template-columns:repeat(2,1fr)}.rc{padding:18px 8px}.rc h3{font-size:14px}.rc .ri{width:54px;height:54px;font-size:24px}.room{padding:20px 14px}.tile i{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* ===== Auth Gate + Session Bar + Journey Selection + Learning Dashboard ===== */
+#authGate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 20% 15%,rgba(0,229,255,.14),transparent 45%),radial-gradient(circle at 80% 85%,rgba(37,99,235,.22),transparent 50%),rgba(5,10,22,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s ease,transform .35s ease}
+#authGate.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+#authGate[hidden]{display:none!important}
+.auth-card{width:min(100%,460px);border-radius:28px;padding:28px 24px;background:linear-gradient(155deg,rgba(15,23,42,.88),rgba(11,19,38,.94));border:1px solid rgba(0,229,255,.32);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 40px rgba(37,99,235,.2),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:fi .4s ease}
+.auth-top{text-align:center;margin-bottom:20px}
+.auth-ico{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(37,99,235,.25));border:1px solid rgba(0,229,255,.45);box-shadow:0 0 24px rgba(0,229,255,.2)}
+.auth-pill{display:inline-block;padding:4px 12px;border-radius:999px;font:700 11px Poppins,sans-serif;letter-spacing:1.4px;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);margin-bottom:8px;direction:ltr}
+.auth-card h2{font-size:24px;font-weight:800;line-height:1.3}
+.auth-card h2 span{color:var(--cyan)}
+.auth-sub{color:#94a3b8;font-size:13.5px;margin-top:6px;line-height:1.7}
+.auth-step[hidden]{display:none!important}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px}
+.auth-field label span{font:600 11px Poppins,sans-serif;color:#7dd3fc;direction:ltr}
+.auth-input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(148,163,184,.22);background:rgba(7,12,24,.75);color:#fff;font:600 14.5px Cairo,Poppins,sans-serif;transition:border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.auth-input:focus{outline:none;border-color:var(--cyan);background:rgba(9,16,32,.95);box-shadow:0 0 0 3px rgba(0,229,255,.16),0 0 18px rgba(37,99,235,.25)}
+.auth-input::placeholder{color:#64748b;font-weight:400}
+.otp-input{text-align:center;letter-spacing:8px;font:800 22px Poppins,monospace;direction:ltr}
+.auth-btn{width:100%;padding:13px 18px;border-radius:16px;border:0;font-weight:800;font-size:15px;background:linear-gradient(120deg,var(--cyan),var(--electric));color:#04101f;box-shadow:0 8px 26px rgba(0,229,255,.28),0 0 20px rgba(37,99,235,.25);transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease}
+.auth-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,229,255,.38),0 0 26px rgba(37,99,235,.35)}
+.auth-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.auth-ghost{width:100%;margin-top:9px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;font-size:13px;font-weight:600;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.auth-ghost:hover:not(:disabled){border-color:var(--cyan);color:#fff;background:rgba(0,229,255,.08)}
+.auth-msg{margin-top:12px;min-height:20px;font-size:13px;line-height:1.55;text-align:center;font-weight:600}
+.auth-msg.err{color:#fca5a5}.auth-msg.ok{color:#4ade80}.auth-msg.info{color:#7dd3fc}
+.otp-target{margin-bottom:14px;padding:10px 12px;border-radius:14px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);font-size:13px;color:#bae6fd;text-align:center;direction:ltr;overflow-wrap:anywhere}
+
+.session-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 18px;padding:12px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(15,23,42,.78),rgba(11,19,38,.88));border:1px solid rgba(0,229,255,.24);box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.session-bar[hidden]{display:none!important}
+.session-user{display:flex;align-items:center;gap:10px;min-width:0}
+.session-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35);flex:none}
+.session-meta{min-width:0}
+.session-name{font-weight:800;font-size:14.5px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session-sub{font-size:12px;color:#94a3b8;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.session-badge{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.28)}
+.logout-btn{padding:7px 14px;border-radius:13px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;font-size:13px;font-weight:700;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.logout-btn:hover{background:rgba(239,68,68,.24);border-color:#f87171;transform:translateY(-1px)}
+
 /* journey selection + learning dashboard */
-.mode-select{margin:12px auto 28px;padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(8,13,24,.98));border:1px solid rgba(0,229,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.mode-select{margin:12px auto 28px;padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.88),rgba(8,13,24,.94));border:1px solid rgba(0,229,255,.26);box-shadow:0 18px 50px rgba(0,0,0,.3),0 0 30px rgba(37,99,235,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .mode-head{text-align:center;margin-bottom:22px}.mode-head h2,.ld-head h2{font-size:clamp(24px,4vw,36px);margin:10px 0}.mode-head p,.ld-head p{color:#94a3b8;line-height:1.8}
 .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.mode-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 18px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);transition:.25s}
-.mode-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 26px rgba(0,229,255,.1)}.mode-card.visitor{--mc:#22c55e}.mode-card.learner{--mc:#00e5ff}.mode-ico{font-size:42px;width:74px;height:74px;display:grid;place-items:center;border-radius:22px;background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 40%,transparent)}.mode-card strong{font:700 21px Poppins,sans-serif;color:var(--mc);direction:ltr}.mode-card small{font-size:13px;color:#cbd5e1;line-height:1.7}.mode-go{font:700 12px Poppins,sans-serif;letter-spacing:1px;color:var(--mc);margin-top:5px}
+.mode-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 18px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);transition:.25s ease}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 26px rgba(0,229,255,.16),0 0 20px rgba(37,99,235,.16)}.mode-card.visitor{--mc:#22c55e}.mode-card.learner{--mc:#00e5ff}.mode-ico{font-size:42px;width:74px;height:74px;display:grid;place-items:center;border-radius:22px;background:color-mix(in srgb,var(--mc) 12%,transparent);border:1px solid color-mix(in srgb,var(--mc) 40%,transparent)}.mode-card strong{font:700 21px Poppins,sans-serif;color:var(--mc);direction:ltr}.mode-card small{font-size:13px;color:#cbd5e1;line-height:1.7}.mode-go{font:700 12px Poppins,sans-serif;letter-spacing:1px;color:var(--mc);margin-top:5px}
 .learn-dash{margin:26px 0;padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(8,13,24,.98));border:1px solid rgba(0,229,255,.2)}.learn-dash[hidden]{display:none!important}.ld-head{text-align:center;margin-bottom:24px}.backmode{display:block;margin:0 auto 18px;padding:8px 18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(0,229,255,.25);color:#a5f3fc}.ld-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ld-card{cursor:pointer;text-align:center;padding:22px 14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.25s}.ld-card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}.ld-card .icon{font-size:36px}.ld-card h3{direction:ltr;font:700 17px Poppins,sans-serif;margin:8px 0;color:var(--c)}.ld-card p{font-size:13px;color:#94a3b8}.ld-card .meta{font-size:11px;color:var(--c);margin-top:10px}
 .quiz-box{margin-top:26px;padding:22px;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:20px;background:rgba(0,0,0,.18)}.quiz-box h3{margin-bottom:12px}.quiz-question{font-size:18px;font-weight:700;margin:12px 0}.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quiz-options button{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}.quiz-options button:hover{border-color:var(--ac)}.quiz-feedback{min-height:26px;color:var(--ac);font-weight:700;margin-top:10px}.quiz-next{margin-top:10px;padding:10px 20px;border-radius:22px;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}.quiz-next:disabled{opacity:.45;cursor:not-allowed}.quiz-progress{color:var(--ac);font-size:13px;font-weight:700;margin:10px 0}.quiz-result{text-align:center;padding:14px}.quiz-score{font-size:38px;font-weight:900;color:var(--ac);margin:12px}.quiz-result button{margin:6px}
 body.learning-mode #chips,body.learning-mode .cta{display:none}body.learning-mode #hud #quest,body.learning-mode #hud #inv,body.learning-mode #hud #learnhud{display:none!important}body.visitor-mode #chips,body.visitor-mode #rooms,body.visitor-mode #panel,body.visitor-mode .cta{display:none!important}body.learning-mode .hint{display:none}
@@ -208,6 +248,7 @@ header{padding:36px 14px 18px}.stage{padding:16px 12px;gap:16px;border-radius:22
 .bar button{padding:6px 10px;font-size:12px}
 #vm{padding:60px 8px 16px}
 .dr-quiz{font-size:14px}
+.auth-card{padding:22px 16px;border-radius:22px}.session-bar{padding:10px 12px;border-radius:16px}
 }
 @media(max-height:520px){#quizFab{bottom:14px}#vm #vcv{height:36vh}}
 /* find-the-object game */
@@ -242,7 +283,7 @@ header p{font-size:14px;margin-top:6px}.sub{font-size:11px;margin-top:8px}
 /* mobile performance: no blur filters or looping glow animations on top of the 3D canvas */
 @media(pointer:coarse),(max-width:700px){
 .glow{display:none}body{background-attachment:scroll}
-*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#hud *,#stage *,#drawer *,.ov *,#vm *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #menuBtn.pulse,#quizFab{animation:none!important}
 .ov{background:rgba(2,6,14,.92)}#vm{background:rgba(0,0,0,.93)}
 #stage,#drawer,.ov-box{box-shadow:none!important}
@@ -355,6 +396,48 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div>
+
+<!-- Welcome & Registration + Email OTP Gate -->
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-top">
+      <div class="auth-ico">🏡</div>
+      <div class="auth-pill">SMART HOME · SEU ACCESS</div>
+      <h2 id="authTitle">Willkommen im <span>Smart Home</span></h2>
+      <p class="auth-sub" id="authSub">سجّل بياناتك لتأكيد بريدك الإلكتروني عبر رمز OTP وحفظ رحلتك وتقدّمك تلقائياً.</p>
+    </div>
+
+    <form id="authRegisterForm" class="auth-step" novalidate>
+      <div class="auth-field">
+        <label for="authFullName">الاسم بالكامل <span>Full Name</span></label>
+        <input id="authFullName" class="auth-input" type="text" autocomplete="name" placeholder="مثال: شادي أحمد / Shady Ahmed" required>
+      </div>
+      <div class="auth-field">
+        <label for="authEmail">البريد الإلكتروني <span>Email Address</span></label>
+        <input id="authEmail" class="auth-input" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required>
+      </div>
+      <div class="auth-field">
+        <label for="authPhone">رقم الهاتف <span>Phone Number</span></label>
+        <input id="authPhone" class="auth-input" type="tel" dir="ltr" autocomplete="tel" placeholder="+20 100 000 0000" required>
+      </div>
+      <button id="authContinueBtn" class="auth-btn" type="submit">Continue · متابعة وإرسال رمز التحقق ←</button>
+    </form>
+
+    <form id="authOtpForm" class="auth-step" hidden novalidate>
+      <div class="otp-target" id="authOtpTarget"></div>
+      <div class="auth-field">
+        <label for="authOtpCode">رمز التحقق من البريد <span>Email OTP Code</span></label>
+        <input id="authOtpCode" class="auth-input otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••••" required>
+      </div>
+      <button id="authVerifyBtn" class="auth-btn" type="submit">Verify &amp; Enter · تأكيد ودخول الرحلة</button>
+      <button id="authResendBtn" class="auth-ghost" type="button">↻ Resend OTP · إعادة إرسال الرمز</button>
+      <button id="authBackBtn" class="auth-ghost" type="button">← Edit details · تعديل البيانات</button>
+    </form>
+
+    <div id="authMsg" class="auth-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
 <header>
  <div class="logo">🏠</div>
  <h1>Willkommen im <span>Haus!</span></h1>
@@ -362,6 +445,20 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
  <div class="sub">SMART HOME EXPERIENCE</div>
 </header>
 <main class="wrap">
+ <div id="sessionBar" class="session-bar" hidden>
+  <div class="session-user">
+   <div class="session-avatar">👤</div>
+   <div class="session-meta">
+    <div class="session-name" id="sessionUserName"></div>
+    <div class="session-sub" id="sessionUserContact"></div>
+   </div>
+  </div>
+  <div class="session-actions">
+   <span class="session-badge" id="sessionJourneyBadge">Journey: Ready</span>
+   <button id="logoutBtn" class="logout-btn" type="button" onclick="logoutUser()">Logout · خروج</button>
+  </div>
+ </div>
+
  <section id="modeSelect" class="mode-select">
   <div class="mode-head"><span class="badge">CHOOSE YOUR EXPERIENCE</span><h2>Two journeys. <span>One smart home.</span></h2><p>استكشف البيت أو ابدأ رحلة تعليم الألماني — كل تجربة مستقلة عن التانية.</p></div>
   <div class="mode-grid">
@@ -409,7 +506,7 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const MODEL_IMAGES=[];
-const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Das Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
+const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Der Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
 function en(d,a){return EA[a]||EN[d]||''}
 const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
 const $=id=>document.getElementById(id);
@@ -617,20 +714,26 @@ const learnedWords=new Set();const store={get(k){return storageGet(k)},set(k,v){
 function saveRevealed(){const o={};for(const k in revealed)o[k]=[...revealed[k]];store.set('smh_revealed',JSON.stringify(o));store.set('smh_save_version','3')}
 function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress()}
 window.addEventListener('pagehide',flushProgress);window.addEventListener('beforeunload',flushProgress);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});let LB=null,learnSet=new Set();let learningUnlocked=false;let journeyMode='';const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
+function setJourneyChoice(mode){
+  journeyMode=mode||'';
+  try{if(journeyMode)storageSet('smh_selected_journey',journeyMode);else storageRemove('smh_selected_journey')}catch(_){}
+  if(typeof window.SMH_UPDATE_SESSION_UI==='function')window.SMH_UPDATE_SESSION_UI();
+  if(journeyMode&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();
+}
 function updateLearningHUD(){const n=learnedWords.size,total=new Set(ROOMS.flatMap(r=>r.w.map(w=>w[0]))).size;$('learnedCount').textContent=n;$('totalWords').textContent=total;$('learnfill').style.width=(n/total*100)+'%'}
-function unlockLearning(){if(learningUnlocked)return;learningUnlocked=true;$('learnhud').classList.add('on');$('learnhint').textContent='Vocabulary unlocked! Tap objects to learn meaning, hear pronunciation, and collect words.';$('quest').textContent='🎓 Learning unlocked! Explore objects, listen, and collect German words.';toast('🎓 Vocabulary unlocked! · بدأ التعلم داخل البيت');}
+function unlockLearning(){if(learningUnlocked)return;learningUnlocked=true;$('learnhud').classList.add('on');$('learnhint').textContent='Vocabulary unlocked! Tap an object to learn meaning, hear pronunciation, and collect words.';$('quest').textContent='🎓 Learning unlocked! Explore objects, listen, and collect German words.';toast('🎓 Vocabulary unlocked! · بدأ التعلم داخل البيت');}
 function roomAt(x,z){if(z>0)return'Garden & entrance | الحديقة والمدخل';if(x<2)return z<-9.9?'Kitchen | المطبخ':'Living & dining | الصالة والسفرة';return z>-5?'Front bedroom & desk | غرفة النوم الأمامية':z>-7.5?'Bathroom | الحمام':'Back bedroom | غرفة النوم الخلفية'}
 function doorTxt(a,e){const el=ITEMS[DOOR.userData.item].el;el.lastChild.textContent=a;el.children[1].textContent=e}
 function resetQuest(){hasKey=false;doorOpen=false;DP.rotation.y=0;KEY.visible=true;if(!COL.includes(DCOL))COL.push(DCOL);$('inv').textContent='';$('quest').textContent='';doorTxt('🔒 مقفول — محتاج المفتاح','🔒 Locked — you need the key')}
 function clearQuest(){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=0;KEY.visible=true;$('quest').textContent='';$('inv').textContent='';doorTxt('اضغط هنا ← رحلة زائر 🚶','Click to start the visitor tour 🚶')}
-function tourStart(){journeyMode='visitor';document.body.classList.add('visitor-mode');document.body.classList.remove('learning-mode');TOUR.on=true;learningUnlocked=false;$('learnhud').classList.remove('on');TOUR.x=.4;TOUR.z=1.2;TOUR.yaw=0;TOUR.pit=0;TOUR.r='';window.toast&&toast('🚶 Visitor tour · Walk with joystick/arrows, drag to look · Esc exits');C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';resetQuest();restoreVisitorProgress()}
+function tourStart(){setJourneyChoice('visitor');document.body.classList.add('visitor-mode');document.body.classList.remove('learning-mode');TOUR.on=true;learningUnlocked=false;$('learnhud').classList.remove('on');TOUR.x=.4;TOUR.z=1.2;TOUR.yaw=0;TOUR.pit=0;TOUR.r='';window.toast&&toast('🚶 Visitor tour · Walk with joystick/arrows, drag to look · Esc exits');C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';resetQuest();restoreVisitorProgress()}
 function tourEnd(){if(journeyMode==='learning'&&TOUR.on){exitLesson();return}TOUR.on=false;TOUR.jx=TOUR.jy=0;C.fov=35;C.updateProjectionMatrix();stage.classList.remove('tour');$('hud').style.display='none';clearQuest();CEIL.visible=false;document.body.style.overflow='';document.body.classList.remove('visitor-mode','learning-mode');if(journeyMode==='learning'){$('learnDash').hidden=false;$('modeSelect').hidden=true;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show')}}
-function startVisitorMode(){document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');journeyMode='visitor';$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');tourStart()}
-function startLearningMode(){journeyMode='learning';document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');$('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');renderLessonCards();$('learnDash').hidden=false}
+function startVisitorMode(){document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');setJourneyChoice('visitor');$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');tourStart()}
+function startLearningMode(){setJourneyChoice('learning');document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');$('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');renderLessonCards();$('learnDash').hidden=false}
 function renderLessonCards(){
  $('ldStats').innerHTML=`<span>⭐ XP: <b>${XP}</b></span><span>🏅 Lessons: <b>${completedLessons.size} / ${ROOMS.length}</b></span><button class="rst" onclick="resetProgress()">↺ Reset progress · مسح التقدم</button>`;
  $('ldGrid').innerHTML=ROOMS.map((r,i)=>{const un=i===0||completedLessons.has(i-1),dn=completedLessons.has(i),st=STARS[i]||0;return `<button class="ld-card ${un?'':'locked'} ${dn?'done':''}" style="--c:${r.c}" ${un?`onclick="startLesson(${i})"`:'disabled'}><div class="icon">${un?r.ic:'🔒'}</div><h3>Lesson ${i+1} · ${r.de}</h3><p>${r.ar}</p><div class="meta">${dn?'✅ Passed '+'⭐'.repeat(st):un?`${r.w.length} words · pass the quiz ${PASS}/${QN}`:'🔒 Pass Lesson '+i+' quiz first · اجتز اختبار الدرس '+i}</div></button>`}).join('')}
-function backToModes(){if(TOUR.on)tourEnd();journeyMode='';$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show')}
+function backToModes(){if(TOUR.on)tourEnd();setJourneyChoice('');$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show')}
 let LSN=-1,curW=0,rstArm=0;
 const LSTART=[[.4,2.4,0],[1,-1,1],[.3,-8.6,.3],[3.6,-8.6,-.2],[2.9,-5.6,-.77],[3.4,-1.5,-1.75]];
 const LBOUNDS=[[-5.7,5.7,.3,4.2],[-3.3,1.8,-9.7,-.25],[-3.3,1.8,-11.8,-6],[2.3,5.2,-11.8,-7.7],[2.3,5.2,-7.3,-5.2],[2.3,5.2,-4.8,-.25]];
@@ -640,7 +743,7 @@ const shuffle=a=>a.slice().sort(()=>Math.random()-.5);
 function resetProgress(){if(Date.now()-rstArm>3000){rstArm=Date.now();toast('Tap again to confirm reset · اضغط تاني للتأكيد');return}completedLessons.clear();for(const k in STARS)delete STARS[k];XP=0;for(const k in revealed)delete revealed[k];learnedWords.clear();store.set('smh_revealed','{}');store.set('smh_completed_lessons','[]');store.set('smh_stars','{}');store.set('smh_xp','0');store.set(VISITOR_KEY,'{}');hasKey=false;doorOpen=false;updateLearningHUD();renderLessonCards();toast('Progress reset · تم مسح التقدم')}
 function startLesson(i){
 if(i>0&&!completedLessons.has(i-1)){toast('🔒 Pass the previous lesson quiz first · اجتز اختبار الدرس السابق لفتح هذا الدرس');return}
-journeyMode='learning';document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');
+setJourneyChoice('learning');document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');
 $('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');
 learningUnlocked=true;LSN=i;learnSet=new Set(ROOMS[i].w.map(w=>w[0]));LB=LBOUNDS[i];revealed[i]=revealed[i]||new Set();
 const s=LSTART[i];TOUR.on=true;TOUR.x=s[0];TOUR.z=s[1];TOUR.yaw=s[2];TOUR.pit=0;TOUR.r='';
@@ -896,36 +999,142 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
 
 
-// ===== Supabase cloud progress sync =====
+// ===== Supabase Auth (Email OTP) + Profile & Journey + Cloud Progress Sync =====
 (function(){
   const SUPABASE_URL = 'https://rhvbmwrurtamhicwngev.supabase.co';
+  // Uses the existing non-secret public publishable key already in this frontend
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-BwR-ozMX7-vy2J-8FziBw_huG_K9le';
   const TABLE = 'progress_state';
-  const ITEM_KEY_NAME = 'smh_cloud_item_key';
+  const PROFILE_STORAGE_KEY = 'smh_user_profile_v1';
+  const PENDING_AUTH_KEY = 'smh_pending_auth_v1';
 
   const $status = (msg) => {
     if (typeof toast === 'function') toast(msg);
     else console.info('[Smart Home cloud]', msg);
   };
 
+  const setAuthMsg = (text, kind = '') => {
+    const el = $('authMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  };
+
   if (!window.supabase || SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) {
-    console.warn('Supabase not configured yet: add your sb_publishable key.');
+    console.warn('Supabase not configured yet: add your publishable key.');
+    setAuthMsg('تعذر تهيئة خدمة التحقق في المتصفح حالياً.', 'err');
     return;
   }
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let timer = null, ready = false, applying = false, lastJson = '';
-  let itemKey = '';
+  let currentSession = null;
+  let activeItemKey = '';
+  let pendingAuth = null;
+  let profile = { fullName: '', email: '', phone: '' };
 
-  try {
-    itemKey = localStorage.getItem(ITEM_KEY_NAME) || '';
-    if (!itemKey) {
-      itemKey = (crypto.randomUUID ? crypto.randomUUID() : 'smh-' + Date.now() + '-' + Math.random().toString(36).slice(2));
-      localStorage.setItem(ITEM_KEY_NAME, itemKey);
+  function loadStoredProfile() {
+    try {
+      const raw = storageGet(PROFILE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          profile = {
+            fullName: String(parsed.fullName || '').trim(),
+            email: String(parsed.email || '').trim().toLowerCase(),
+            phone: String(parsed.phone || '').trim()
+          };
+        }
+      }
+    } catch (_) {}
+    try {
+      const pRaw = storageGet(PENDING_AUTH_KEY);
+      if (pRaw) {
+        const pParsed = JSON.parse(pRaw);
+        if (pParsed && pParsed.email) {
+          pendingAuth = {
+            fullName: String(pParsed.fullName || '').trim(),
+            email: String(pParsed.email || '').trim().toLowerCase(),
+            phone: String(pParsed.phone || '').trim()
+          };
+        }
+      }
+    } catch (_) {}
+  }
+
+  function saveStoredProfile() {
+    try {
+      storageSet(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    } catch (_) {}
+  }
+
+  function clearStoredProfile() {
+    profile = { fullName: '', email: '', phone: '' };
+    pendingAuth = null;
+    try {
+      storageRemove(PROFILE_STORAGE_KEY);
+      storageRemove(PENDING_AUTH_KEY);
+      storageRemove('smh_selected_journey');
+    } catch (_) {}
+  }
+
+  function updateSessionUI() {
+    const bar = $('sessionBar');
+    const authed = !!(currentSession && currentSession.user);
+    if (!bar) return;
+    if (!authed) {
+      bar.hidden = true;
+      return;
     }
-  } catch (e) {
-    itemKey = 'smh-' + Date.now() + '-' + Math.random().toString(36).slice(2);
-    console.warn('Could not persist this browser identifier:', e);
+    bar.hidden = false;
+    const meta = currentSession.user.user_metadata || {};
+    const displayName = profile.fullName || meta.full_name || currentSession.user.email || 'User';
+    const emailText = profile.email || currentSession.user.email || '';
+    const phoneText = profile.phone || meta.phone || '';
+    $('sessionUserName').textContent = displayName;
+    $('sessionUserContact').textContent = [emailText, phoneText].filter(Boolean).join(' · ');
+
+    const jLabel = journeyMode === 'visitor'
+      ? '🚶 Visitor Journey'
+      : journeyMode === 'learning'
+        ? '🎓 Learning Journey'
+        : '✨ Choose Journey';
+    $('sessionJourneyBadge').textContent = jLabel;
+  }
+
+  window.SMH_UPDATE_SESSION_UI = updateSessionUI;
+
+  function showAuthGate(step = 'register', message = '', kind = '') {
+    const gate = $('authGate');
+    if (!gate) return;
+    gate.hidden = false;
+    requestAnimationFrame(() => gate.classList.remove('hide'));
+
+    const regForm = $('authRegisterForm');
+    const otpForm = $('authOtpForm');
+    if (step === 'otp') {
+      regForm.hidden = true;
+      otpForm.hidden = false;
+      const targetEmail = (pendingAuth && pendingAuth.email) || $('authEmail').value.trim();
+      $('authOtpTarget').textContent = 'OTP sent to: ' + targetEmail;
+      setTimeout(() => { if ($('authOtpCode')) $('authOtpCode').focus(); }, 60);
+    } else {
+      regForm.hidden = false;
+      otpForm.hidden = true;
+      if (profile.fullName && !$('authFullName').value) $('authFullName').value = profile.fullName;
+      if (profile.email && !$('authEmail').value) $('authEmail').value = profile.email;
+      if (profile.phone && !$('authPhone').value) $('authPhone').value = profile.phone;
+    }
+    if (message) setAuthMsg(message, kind);
+  }
+
+  function hideAuthGate() {
+    const gate = $('authGate');
+    if (!gate) return;
+    gate.classList.add('hide');
+    setTimeout(() => {
+      if (currentSession && currentSession.user) gate.hidden = true;
+    }, 320);
   }
 
   function safeRevealedObj() {
@@ -943,7 +1152,16 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
   function snapshot(){
     return {
-      version: 1,
+      version: 2,
+      user: {
+        id: currentSession && currentSession.user ? currentSession.user.id : null,
+        fullName: profile.fullName || '',
+        email: profile.email || (currentSession && currentSession.user ? currentSession.user.email : '') || '',
+        phone: profile.phone || ''
+      },
+      selectedJourney: (typeof journeyMode === 'string' && journeyMode)
+        ? journeyMode
+        : (storageGet('smh_selected_journey') || ''),
       revealed: safeRevealedObj(),
       completedLessons: (typeof completedLessons !== 'undefined' && completedLessons instanceof Set) ? [...completedLessons] : [],
       stars: (typeof STARS !== 'undefined' && STARS && typeof STARS === 'object') ? {...STARS} : {},
@@ -960,6 +1178,20 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     if (!data || typeof data !== 'object') return;
     applying = true;
     try {
+      if (data.user && typeof data.user === 'object') {
+        profile = {
+          fullName: String(data.user.fullName || profile.fullName || '').trim(),
+          email: String(data.user.email || profile.email || '').trim().toLowerCase(),
+          phone: String(data.user.phone || profile.phone || '').trim()
+        };
+        saveStoredProfile();
+      }
+
+      if (typeof data.selectedJourney === 'string' && data.selectedJourney) {
+        journeyMode = data.selectedJourney;
+        try { storageSet('smh_selected_journey', journeyMode); } catch (_) {}
+      }
+
       const rv = data.revealed && typeof data.revealed === 'object' ? data.revealed : {};
       if (typeof revealed !== 'undefined' && revealed && typeof revealed === 'object') {
         for (const k in revealed) delete revealed[k];
@@ -1015,19 +1247,20 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       if (typeof renderLessonCards === 'function') renderLessonCards();
       if (typeof draw === 'function' && typeof cur === 'number' && cur >= 0) draw();
       if (typeof lights === 'function') lights();
+      updateSessionUI();
     } finally {
       applying = false;
     }
   }
 
   async function saveNow(){
-    if (!ready || applying) return;
+    if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
     const data = snapshot();
     const json = JSON.stringify(data);
     if (json === lastJson) return;
 
     const { error } = await client.from(TABLE).upsert({
-      item_key: itemKey,
+      item_key: activeItemKey,
       data: { ...data, updatedAt: new Date().toISOString() }
     }, { onConflict: 'item_key' });
 
@@ -1041,25 +1274,84 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   }
 
   window.SMH_REMOTE_SCHEDULE = function(){
-    if (!ready || applying) return;
+    if (!ready || applying || !currentSession || !currentSession.user) return;
+    updateSessionUI();
     clearTimeout(timer);
     timer = setTimeout(saveNow, 700);
   };
   window.SMH_REMOTE_SAVE_NOW = saveNow;
 
-  async function init(){
-    try {
-      if (client.auth && typeof client.auth.signInAnonymously === 'function') {
-        const { data: authData } = await client.auth.getSession();
-        if (!authData || !authData.session) {
-          await client.auth.signInAnonymously().catch(() => {});
-        }
-      }
+  function applyReturningJourneyPreference() {
+    const pref = journeyMode || storageGet('smh_selected_journey') || '';
+    if (pref === 'learning') {
+      journeyMode = 'learning';
+      document.body.classList.add('learning-mode');
+      document.body.classList.remove('visitor-mode');
+      $('modeSelect').hidden = true;
+      $('learnDash').hidden = false;
+      $('top').hidden = true;
+      $('rooms').hidden = true;
+      if (typeof renderLessonCards === 'function') renderLessonCards();
+    } else if (pref === 'visitor') {
+      journeyMode = 'visitor';
+      document.body.classList.add('visitor-mode');
+      document.body.classList.remove('learning-mode');
+      $('modeSelect').hidden = true;
+      $('learnDash').hidden = true;
+      $('top').hidden = false;
+      $('rooms').hidden = true;
+    } else {
+      $('modeSelect').hidden = false;
+      $('learnDash').hidden = true;
+      $('top').hidden = false;
+    }
+    updateSessionUI();
+  }
 
+  async function syncSessionUser(session, isFreshVerify = false) {
+    currentSession = session && session.user ? session : null;
+    if (!currentSession || !currentSession.user) {
+      ready = false;
+      activeItemKey = '';
+      lastJson = '';
+      updateSessionUI();
+      showAuthGate(pendingAuth ? 'otp' : 'register');
+      return;
+    }
+
+    const u = currentSession.user;
+    const meta = u.user_metadata || {};
+    const mergedFromPending = isFreshVerify && pendingAuth && pendingAuth.email === (u.email || '').toLowerCase();
+
+    profile = {
+      fullName: (mergedFromPending && pendingAuth.fullName) || profile.fullName || meta.full_name || '',
+      email: (u.email || (mergedFromPending && pendingAuth.email) || profile.email || '').toLowerCase(),
+      phone: (mergedFromPending && pendingAuth.phone) || profile.phone || meta.phone || ''
+    };
+
+    if (mergedFromPending && (profile.fullName || profile.phone)) {
+      try {
+        await client.auth.updateUser({
+          data: {
+            full_name: profile.fullName,
+            phone: profile.phone
+          }
+        });
+      } catch (_) {}
+      pendingAuth = null;
+      try { storageRemove(PENDING_AUTH_KEY); } catch (_) {}
+    }
+
+    saveStoredProfile();
+    activeItemKey = 'user_' + u.id;
+    hideAuthGate();
+    updateSessionUI();
+
+    try {
       const { data: row, error } = await client
         .from(TABLE)
         .select('data')
-        .eq('item_key', itemKey)
+        .eq('item_key', activeItemKey)
         .maybeSingle();
 
       if (error) throw error;
@@ -1067,15 +1359,218 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       ready = true;
       if (row && row.data) {
         applySnapshot(row.data);
+        if (mergedFromPending) {
+          profile.fullName = (pendingAuth && pendingAuth.fullName) || profile.fullName;
+          profile.phone = (pendingAuth && pendingAuth.phone) || profile.phone;
+          saveStoredProfile();
+        }
         lastJson = JSON.stringify(snapshot());
-        $status('☁️ تم استرجاع تقدمك من السحابة');
+        applyReturningJourneyPreference();
+        $status('☁️ أهلاً ' + (profile.fullName || u.email) + ' — تم استعادة بياناتك وتقدّمك');
       } else {
         await saveNow();
-        $status('☁️ الحفظ السحابي جاهز');
+        applyReturningJourneyPreference();
+        $status('☁️ تم تفعيل حسابك وحفظ بياناتك بنجاح');
       }
     } catch (e) {
-      console.error('Supabase initialization failed:', e);
-      $status('⚠️ تعذر الاتصال بـ Supabase. تأكد من جدول progress_state وسياسة RLS.');
+      ready = true;
+      console.error('Supabase user progress sync failed:', e);
+      applyReturningJourneyPreference();
+      $status('⚠️ تم تسجيل الدخول، راجع جدول progress_state وسياسة RLS في Supabase.');
+    }
+  }
+
+  async function sendEmailOtp(values, isResend = false) {
+    const btn = isResend ? $('authResendBtn') : $('authContinueBtn');
+    const origText = btn ? btn.textContent : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = isResend ? 'جاري إعادة الإرسال...' : 'جاري إرسال رمز التحقق...';
+    }
+    setAuthMsg('جاري إرسال رمز التحقق إلى بريدك الإلكتروني...', 'info');
+
+    try {
+      const { error } = await client.auth.signInWithOtp({
+        email: values.email,
+        options: {
+          shouldCreateUser: true,
+          data: {
+            full_name: values.fullName,
+            phone: values.phone
+          }
+        }
+      });
+      if (error) throw error;
+
+      pendingAuth = { ...values };
+      try { storageSet(PENDING_AUTH_KEY, JSON.stringify(pendingAuth)); } catch (_) {}
+      showAuthGate('otp', 'تم إرسال رمز التحقق (OTP) إلى ' + values.email + ' · تفقد صندوق الوارد أو الرسائل غير المرغوب فيها.', 'ok');
+    } catch (err) {
+      console.error('OTP send error:', err);
+      setAuthMsg('تعذر إرسال الرمز: ' + (err && err.message ? err.message : 'تحقق من إعدادات البريد في Supabase.'), 'err');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+  }
+
+  $('authRegisterForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullName = $('authFullName').value.trim();
+    const email = $('authEmail').value.trim().toLowerCase();
+    const phone = $('authPhone').value.trim();
+
+    if (!fullName) {
+      setAuthMsg('من فضلك أدخل الاسم بالكامل (Full Name).', 'err');
+      $('authFullName').focus();
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setAuthMsg('من فضلك أدخل بريدًا إلكترونيًا صحيحًا (Email Address).', 'err');
+      $('authEmail').focus();
+      return;
+    }
+    if (!phone || phone.replace(/\D/g, '').length < 6) {
+      setAuthMsg('من فضلك أدخل رقم هاتف صحيح (Phone Number).', 'err');
+      $('authPhone').focus();
+      return;
+    }
+
+    await sendEmailOtp({ fullName, email, phone }, false);
+  });
+
+  $('authOtpForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = (pendingAuth && pendingAuth.email) || $('authEmail').value.trim().toLowerCase();
+    const token = $('authOtpCode').value.trim().replace(/\s+/g, '');
+
+    if (!email) {
+      showAuthGate('register', 'انتهت الجلسة المؤقتة، أدخل بياناتك مرة أخرى.', 'err');
+      return;
+    }
+    if (!token || token.length < 4) {
+      setAuthMsg('من فضلك أدخل رمز التحقق المرسل إلى بريدك الإلكتروني.', 'err');
+      $('authOtpCode').focus();
+      return;
+    }
+
+    const btn = $('authVerifyBtn');
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'جاري التحقق...';
+    setAuthMsg('جاري التحقق من الرمز...', 'info');
+
+    try {
+      const { data, error } = await client.auth.verifyOtp({
+        email,
+        token,
+        type: 'email'
+      });
+      if (error) throw error;
+
+      setAuthMsg('تم التحقق بنجاح! جاري تحميل رحلتك...', 'ok');
+      await syncSessionUser(data.session, true);
+    } catch (err) {
+      console.error('OTP verify error:', err);
+      setAuthMsg('رمز التحقق غير صحيح أو منتهي الصلاحية: ' + (err && err.message ? err.message : 'حاول مجددًا.'), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+
+  $('authResendBtn').addEventListener('click', async () => {
+    const target = pendingAuth || {
+      fullName: $('authFullName').value.trim(),
+      email: $('authEmail').value.trim().toLowerCase(),
+      phone: $('authPhone').value.trim()
+    };
+    if (!target.email) {
+      showAuthGate('register', 'أدخل البريد الإلكتروني أولاً.', 'err');
+      return;
+    }
+    await sendEmailOtp(target, true);
+  });
+
+  $('authBackBtn').addEventListener('click', () => {
+    showAuthGate('register', 'يمكنك تعديل بياناتك ثم إعادة إرسال رمز التحقق.', 'info');
+  });
+
+  window.logoutUser = async function logoutUser() {
+    try {
+      if (ready && currentSession && currentSession.user) {
+        await saveNow();
+      }
+      if (typeof TOUR !== 'undefined' && TOUR.on) {
+        TOUR.on = false;
+        TOUR.jx = TOUR.jy = 0;
+        C.fov = 35;
+        C.updateProjectionMatrix();
+        stage.classList.remove('tour');
+        $('hud').style.display = 'none';
+        if (typeof CEIL !== 'undefined' && CEIL) CEIL.visible = false;
+        document.body.style.overflow = '';
+      }
+      document.body.classList.remove('visitor-mode', 'learning-mode');
+      journeyMode = '';
+      $('modeSelect').hidden = false;
+      $('learnDash').hidden = true;
+      $('top').hidden = false;
+      $('panel').classList.remove('show');
+      if (typeof closeOverlays === 'function') closeOverlays();
+
+      await client.auth.signOut();
+      currentSession = null;
+      ready = false;
+      activeItemKey = '';
+      lastJson = '';
+      clearStoredProfile();
+      if ($('authFullName')) $('authFullName').value = '';
+      if ($('authEmail')) $('authEmail').value = '';
+      if ($('authPhone')) $('authPhone').value = '';
+      if ($('authOtpCode')) $('authOtpCode').value = '';
+      updateSessionUI();
+      showAuthGate('register', 'تم تسجيل الخروج بنجاح.', 'info');
+      $status('تم تسجيل الخروج');
+    } catch (err) {
+      console.error('Logout error:', err);
+      $status('⚠️ حدث خطأ أثناء تسجيل الخروج');
+    }
+  };
+
+  client.auth.onAuthStateChange((_event, session) => {
+    if (!session || !session.user) {
+      currentSession = null;
+      ready = false;
+      activeItemKey = '';
+      updateSessionUI();
+      showAuthGate(pendingAuth ? 'otp' : 'register');
+    } else if (!currentSession || currentSession.user.id !== session.user.id) {
+      syncSessionUser(session, false);
+    }
+  });
+
+  async function init(){
+    loadStoredProfile();
+    if (profile.fullName && !$('authFullName').value) $('authFullName').value = profile.fullName;
+    if (profile.email && !$('authEmail').value) $('authEmail').value = profile.email;
+    if (profile.phone && !$('authPhone').value) $('authPhone').value = profile.phone;
+
+    try {
+      const { data: { session }, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (session && session.user) {
+        await syncSessionUser(session, false);
+      } else {
+        updateSessionUI();
+        showAuthGate(pendingAuth ? 'otp' : 'register');
+      }
+    } catch (e) {
+      console.error('Supabase session initialization failed:', e);
+      updateSessionUI();
+      showAuthGate('register', 'تعذر التحقق من الجلسة الحالية، يمكنك تسجيل الدخول بالبريد الإلكتروني.', 'err');
     }
   }
 
