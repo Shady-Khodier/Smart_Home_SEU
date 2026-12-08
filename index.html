@@ -172,7 +172,6 @@ footer{text-align:center;padding:24px;border-top:1px solid rgba(255,255,255,.07)
 body.learning-mode #chips,body.learning-mode .cta{display:none}body.learning-mode #hud #quest,body.learning-mode #hud #inv,body.learning-mode #hud #learnhud{display:none!important}body.visitor-mode #chips,body.visitor-mode #rooms,body.visitor-mode #panel,body.visitor-mode .cta{display:none!important}body.learning-mode .hint{display:none}
 @media(max-width:700px){.mode-grid{grid-template-columns:1fr}.ld-grid{grid-template-columns:repeat(2,1fr)}}
 
-
 /* ===== lessons: word drawer, word card, quiz (inside the 3D stage so they stay visible in full screen) ===== */
 #menuBtn{display:none;position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:14px;width:54px;height:54px;border-radius:16px;background:rgba(7,11,18,.9);border:1.5px solid var(--cyan);padding:14px 12px;z-index:6;box-shadow:0 0 18px rgba(0,229,255,.35)}
 #menuBtn i{display:block;height:3px;border-radius:2px;background:var(--cyan);margin:4px 0}
@@ -383,7 +382,6 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
 }
 @media (max-height:520px) and (orientation:landscape) {
   #stage{height:70svh;min-height:250px;max-height:420px}
-  /* Keep movement controls comfortably above the bottom edge in landscape. */
   #joy{bottom:calc(48px + env(safe-area-inset-bottom));width:96px;height:96px;left:16px}
   #knob{width:44px;height:44px}
   #dpad{bottom:calc(48px + env(safe-area-inset-bottom));right:16px}
@@ -391,7 +389,6 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
   #quizFab{bottom:calc(132px + env(safe-area-inset-bottom))}
   #th{display:none}
 }
-
 </style>
 </head>
 <body>
@@ -462,12 +459,12 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
  <section id="modeSelect" class="mode-select">
   <div class="mode-head"><span class="badge">CHOOSE YOUR EXPERIENCE</span><h2>Two journeys. <span>One smart home.</span></h2><p>استكشف البيت أو ابدأ رحلة تعليم الألماني — كل تجربة مستقلة عن التانية.</p></div>
   <div class="mode-grid">
-   <button class="mode-card visitor" onclick="startVisitorMode()"><span class="mode-ico">🚶</span><strong>Visitor Journey</strong><small>Explore the house freely · استكشف البيت بدون تعلم</small><span class="mode-go">EXPLORE THE HOUSE ↗</span></button>
-   <button class="mode-card learner" onclick="startLearningMode()"><span class="mode-ico">🎓</span><strong>Learning Journey</strong><small>Learn German room by room · تعلم الألماني غرفة بغرفة</small><span class="mode-go">START LEARNING ↗</span></button>
+   <button class="mode-card visitor" type="button" onclick="startVisitorMode()"><span class="mode-ico">🚶</span><strong>Visitor Journey</strong><small>Explore the house freely · استكشف البيت بدون تعلم</small><span class="mode-go">EXPLORE THE HOUSE ↗</span></button>
+   <button class="mode-card learner" type="button" onclick="startLearningMode()"><span class="mode-ico">🎓</span><strong>Learning Journey</strong><small>Learn German room by room · تعلم الألماني غرفة بغرفة</small><span class="mode-go">START LEARNING ↗</span></button>
   </div>
  </section>
  <section id="learnDash" class="learn-dash" hidden>
-  <div class="ld-head"><button class="backmode" onclick="backToModes()">← Back to journeys</button><div class="badge">GERMAN A1 · LEARNING PATH</div><h2>Learn German <span>at Home</span></h2><p>Start with Lesson 1. Reveal every word, then pass the quiz (6 / 8) to unlock the next lesson. Bonus: play the Find game for extra XP ⭐. · ابدأ بالدرس الأول، اكشف كل الكلمات، واجتز الاختبار (6 من 8) عشان يفتح اللي بعده.</p></div>
+  <div class="ld-head"><button class="backmode" type="button" onclick="backToModes()">← Back to journeys</button><div class="badge">GERMAN A1 · LEARNING PATH</div><h2>Learn German <span>at Home</span></h2><p>Start with Lesson 1. Reveal every word, then pass the quiz (6 / 8) to unlock the next lesson. Bonus: play the Find game for extra XP ⭐. · ابدأ بالدرس الأول، اكشف كل الكلمات، واجتز الاختبار (6 من 8) عشان يفتح اللي بعده.</p></div>
   <div class="ld-stats" id="ldStats"></div><div class="voicebox" style="text-align:center;margin:-6px 0 16px"></div><div class="ld-grid" id="ldGrid"></div>
  </section>
  <section class="stage" id="top">
@@ -496,7 +493,7 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
   <div class="st"><h2>Unser <span>Haus</span></h2><p>Discover the rooms · اكتشف أقسام المنزل الذكي</p></div>
   <div class="rg" id="rg"></div>
  </section>
- <div class="cta"><button onclick="startLearningMode()">🎓 Start Learning Journey ←</button></div>
+ <div class="cta"><button type="button" onclick="startLearningMode()">🎓 Start Learning Journey ←</button></div>
 </main>
 <footer><p>Smart Home Graduation Project</p><p style="margin-top:6px">Designed with <span>♥</span> using HTML, CSS &amp; JavaScript</p></footer>
 <div id="vm"><button id="vx">✕ Close · إغلاق</button><div class="vbox"><canvas id="vcv"></canvas><div class="vt"><b id="vde"></b><span id="ven"></span><span id="var"></span><div class="vbtns"><button id="vsp">🔊 Pronunciation · النطق</button><button id="vsp2">🐢 Slow · أبطأ</button><button id="vzo" aria-label="Zoom out">−</button><button id="vz" aria-label="Zoom in">+</button></div><div class="voicebox"></div><div id="vex"></div><div class="vh2">Drag to rotate · scroll or +/− to zoom · tap outside or Esc to close · اسحب للف الجسم</div></div></div></div>
@@ -506,9 +503,9 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const MODEL_IMAGES=[];
-const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Der Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
+const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Das Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
 function en(d,a){return EA[a]||EN[d]||''}
-const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
+const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Der Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
 const $=id=>document.getElementById(id);
 const stage=$('stage'),cv=$('cv');
 const MOB=(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||Math.min(screen.width,screen.height)<700);
@@ -582,7 +579,6 @@ box(.5,.35,.04,-1.6,1.2,.09,0x1c6b3a);glow(.04,.04,.04,-1.75,1.3,.115,0x33ff66);
 // kitchen (small, back-left) + bar partition beside the fridge
 box(4.5,.85,.6,-.75,.825,-11.63,0xe9e1d3);box(4.6,.05,.65,-.75,1.275,-11.63,0xd8d4cc,{roughness:.3});
 for(let i=1;i<6;i++)box(.015,.8,.01,-3+i*.75,.45,-11.32,0x8a8070);
-// Upper cabinet removed to uncover the sink area.
 box(3.2,1,.14,-1.9,.9,-9.9,GY);box(3.3,.05,.4,-1.9,1.425,-9.9,0xb08a5f);
 // ---------- items (name appears above, click = 3D) ----------
 RM=0;
@@ -605,7 +601,7 @@ for(let k=0;k<=n;k++)box(.1,1,.1,x1+dx*k,.94,z1+dz*k,W);[.7,1,1.3].forEach(y=>{c
 fence(-3.9,3.85,-.22,3.85);fence(.82,3.85,5.9,3.85);fence(-3.9,3.85,-3.9,.05);fence(5.9,3.85,5.9,.05);fence(-3.9,.05,-3.5,.05);fence(5.5,.05,5.9,.05);
 [[-.9,.6],[.9,.6],[-.9,3.6],[.9,3.6]].forEach(a=>item('Das Licht','إنارة الحديقة',()=>{const g=grp(a[0],a[1],0,.46);lc(g,.025,.18,0,0,0,0x333333);const m=new THREE.Mesh(new THREE.SphereGeometry(.09,12,12),new THREE.MeshBasicMaterial({color:0xffe2a0}));m.position.set(0,.24,0);g.add(m)}));
 item('Der Sensor','حساس الضوء LDR',()=>{box(.06,.12,.12,5.6,1.75,-9,0xdddddd);glow(.03,.05,.05,5.64,1.75,-9,0xff9a2a)});
-// living room (biggest): TV on left wall, sofa in the middle facing it, dining inside the living area
+// living room
 RM=1;
 item('Der Fernseher','التلفاز',()=>{const g=grp(-3.2,-3,Math.PI/2);lb(g,1.5,.45,.4,0,0,0,0x6b4a2f);lb(g,.4,.04,.2,0,.45,0,0x222222);lb(g,1.2,.7,.05,0,.49,0,0x0b0c0e);lb(g,1.15,.65,.01,0,.52,.03,0x10202e,{emissive:0x1b3a52,emissiveIntensity:.5})});
 item('Das Sofa','الكنبة',()=>sofa(-.4,-3,-Math.PI/2,2.6));
@@ -618,7 +614,7 @@ item('Die Pflanze','النبات',()=>{const g=grp(-3.1,-.45,0);lc(g,.14,.25,0,0
 item('Das Fenster','النافذة',()=>{win(-3.595,1.35,-6.5,1,.7,'x');win(-3.405,1.35,-6.5,1,.7,'x')});
 item('Die Klimaanlage','المكيف',()=>{box(.2,.28,.95,-3.33,1.55,-5,0xf4f4f4);box(.04,.05,.8,-3.22,1.45,-5,0xcfd3d8);glow(.03,.03,.03,-3.22,1.62,-4.6,0x33ff66)});
 item('Der Sensor','حساس الحركة PIR',()=>{box(.1,.2,.2,-3.38,1.7,-8,0xf4f4f4);const d=new THREE.Mesh(new THREE.SphereGeometry(.08,12,12),mat(0xffffff,{transparent:true,opacity:.8}));d.position.set(-3.3,1.7,-8);G.add(d)});
-// kitchen (small, at the back)
+// kitchen
 RM=2;
 item('Der Kühlschrank','الثلاجة',()=>{const g=grp(-3.08,-10.8,Math.PI/2);lb(g,.7,1.55,.7,0,0,0,0xb9bec4,ST);lb(g,.7,.02,.01,0,.5,.36,0x333333);[.7,1.1].forEach(y=>lb(g,.03,.4,.03,.25,y,.38,0x888888,ST))});
 item('Der Herd','الموقد',()=>{box(.6,.02,.5,-.5,1.31,-11.63,0x15171a);[[-.65,-11.75],[-.35,-11.75],[-.65,-11.52],[-.35,-11.52]].forEach(a=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.02,14),mat(0x333333));c.position.set(a[0],1.33,a[1]);G.add(c)});box(.7,.12,.45,-.5,1.78,-11.68,0xb9bec4,ST);box(.25,.25,.25,-.5,1.95,-11.76,0xb9bec4,ST)});
@@ -655,7 +651,7 @@ item('Die Seife','الصابون',()=>lb(grp(3.15,-7.1,0),.1,.04,.07,0,.79,0,0xf
 item('Die Toilette','المرحاض',()=>{const g=grp(5.1,-5.7,-Math.PI/2),o={roughness:.2};lb(g,.36,.36,.5,0,0,.05,0xfdfdfd,o);lb(g,.38,.42,.18,0,0,-.24,0xfdfdfd,o);lb(g,.34,.03,.42,0,.36,.07,0xeeeeee,o)});
 item('Das Handtuch','المنشفة',()=>{const g=grp(2.13,-6.9,0);lb(g,.03,.03,.5,0,1.5,0,0xc0c4c8,ST);lb(g,.03,.5,.4,0,1,0,0x5aa0d8,{roughness:1})});
 item('Der Ventilator','الشفاط',()=>{const g=grp(5.41,-6.2,0);lb(g,.04,.28,.28,0,1.2,0,0xf4f4f4);lb(g,.05,.2,.2,-.01,1.24,0,0x333333)});
-// study corner in the front bedroom: desk with laptop beside the bed
+// study corner
 RM=5;
 item('Der Schreibtisch','المكتب',()=>{const g=grp(5.1,-1.2,0);lb(g,.7,.05,1.6,0,.7,0,0xb08a5f);[-1,1].forEach(a=>[-1,1].forEach(b=>lb(g,.05,.7,.05,a*.3,0,b*.75,0x6b4a2f)))});
 item('Der Computer','اللابتوب',()=>{const g=grp(5.1,-1.5,-Math.PI/2);lb(g,.32,.02,.22,0,.75,0,0x9aa0a6,ST);const s=new THREE.Mesh(new THREE.BoxGeometry(.32,.21,.01),mat(0x10202e,{emissive:0x1b4a7a,emissiveIntensity:.6}));s.position.set(0,.88,-.1);s.rotation.x=-.2;g.add(s)});
@@ -665,12 +661,11 @@ item('Die Tastatur','الكيبورد',()=>lb(grp(5,-.8,0),.14,.015,.4,0,.75,0,0
 item('Die Maus','الماوس',()=>lb(grp(5,-.5,0),.06,.03,.1,0,.75,0,0x222226));
 item('Der Stuhl','الكرسي',()=>chair(4.45,-1.2,Math.PI/2,0x2b2d33));
 item('Der Drucker','الطابعة',()=>{const g=grp(3.4,-.25,0);lb(g,.5,.5,.4,0,0,0,WD);lb(g,.4,.15,.3,0,.5,0,0xe8e8e8);lb(g,.3,.02,.2,0,.65,.05,0xffffff)});
-// room lights (index order: living, kitchen, dining, bed1, bath, bed2)
+// room lights
 const LP=[[-1.2,-3.5,0xffe2b0],[-1,-10.8,0xfff0d8],[-1,-8.2,0xfff0d8],[3.7,-9.8,0xffd9a0],[3.7,-6.2,0xcfe8ff],[3.7,-2.8,0xffd9a0]],NPL=LOW?0:(MOB?3:6),PL=[];
 LP.slice(0,NPL).forEach(a=>{const l=new THREE.PointLight(a[2],.9,5);l.position.set(a[0],1.5,a[1]);G.add(l);PL.push(l)});
 function relight(fx,fz){if(!MOB||LOW)return;LP.map((a,i)=>[Math.hypot(a[0]-fx,a[1]-fz),i]).sort((a,b)=>a[0]-b[0]).slice(0,NPL).forEach((n,k)=>{const a=LP[n[1]];PL[k].position.set(a[0],1.5,a[1]);PL[k].color.setHex(a[2]);PL[k].updateMatrixWorld(true)})}
 relight(1,-4.25);
-// project name tags (overview)
 const L=new THREE.Group();G.add(L);
 function tag(t,x,y,z,ty){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');
 q.fillStyle='rgba(7,11,18,.88)';q.strokeStyle='#22e5ff';q.lineWidth=4;q.beginPath();q.rect(6,6,500,84);q.fill();q.stroke();
@@ -682,7 +677,6 @@ tag('Sensor: Bewegung',-3.4,3.3,-8,1.8);tag('Sensor: Feuer',-1,3.3,-11.8,1.7);ta
 const nc=document.createElement('canvas');nc.width=512;nc.height=96;const nq=nc.getContext('2d');
 nq.fillStyle='#d9b878';nq.fillRect(0,0,512,96);nq.fillStyle='#2a1f0c';nq.font='bold 32px sans-serif';nq.textAlign='center';nq.textBaseline='middle';nq.fillText('SMART HOME - SUSTAINABLE LIVING',256,50);
 const np=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(nc)}));np.rotation.x=-Math.PI/2;
-// collisions for the visitor tour
 const COL=WALLS.slice();COL.push([-3.3,-11.95,1.55,-11.3],[-3.5,-9.97,-.3,-9.83],[-3.95,3.8,-.17,3.9],[.77,3.8,5.95,3.9],[-3.95,0,-3.85,3.9],[5.85,0,5.95,3.9],[-3.95,0,-3.5,.1],[5.5,0,5.95,.1]);
 ITEMS.forEach(it=>{const b=it.b;if(b.min.y<.9&&b.max.y-b.min.y>.3&&it.de!=='Der Eingang'&&it.de!=='Die Tür')COL.push([b.min.x,b.min.z,b.max.x,b.max.z])});
 S.updateMatrixWorld(true);S.autoUpdate=false;
@@ -693,15 +687,12 @@ if(a>40&&PR>FL){PR=Math.max(FL,PR*.88);R.setPixelRatio(PR);size();slow=0;qres()}
 else if(a<24&&PR<PRMAX){PR=Math.min(PRMAX,PR*1.12);R.setPixelRatio(PR);size();slow=0;qres()}
 else if(a>45&&PR<=FL*1.02&&AUTO&&!LOW){if(++slow>=3){applyQualityMode('smooth',true);slow=-99}}else slow=0}}
 function qres(){const p=Math.round(PR/Math.min(devicePixelRatio,DPRM)*100);$('qic').innerHTML=(LOW?'🐇':'💎')+'<small>'+(LOW?'smooth':p+'%')+'</small>'}
-// ---------- camera, orbit controls ----------
 const TG=new THREE.Vector3(1,.9,-4.25);let az=-.7,pol=1,zoom=1,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=false,lx=0,ly=0,mv=0;
 function cam(){const d=31/zoom*Math.max(1,.95/Math.max(C.aspect,.4));C.position.set(TG.x+d*Math.sin(pol)*Math.sin(az),TG.y+d*Math.cos(pol),TG.z+d*Math.sin(pol)*Math.cos(az));C.lookAt(TG)}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage);size();
-// ---------- visitor tour ----------
+
 let hasKey=false,doorOpen=false;const DCOL=[-.1,-.07,.9,.07];
-// Storage wrapper: use localStorage normally, and sessionStorage as a same-tab fallback.
-// Unlike the previous silent catches, failed writes are detected and reported.
 const STORAGE_WARN_KEY='smh_storage_warning_seen';
 function storageGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}}
 function storageSet(k,v){let saved=false;try{localStorage.setItem(k,String(v));saved=localStorage.getItem(k)===String(v)}catch(e){}if(!saved){try{sessionStorage.setItem(k,String(v));saved=sessionStorage.getItem(k)===String(v)}catch(e){}}if(!saved)console.warn('Smart Home progress could not be saved:',k);if(saved&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();return saved}
@@ -713,7 +704,11 @@ function restoreVisitorProgress(){const v=loadVisitorProgress();hasKey=v.hasKey;
 const learnedWords=new Set();const store={get(k){return storageGet(k)},set(k,v){return storageSet(k,v)}};let _completed=[],_stars={};try{_completed=JSON.parse(store.get('smh_completed_lessons')||'[]')}catch(e){}try{_stars=JSON.parse(store.get('smh_stars')||'{}')}catch(e){}const completedLessons=new Set(_completed);const STARS=_stars&&typeof _stars==='object'?_stars:{};let XP=+store.get('smh_xp')||0;const revealed={};try{const rv=JSON.parse(store.get('smh_revealed')||'{}');for(const k in rv){revealed[k]=new Set(rv[k]);rv[k].forEach(w=>learnedWords.add(w))}}catch(e){}
 function saveRevealed(){const o={};for(const k in revealed)o[k]=[...revealed[k]];store.set('smh_revealed',JSON.stringify(o));store.set('smh_save_version','3')}
 function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress()}
-window.addEventListener('pagehide',flushProgress);window.addEventListener('beforeunload',flushProgress);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});let LB=null,learnSet=new Set();let learningUnlocked=false;let journeyMode='';const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
+window.addEventListener('pagehide',flushProgress);window.addEventListener('beforeunload',flushProgress);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});
+let LB=null,learnSet=new Set();let learningUnlocked=false;
+let journeyMode = storageGet('smh_selected_journey') || '';
+const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
+
 function setJourneyChoice(mode){
   journeyMode=mode||'';
   try{if(journeyMode)storageSet('smh_selected_journey',journeyMode);else storageRemove('smh_selected_journey')}catch(_){}
@@ -731,8 +726,8 @@ function tourEnd(){if(journeyMode==='learning'&&TOUR.on){exitLesson();return}TOU
 function startVisitorMode(){document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');setJourneyChoice('visitor');$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');tourStart()}
 function startLearningMode(){setJourneyChoice('learning');document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');$('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');renderLessonCards();$('learnDash').hidden=false}
 function renderLessonCards(){
- $('ldStats').innerHTML=`<span>⭐ XP: <b>${XP}</b></span><span>🏅 Lessons: <b>${completedLessons.size} / ${ROOMS.length}</b></span><button class="rst" onclick="resetProgress()">↺ Reset progress · مسح التقدم</button>`;
- $('ldGrid').innerHTML=ROOMS.map((r,i)=>{const un=i===0||completedLessons.has(i-1),dn=completedLessons.has(i),st=STARS[i]||0;return `<button class="ld-card ${un?'':'locked'} ${dn?'done':''}" style="--c:${r.c}" ${un?`onclick="startLesson(${i})"`:'disabled'}><div class="icon">${un?r.ic:'🔒'}</div><h3>Lesson ${i+1} · ${r.de}</h3><p>${r.ar}</p><div class="meta">${dn?'✅ Passed '+'⭐'.repeat(st):un?`${r.w.length} words · pass the quiz ${PASS}/${QN}`:'🔒 Pass Lesson '+i+' quiz first · اجتز اختبار الدرس '+i}</div></button>`}).join('')}
+ $('ldStats').innerHTML=`<span>⭐ XP: <b>${XP}</b></span><span>🏅 Lessons: <b>${completedLessons.size} / ${ROOMS.length}</b></span><button class="rst" type="button" onclick="resetProgress()">↺ Reset progress · مسح التقدم</button>`;
+ $('ldGrid').innerHTML=ROOMS.map((r,i)=>{const un=i===0||completedLessons.has(i-1),dn=completedLessons.has(i),st=STARS[i]||0;return `<button class="ld-card ${un?'':'locked'} ${dn?'done':''}" type="button" style="--c:${r.c}" ${un?`onclick="startLesson(${i})"`:'disabled'}><div class="icon">${un?r.ic:'🔒'}</div><h3>Lesson ${i+1} · ${r.de}</h3><p>${r.ar}</p><div class="meta">${dn?'✅ Passed '+'⭐'.repeat(st):un?`${r.w.length} words · pass the quiz ${PASS}/${QN}`:'🔒 Pass Lesson '+i+' quiz first · اجتز اختبار الدرس '+i}</div></button>`}).join('')}
 function backToModes(){if(TOUR.on)tourEnd();setJourneyChoice('');$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show')}
 let LSN=-1,curW=0,rstArm=0;
 const LSTART=[[.4,2.4,0],[1,-1,1],[.3,-8.6,.3],[3.6,-8.6,-.2],[2.9,-5.6,-.77],[3.4,-1.5,-1.75]];
@@ -753,18 +748,17 @@ $('quest').textContent='';$('inv').textContent='';closeOverlays();renderDrawer()
 toast('📚 Lesson '+(i+1)+': '+ROOMS[i].de+' — tap ☰ for the word list · اضغط ☰ لقائمة الكلمات')}
 function renderDrawer(){const i=LSN,r=ROOMS[i],rv=revealed[i],n=r.w.length,k=rv.size,all=k===n;
 $('menuBadge').textContent=k+'/'+n;$('quizFab').classList.toggle('on',all&&!GM.on);$('drawer').style.setProperty('--ac',r.c);
-$('drawer').innerHTML=`<div class="dr-head"><b>${r.ic} Lesson ${i+1} · ${r.de}</b><button class="dr-x" onclick="toggleDrawer(false)">✕</button></div><div class="dr-bar"><i style="width:${k/n*100}%"></i></div><div class="dr-count">${k} / ${n} words revealed · ${r.ar}</div><div class="dr-list">${r.w.map((w,j)=>{const d=rv.has(w[0]);return`<button class="wr ${d?'done':''}" onclick="revealWord(${j})"><span class="no">${j+1}</span><span class="wt">${d?w[3]+' '+w[0]:'Tap to reveal · اضغط للكشف'}</span><span class="ck">${d?'✓':''}</span></button>`}).join('')}</div><button class="dr-quiz ${all?'':'lock'}" onclick="startQuiz()">${all?'🧠 Start quiz · ابدأ الاختبار':'🔒 Reveal all words to unlock the quiz'}</button><button class="dr-game ${all?'':'lock'}" onclick="startGame()">${all?'🎯 Play: Find the object · العب':'🔒 The game unlocks after all words'}</button><div class="voicebox"></div><div class="dr-note">Pass ${PASS} / ${QN} to unlock the next lesson · لازم تجاوب ${PASS} من ${QN} صح عشان يفتح الدرس اللي بعده.</div>`;refreshVoiceUI()}
+$('drawer').innerHTML=`<div class="dr-head"><b>${r.ic} Lesson ${i+1} · ${r.de}</b><button class="dr-x" type="button" onclick="toggleDrawer(false)">✕</button></div><div class="dr-bar"><i style="width:${k/n*100}%"></i></div><div class="dr-count">${k} / ${n} words revealed · ${r.ar}</div><div class="dr-list">${r.w.map((w,j)=>{const d=rv.has(w[0]);return`<button class="wr ${d?'done':''}" type="button" onclick="revealWord(${j})"><span class="no">${j+1}</span><span class="wt">${d?w[3]+' '+w[0]:'Tap to reveal · اضغط للكشف'}</span><span class="ck">${d?'✓':''}</span></button>`}).join('')}</div><button class="dr-quiz ${all?'':'lock'}" type="button" onclick="startQuiz()">${all?'🧠 Start quiz · ابدأ الاختبار':'🔒 Reveal all words to unlock the quiz'}</button><button class="dr-game ${all?'':'lock'}" type="button" onclick="startGame()">${all?'🎯 Play: Find the object · العب':'🔒 The game unlocks after all words'}</button><div class="voicebox"></div><div class="dr-note">Pass ${PASS} / ${QN} to unlock the next lesson · لازم تجاوب ${PASS} من ${QN} صح عشان يفتح الدرس اللي بعده.</div>`;refreshVoiceUI()}
 function toggleDrawer(o){const d=$('drawer');d.classList.toggle('open',o===undefined?!d.classList.contains('open'):o);$('menuBtn').classList.remove('pulse')}
 function revealWord(j){const i=LSN,w=ROOMS[i].w[j];let first=false;if(!revealed[i].has(w[0])){revealed[i].add(w[0]);learnedWords.add(w[0]);saveRevealed();updateLearningHUD();first=true;if(window.tone)tone(740,.12)}curW=j;renderDrawer();showWord(j);if(first&&revealed[i].size===ROOMS[i].w.length)setTimeout(()=>toast('🎉 All words revealed! Take the quiz · اتكشفت كل الكلمات! ابدأ الاختبار'),400)}
 function viewReveal(de){if(LSN<0||!learnSet.has(de)||revealed[LSN].has(de))return;revealed[LSN].add(de);learnedWords.add(de);saveRevealed();renderDrawer()}
 function showWord(j){const i=LSN,r=ROOMS[i],w=r.w[j],a=w[0].split(' ')[0].toLowerCase(),s=SENT[w[0]],k=find(i,w[0]);
-$('wcard').innerHTML=`<div class="ov-box"><div class="ov-bar"><span>Word ${j+1} / ${r.w.length}</span><button class="ov-x" onclick="closeWord()" aria-label="Close">✕</button></div><div class="wc-box"><div class="wc-ico">${w[3]}</div><span class="ab ${a}">${a.toUpperCase()}</span><h3>${w[0]}</h3><div class="en">${en(w[0],w[1])}</div><div class="ar">${w[1]}</div><div class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</div>${s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de">${s[0]}</div><div class="en2">${s[1]}</div><div class="ar2">${s[2]}</div></div>`:''}<div class="btns"><button onclick="speak('${w[0]}','${w[1]}')">🔊 Word</button><button onclick="speak('${w[0]}','${w[1]}',.36)">🐢 Slower</button>${s?`<button onclick="speakSent('${w[0]}')">🔊 Sentence</button>`:''}${k>=0?`<button onclick="SH.open(${k})">🧊 See in 3D</button>`:''}</div><div class="voicebox"></div><div class="wc-nav"><button class="qz-next" onclick="stepWord(-1)">← Prev</button><span>${j+1} / ${r.w.length}</span><button class="qz-next" onclick="stepWord(1)">Next →</button></div></div></div>`;
+$('wcard').innerHTML=`<div class="ov-box"><div class="ov-bar"><span>Word ${j+1} / ${r.w.length}</span><button class="ov-x" type="button" onclick="closeWord()" aria-label="Close">✕</button></div><div class="wc-box"><div class="wc-ico">${w[3]}</div><span class="ab ${a}">${a.toUpperCase()}</span><h3>${w[0]}</h3><div class="en">${en(w[0],w[1])}</div><div class="ar">${w[1]}</div><div class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</div>${s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de">${s[0]}</div><div class="en2">${s[1]}</div><div class="ar2">${s[2]}</div></div>`:''}<div class="btns"><button type="button" onclick="speak('${w[0]}','${w[1]}')">🔊 Word</button><button type="button" onclick="speak('${w[0]}','${w[1]}',.36)">🐢 Slower</button>${s?`<button type="button" onclick="speakSent('${w[0]}')">🔊 Sentence</button>`:''}${k>=0?`<button type="button" onclick="SH.open(${k})">🧊 See in 3D</button>`:''}</div><div class="voicebox"></div><div class="wc-nav"><button class="qz-next" type="button" onclick="stepWord(-1)">← Prev</button><span>${j+1} / ${r.w.length}</span><button class="qz-next" type="button" onclick="stepWord(1)">Next →</button></div></div></div>`;
 $('wcard').classList.add('on');refreshVoiceUI()}
 function stepWord(d){const n=ROOMS[LSN].w.length;revealWord((curW+d+n)%n)}
 function closeWord(){$('wcard').classList.remove('on')}
-function sentHTML(de){const s=SENT[de];return s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de" dir="ltr">${s[0]}</div><div class="en2" dir="ltr">${s[1]}</div><div class="ar2">${s[2]}</div><div class="btns"><button data-w="${de}" onclick="speakSent(this.dataset.w)">🔊 Sentence · الجملة</button></div></div>`:''}
+function sentHTML(de){const s=SENT[de];return s?`<div class="ex"><small>EXAMPLE SENTENCE · جملة مثال</small><div class="de" dir="ltr">${s[0]}</div><div class="en2" dir="ltr">${s[1]}</div><div class="ar2">${s[2]}</div><div class="btns"><button type="button" data-w="${de}" onclick="speakSent(this.dataset.w)">🔊 Sentence · الجملة</button></div></div>`:''}
 function closeOverlays(){['wcard','qz'].forEach(id=>$(id).classList.remove('on'));$('drawer').classList.remove('open')}
-// ---------- quiz (must be passed to unlock the next lesson) ----------
 function startQuiz(){const i=LSN,r=ROOMS[i];if(revealed[i].size<r.w.length){toast('Reveal all words first · اكشف كل الكلمات الأول');return}
 toggleDrawer(false);closeWord();const types=['mean','article','listen','word','sent','mean','article','word'],ws=shuffle(r.w),list=[];
 for(let k=0;k<QN;k++)list.push({t:types[k],w:ws[k%ws.length]});
@@ -777,7 +771,7 @@ else if(q.t==='listen'){txt='🎧 Listen and choose the word you hear';sub='اس
 else if(q.t==='article'){const p=w[0].split(' ');correct=p[0];txt=`Choose the article: <b dir="ltr">___ ${p.slice(1).join(' ')}</b> <small>(${E(w)})</small>`;sub='اختار الأداة الصح: der / die / das';opts=['Der','Die','Das'].map(x=>({v:x,l:x}))}
 else{const s=SENT[w[0]];txt=`Which translation matches? <b dir="ltr">«${s[0]}»</b>`;sub='اختار الترجمة الصح';opts=shuffle([w,...others]).map(x=>({v:x[0],l:SENT[x[0]]?SENT[x[0]][1]:E(x)}))}
 Q.cur={opts,correct};
-$('qz').innerHTML=`<div class="ov-box"><div class="qz-top"><span>Question ${Q.idx+1} / ${QN}</span><span class="qz-sc">🔥 ${Q.streak} · ✅ ${Q.score}</span><button class="ov-x" onclick="quitQuiz()" aria-label="Close">✕</button></div><div class="qz-bar"><i style="width:${Q.idx/QN*100}%"></i></div><div class="qz-q">${txt}</div><div class="qz-sub">${sub}</div>${q.t==='listen'?'<button class="qz-next" onclick="replayQ()">🔊 Play again</button>':''}<div class="qz-opts ${q.t==='article'?'three':q.t==='sent'?'one':''}">${opts.map((o,k)=>`<button onclick="qAns(${k})">${o.l}</button>`).join('')}</div><div class="qz-fb" id="qzfb"></div><button class="qz-next" id="qznext" disabled onclick="qNext()">Next →</button></div>`;
+$('qz').innerHTML=`<div class="ov-box"><div class="qz-top"><span>Question ${Q.idx+1} / ${QN}</span><span class="qz-sc">🔥 ${Q.streak} · ✅ ${Q.score}</span><button class="ov-x" type="button" onclick="quitQuiz()" aria-label="Close">✕</button></div><div class="qz-bar"><i style="width:${Q.idx/QN*100}%"></i></div><div class="qz-q">${txt}</div><div class="qz-sub">${sub}</div>${q.t==='listen'?'<button class="qz-next" type="button" onclick="replayQ()">🔊 Play again</button>':''}<div class="qz-opts ${q.t==='article'?'three':q.t==='sent'?'one':''}">${opts.map((o,k)=>`<button type="button" onclick="qAns(${k})">${o.l}</button>`).join('')}</div><div class="qz-fb" id="qzfb"></div><button class="qz-next" id="qznext" type="button" disabled onclick="qNext()">Next →</button></div>`;
 if(q.t==='listen')setTimeout(()=>speakRaw(w[0],.55),350)}
 function replayQ(){const q=Q.list[Q.idx];if(q)speakRaw(q.w[0],.55)}
 function qAns(k){if(Q.ans)return;Q.ans=true;const q=Q.list[Q.idx],c=Q.cur,ok=c.opts[k].v===c.correct,bs=document.querySelectorAll('#qz .qz-opts button'),fb=$('qzfb');
@@ -790,7 +784,7 @@ function quitQuiz(){$('qz').classList.remove('on')}
 function renderResult(){const pass=Q.score>=PASS,stars=Q.score===QN?3:Q.score>=QN-1?2:pass?1:0,last=Q.i===ROOMS.length-1;
 if(pass){completedLessons.add(Q.i);STARS[Q.i]=Math.max(STARS[Q.i]||0,stars);XP+=20+stars*10;store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS))}
 store.set('smh_xp',String(XP));flushProgress();const all=completedLessons.size===ROOMS.length;
-$('qz').innerHTML=`<div class="ov-box"><div class="score">${Q.score} / ${QN}</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h3>${pass?(all?'🎓 Du hast alles geschafft! You finished the whole course!':'Sehr gut! 🎉 Lesson passed'):'Noch einmal! Not yet — you need '+PASS+' / '+QN}</h3><p class="qz-sub">${pass?(last?'⭐ XP: '+XP:'The next lesson is now unlocked 🔓 · اتفتح الدرس اللي بعده'):'مش مشكلة! راجع الكلمات وحاول تاني — لازم '+PASS+' من '+QN+' عشان يفتح الدرس اللي بعده.'}</p>${Q.miss.length?`<div class="miss">Review · راجع: ${[...new Set(Q.miss)].map(m=>`<span>${m}</span>`).join('')}</div>`:''}<div class="btns">${pass&&!last?'<button onclick="goNext()">Next lesson → · الدرس التالي</button>':''}${pass?'<button onclick="startGame()">🎯 Bonus game · لعبة إضافية</button>':'<button onclick="startQuiz()">🔁 Try again · حاول تاني</button><button onclick="reviewWords()">📚 Review words · راجع الكلمات</button>'}<button onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;
+$('qz').innerHTML=`<div class="ov-box"><div class="score">${Q.score} / ${QN}</div><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h3>${pass?(all?'🎓 Du hast alles geschafft! You finished the whole course!':'Sehr gut! 🎉 Lesson passed'):'Noch einmal! Not yet — you need '+PASS+' / '+QN}</h3><p class="qz-sub">${pass?(last?'⭐ XP: '+XP:'The next lesson is now unlocked 🔓 · اتفتح الدرس اللي بعده'):'مش مشكلة! راجع الكلمات وحاول تاني — لازم '+PASS+' من '+QN+' عشان يفتح الدرس اللي بعده.'}</p>${Q.miss.length?`<div class="miss">Review · راجع: ${[...new Set(Q.miss)].map(m=>`<span>${m}</span>`).join('')}</div>`:''}<div class="btns">${pass&&!last?'<button type="button" onclick="goNext()">Next lesson → · الدرس التالي</button>':''}${pass?'<button type="button" onclick="startGame()">🎯 Bonus game · لعبة إضافية</button>':'<button type="button" onclick="startQuiz()">🔁 Try again · حاول تاني</button><button type="button" onclick="reviewWords()">📚 Review words · راجع الكلمات</button>'}<button type="button" onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;
 if(pass){tone(523,.15);setTimeout(()=>tone(659,.15),160);setTimeout(()=>tone(784,.3),320);confetti()}}
 function confetti(){const q=$('qz');for(let k=0;k<28;k++){const s=document.createElement('span');s.className='confetti';s.textContent=['🎉','⭐','✨','🎊','🇩🇪'][k%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.8+'s';q.appendChild(s);setTimeout(()=>s.remove(),3600)}}
 function goNext(){$('qz').classList.remove('on');startLesson(Q.i+1)}
@@ -801,14 +795,14 @@ function startGame(){const i=LSN,r=ROOMS[i];if(revealed[i].size<r.w.length){toas
 const cand=r.w.filter(w=>find(i,w[0])>=0&&w[0]!=='Das Wasser'&&w[0]!=='Die Kleidung'),list=shuffle(cand).slice(0,6);if(!list.length)return;
 GM={on:true,list,idx:0,pts:0,tries:0,lvl:0,first:0,hl:null};closeOverlays();$('quizFab').classList.remove('on');$('gameBar').classList.add('on');renderGame()}
 function renderGame(){const w=GM.list[GM.idx];GM.tries=0;GM.lvl=0;GM.hl=null;
-$('gameBar').innerHTML=`<div class="gb-top"><span>🎯 ${GM.idx+1} / ${GM.list.length}</span><span>⭐ ${GM.pts}</span><button class="gb-x" onclick="quitGame()" aria-label="Quit">✕</button></div><div class="gb-q">Finde: <b>${w[0]}</b></div><div class="gb-btns"><button onclick="speakRaw('${w[0]}',.5)">🔊</button><button onclick="gameHint()">💡 Hint · تلميح</button></div><div class="gb-sub" id="gbsub">Tap the right object in the room · دوس على الشيء الصح</div>`}
+$('gameBar').innerHTML=`<div class="gb-top"><span>🎯 ${GM.idx+1} / ${GM.list.length}</span><span>⭐ ${GM.pts}</span><button class="gb-x" type="button" onclick="quitGame()" aria-label="Quit">✕</button></div><div class="gb-q">Finde: <b>${w[0]}</b></div><div class="gb-btns"><button type="button" onclick="speakRaw('${w[0]}',.5)">🔊</button><button type="button" onclick="gameHint()">💡 Hint · تلميح</button></div><div class="gb-sub" id="gbsub">Tap the right object in the room · دوس على الشيء الصح</div>`}
 function gameHint(){const w=GM.list[GM.idx];if(GM.lvl===0){GM.lvl=1;$('gbsub').textContent='💡 '+en(w[0],w[1])+' · '+w[1]}else if(GM.lvl===1){GM.lvl=2;GM.hl=ITEMS[find(LSN,w[0])];$('gbsub').textContent='💡 Look for the label above the object · دوّر على اسم الشيء'}}
 function gameTap(it){const w=GM.list[GM.idx];
 if(it.de===w[0]){const p=GM.tries===0&&GM.lvl===0?15:5;GM.pts+=p;if(p===15)GM.first++;XP+=p;store.set('smh_xp',String(XP));tone(784,.15);toast('✅ Richtig! '+it.de+' = '+en(it.de,it.ar)+' · +'+p+' XP');GM.idx++;if(GM.idx>=GM.list.length)endGame();else renderGame();return}
 GM.tries++;tone(220,.25);toast(learnSet.has(it.de)?'❌ That is '+it.de+' ('+en(it.de,it.ar)+') — try again · جرّب تاني':'❌ Not a word from this lesson · مش من كلمات الدرس');if(GM.tries>=2&&GM.lvl<2){GM.lvl=1;gameHint()}}
 function quitGame(){GM.on=false;GM.hl=null;$('gameBar').classList.remove('on');renderDrawer()}
 function endGame(){GM.on=false;GM.hl=null;$('gameBar').classList.remove('on');store.set('smh_xp',String(XP));flushProgress();const n=GM.list.length;renderDrawer();
-$('qz').innerHTML=`<div class="ov-box"><div class="score">${GM.first} / ${n}</div><h3>🏆 ${GM.first===n?'Perfekt!':'Gut gemacht!'}</h3><p class="qz-sub">First-try finds · لقيتهم من أول مرة — ⭐ +${GM.pts} XP (total ${XP})</p><div class="btns"><button onclick="startGame()">🔁 Play again · العب تاني</button><button onclick="startQuiz()">🧠 Take the quiz · الاختبار</button><button onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;$('qz').classList.add('on');if(GM.first>=n-1)confetti();if(window.tone){tone(523,.15);setTimeout(()=>tone(784,.3),170)}}
+$('qz').innerHTML=`<div class="ov-box"><div class="score">${GM.first} / ${n}</div><h3>🏆 ${GM.first===n?'Perfekt!':'Gut gemacht!'}</h3><p class="qz-sub">First-try finds · لقيتهم من أول مرة — ⭐ +${GM.pts} XP (total ${XP})</p><div class="btns"><button type="button" onclick="startGame()">🔁 Play again · العب تاني</button><button type="button" onclick="startQuiz()">🧠 Take the quiz · الاختبار</button><button type="button" onclick="exitLesson()">Back to lessons · رجوع للدروس</button></div></div>`;$('qz').classList.add('on');if(GM.first>=n-1)confetti();if(window.tone){tone(523,.15);setTimeout(()=>tone(784,.3),170)}}
 ['menuBtn','drawer','wcard','qz','quizFab','gameBar'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
 $('menuBtn').onclick=()=>toggleDrawer();$('wcard').addEventListener('click',e=>{if(e.target===$('wcard'))closeWord()});$('quizFab').onclick=()=>startQuiz();
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('vm').classList.contains('on')){closeViewer();e.stopImmediatePropagation();return}const o=['qz','wcard'].find(id=>$(id).classList.contains('on'));if(o){$(o).classList.remove('on');e.stopImmediatePropagation()}else if($('drawer').classList.contains('open')){toggleDrawer(false);e.stopImmediatePropagation()}},true);
@@ -823,7 +817,7 @@ for(let i=0;i<3;i++)COL.forEach(c=>{const cx=Math.max(c[0],Math.min(x,c[2])),cz=
 if(d<.24){if(d>1e-4){x+=dx/d*(.24-d);z+=dz/d*(.24-d)}else{const a=Math.min(x-c[0],c[2]-x),b=Math.min(z-c[1],c[3]-z);if(a<b)x+=(x-c[0]<c[2]-x?-1:1)*(a+.24);else z+=(z-c[1]<c[3]-z?-1:1)*(b+.24)}}});
 if(LB){x=Math.max(LB[0],Math.min(LB[1],x));z=Math.max(LB[2],Math.min(LB[3],z))}else{x=Math.max(-5.7,Math.min(5.7,x));z=Math.max(-12.3,Math.min(4.2,z))}TOUR.x=x;TOUR.z=z;
 C.position.set(x,1.45,z);C.rotation.set(TOUR.pit,TOUR.yaw,0);
-const r=roomAt(x,z);if(r!==TOUR.r){TOUR.r=r;$('loc').textContent=r}/* visitor mode deliberately does not unlock vocabulary */};
+const r=roomAt(x,z);if(r!==TOUR.r){TOUR.r=r;$('loc').textContent=r}};
 addEventListener('keydown',e=>{if(!TOUR.on)return;const k=e.key.toLowerCase();if(k==='escape')return tourEnd();TOUR.k[k]=true;if(k.startsWith('arrow')||k===' ')e.preventDefault()});
 addEventListener('keyup',e=>{TOUR.k[e.key.toLowerCase()]=false});
 $('tx').onpointerdown=e=>e.stopPropagation();$('tx').onclick=tourEnd;
@@ -832,7 +826,7 @@ const set=e=>{const r=j.getBoundingClientRect();let dx=e.clientX-(r.left+r.width
 j.addEventListener('pointerdown',e=>{e.stopPropagation();id=e.pointerId;j.setPointerCapture(id);set(e)});
 j.addEventListener('pointermove',e=>{if(e.pointerId===id)set(e)});
 ['pointerup','pointercancel'].forEach(v=>j.addEventListener(v,()=>{id=null;TOUR.jx=TOUR.jy=0;kn.style.transform=''}))})();
-// ---------- picking + tags ----------
+
 const RC=new THREE.Raycaster(),V2=new THREE.Vector2(),IG=ITEMS.map(i=>i.g).concat(WM);
 function say(m){window.toast&&toast(m)}
 function near(it){return Math.hypot(it.top.x-TOUR.x,it.top.z-TOUR.z)<4}
@@ -863,18 +857,16 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{
   if(stagePointers.has(e.pointerId))stagePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinchActive&&stagePointers.size>=2){const d=pointerDistance();if(pinchStart>0)setZoom(pinchZoom*(d/pinchStart));e.preventDefault();return}
-  // Only the finger that began the look gesture may rotate the camera.
   if(!drag||e.pointerId!==lookPointerId)return;
   const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];let dx=0,dy=0;
   for(const ev of events){dx+=ev.clientX-lx;dy+=ev.clientY-ly;lx=ev.clientX;ly=ev.clientY}
   mv+=Math.abs(dx)+Math.abs(dy);
-  // Ignore rare touch-coordinate spikes that cause a sudden camera jump.
   dx=Math.max(-55,Math.min(55,dx));dy=Math.max(-55,Math.min(55,dy));
   if(TOUR.on){TOUR.yaw-=dx*.0062;TOUR.pit=Math.max(-1.2,Math.min(1.2,TOUR.pit-dy*.0050))}
   else{az-=dx*(MOBILE_VIEW?.005:.008);pol=Math.max(.2,Math.min(1.7,pol-dy*(MOBILE_VIEW?.0038:.006)))}
 });
 ['pointerup','pointercancel'].forEach(v=>stage.addEventListener(v,e=>{
-  const was=drag&&e.pointerId===lookPointerId,wasPinch=pinchActive;stagePointers.delete(e.pointerId);
+  const was=drag&&e.pointerId===lookPointerId;stagePointers.delete(e.pointerId);
   if(stagePointers.size<2)pinchActive=false;
   if(was){drag=false;lookPointerId=null;stage.classList.remove('drag');if(v==='pointerup'&&mv<8)pick(e)}
 }));
@@ -901,7 +893,7 @@ function applyQualityMode(mode,notify=false){
 }
 qres();$('qtx').textContent=LOW?' Smooth · سلس':' High quality · جودة عالية';$('qbtn').title=LOW?'Smooth mode — tap for high quality':'High quality — tap for smooth mode';
 $('qbtn').onclick=()=>applyQualityMode(LOW?'hq':'smooth',true);
-// ---------- 3D object viewer ----------
+
 let VR,VS,VC,pv,vOn=false,vd=false,vx=0,vy=0,vz=1;
 function closeViewer(){vOn=false;$('vm').classList.remove('on')}
 function openViewer(i){const it=ITEMS[i];if(TOUR.on&&journeyMode==='learning'){learnedWords.add(it.de);updateLearningHUD();viewReveal(it.de)}$('vm').classList.add('on');$('vm').scrollTop=0;
@@ -918,13 +910,13 @@ cl.position.sub(ct);pv=new THREE.Group();pv.add(cl);pv.scale.setScalar(2.2/Math.
 $('vde').textContent=it.de;const dr=it.de==='Die Tür';$('ven').textContent=dr?'door':en(it.de,it.ar);$('var').textContent=dr?'باب':it.ar;$('vex').innerHTML=sentHTML(it.de);refreshVoiceUI();$('vsp').onclick=()=>speak(it.de,it.ar);$('vsp2').onclick=()=>speak(it.de,it.ar,.36);
 const cc=$('vcv'),w=cc.clientWidth,h=cc.clientHeight;VR.setSize(w,h,false);VC.aspect=w/h;VC.updateProjectionMatrix();
 if(!vOn){vOn=true;(function vl(){if(!vOn)return;if(!vd)pv.rotation.y+=.008;VC.position.set(0,.6/vz,5/vz);VC.lookAt(0,0,0);VR.render(VS,VC);requestAnimationFrame(vl)})()}}
-// ---------- main loop + public API ----------
+
 window.SH={lights:G.children.filter(o=>o.isPointLight),items:ITEMS,open:openViewer,tour:()=>{if(!TOUR.on)tourStart()},go(a,p,z,x,zz){tw={a,p,z,x,zz}}};
 (function loop(){if(stage.clientWidth===0){requestAnimationFrame(loop);return}DP.updateMatrixWorld(true);if(TOUR.on){TOUR.step();if(doorOpen)DP.rotation.y+=(1.75-DP.rotation.y)*.1}else{if(tw){const k=.08;az+=(tw.a-az)*k;pol+=(tw.p-pol)*k;zoom+=(tw.z-zoom)*k;TG.x+=(tw.x-TG.x)*k;TG.z+=(tw.zz-TG.z)*k;$('zoom').value=zoom}if(auto&&!drag)az+=.004;cam()}
 const sg=DP.rotation.y.toFixed(2)+KEY.visible;if(sg!==SG){SG=sg;R.shadowMap.needsUpdate=true}if(FR%25===0)relight(TOUR.on?TOUR.x:TG.x,TOUR.on?TOUR.z:TG.z);R.render(S,C);if(++FR%(LOW?4:2)===0)tags();adapt();requestAnimationFrame(loop)})();
 }
-
 </script>
+
 <script>
 const ROOMS=[
 {de:'Der Eingang',ar:'المدخل والحديقة',ic:'🚪',c:'#00e5ff',v:[-.4,1.1,1.7,-1,2],
@@ -947,13 +939,12 @@ const ROOMS=[
  w:'Der Computer|كمبيوتر / لابتوب|Computer|💻;Der Schreibtisch|المكتب|Schreibtische|🖥️;Der Stuhl|الكرسي|Stühle|🪑;Das Buch|الكتاب|Bücher|📖;Der Drucker|الطابعة|Drucker|🖨️;Das Notizbuch|دفتر الملاحظات|Notizbücher|📓;Die Tastatur|الكيبورد|Tastaturen|⌨️;Die Maus|الماوس|Mäuse|🖱️'}
 ].map(r=>({...r,cs:r.cs.split(';').map(s=>{const a=s.split('|');return{de:a[0],ar:a[1],ic:a[2],lt:a[3]===undefined||a[3]==='-'?-1:+a[3],m:a[4]==='m',on0:a[4]==='on'}}),w:r.w.split(';').map(s=>s.split('|'))}));
 const EN_R=['Entrance & garden','Living room','Kitchen','Bedroom','Bathroom','Desk & study'];
-const ST=ROOMS.map(r=>r.cs.map(c=>c.on0));
+const ROOM_STATES=ROOMS.map(r=>r.cs.map(c=>c.on0));
 let cur=-1,tt,DV=null;
 const $q=id=>document.getElementById(id);
 function toast(m){const t=$q('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
 (function checkProgressStorage(){const k='smh_storage_test';const ok=storageSet(k,'ok')&&storageGet(k)==='ok';storageRemove(k);if(!ok&&!storageGet(STORAGE_WARN_KEY)){console.warn('Persistent browser storage is unavailable; progress may not survive closing Chrome.');storageSet(STORAGE_WARN_KEY,'1');setTimeout(()=>toast('⚠️ المتصفح مانع حفظ التقدم. جرّب السماح ببيانات الموقع في إعدادات Chrome.'),1800)}})();
 function tone(f,d){try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.16,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
-// German pronunciation: prefer a female German voice; the user can pick another one from the voice list.
 const FEM=/katja|hedda|anna|petra|marlene|vicki|helena|sabine|amelie|nicole|elke|steffi|vera|claudia|lena|greta|natalie|ingrid|amala|seraphina|female|weiblich/i;
 const MAL=/conrad|stefan|markus|martin|yannick|hans|male|männlich|thomas|florian|killian|bernd|klaus|dieter|karsten|viktor|jonas/i;
 const sget=k=>storageGet(k),sset=(k,v)=>storageSet(k,v);
@@ -968,41 +959,37 @@ if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVo
 function speakRaw(t,rate){if(!('speechSynthesis' in window))return;if(!DV)pickVoice();speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(DV)u.voice=DV;u.rate=rate||.5;u.pitch=DV&&MAL.test(DV.name)?1.35:1.05;speechSynthesis.speak(u)},90)}
 function speak(de,ar,rate){toast('🔊 '+de+' · '+en(de,ar)+' · '+ar);speakRaw(de,rate);}
 function speakSent(d){const x=SENT[d];if(x)speakRaw(x[0],.48)}
-function lights(){if(!window.SH)return;SH.lights.forEach(l=>l.intensity=.3);ROOMS.forEach((r,i)=>r.cs.forEach((c,j)=>{if(c.lt>=0&&ST[i][j])SH.lights[c.lt].intensity=1.7}))}
+function lights(){if(!window.SH)return;SH.lights.forEach(l=>l.intensity=.3);ROOMS.forEach((r,i)=>r.cs.forEach((c,j)=>{if(c.lt>=0&&ROOM_STATES[i][j])SH.lights[c.lt].intensity=1.7}))}
 function view(i){if(!window.SH)return;if(i<0)SH.go(-.7,1,1,1,-4.25);else{const v=ROOMS[i].v;SH.go(v[0],v[1],v[2],v[3],v[4])}}
 function find(room,name){if(!window.SH)return-1;const it=SH.items;let k=it.findIndex(x=>x.de===name&&x.rm===room);return k<0?it.findIndex(x=>x.de===name):k}
 function draw(){
- const r=ROOMS[cur],s=ST[cur];
+ const r=ROOMS[cur],s=ROOM_STATES[cur];
  $q('tiles').innerHTML=r.cs.map((c,j)=>`<div class="tile ${s[j]?'on':''}"><i>${c.ic}</i><b>${c.de}</b><em>${s[j]?'ON · AN':'OFF · AUS'}</em></div>`).join('');
- $q('cg').innerHTML=r.cs.map((c,j)=>`<button class="gb ${s[j]?'on':''}" onclick="tog(${j})"><div class="t"><span class="ic">${c.ic}</span><span class="p">${c.m?'OK · READY':s[j]?'ON · AN':'OFF · AUS'}</span></div><span class="de">${c.de}</span><span class="ar">${en(c.de,c.ar)} · ${c.ar}</span></button>`).join('');
+ $q('cg').innerHTML=r.cs.map((c,j)=>`<button class="gb ${s[j]?'on':''}" type="button" onclick="tog(${j})"><div class="t"><span class="ic">${c.ic}</span><span class="p">${c.m?'OK · READY':s[j]?'ON · AN':'OFF · AUS'}</span></div><span class="de">${c.de}</span><span class="ar">${en(c.de,c.ar)} · ${c.ar}</span></button>`).join('');
 }
 function tog(j){const c=ROOMS[cur].cs[j];
- if(c.m){tone(700,.2);setTimeout(()=>tone(900,.3),200);toast(c.de+' ✓ '+c.ar);const ci=cur,o=ST[ci][j];ST[ci][j]=true;draw();setTimeout(()=>{ST[ci][j]=o;if(cur===ci)draw()},1200);return}
- ST[cur][j]=!ST[cur][j];tone(ST[cur][j]?659:330,.15);draw();lights();
- toast(c.de+': '+(ST[cur][j]?'AN | تم التشغيل':'AUS | تم الإيقاف'))}
+ if(c.m){tone(700,.2);setTimeout(()=>tone(900,.3),200);toast(c.de+' ✓ '+c.ar);const ci=cur,o=ROOM_STATES[ci][j];ROOM_STATES[ci][j]=true;draw();setTimeout(()=>{ROOM_STATES[ci][j]=o;if(cur===ci)draw()},1200);return}
+ ROOM_STATES[cur][j]=!ROOM_STATES[cur][j];tone(ROOM_STATES[cur][j]?659:330,.15);draw();lights();
+ toast(c.de+': '+(ROOM_STATES[cur][j]?'AN | تم التشغيل':'AUS | تم الإيقاف'))}
 function openRoom(i,scroll){
-
  cur=i;const r=ROOMS[i],p=$q('panel'),rm=[0,1,2,3,4,5][i];
  p.style.setProperty('--ac',r.c);p.classList.add('show');
- p.innerHTML=`<div class="rh"><div><div class="badge">${r.ic} Das Zimmer</div><h2>${r.de.replace(/^(\S+ )(.*)$/,'$1<span>$2</span>')}</h2><p>${r.ar} · ${EN_R[i]} — control the devices, see the effect on the 3D model, and learn the German words with slow pronunciation · تحكّم في الأجهزة وتعلّم الكلمات الألمانية</p></div><button class="x" onclick="closeRoom()">✕ Close · إغلاق</button></div>
- ${i===0?'<div style="text-align:center;margin-bottom:20px"><button class="enter" onclick="window.SH&&SH.tour()">🚶 Enter the house · ادخل البيت</button></div>':''}<div class="dash"><div class="sim"><div class="live"><span class="dot"></span> LIVE | ${r.ar}</div><div class="tiles" id="tiles"></div></div><div class="ctl"><div class="ct">🎛️ Controls · Knöpfe · التحكم</div><div class="cg" id="cg"></div></div></div>
+ p.innerHTML=`<div class="rh"><div><div class="badge">${r.ic} Das Zimmer</div><h2>${r.de.replace(/^(\S+ )(.*)$/,'$1<span>$2</span>')}</h2><p>${r.ar} · ${EN_R[i]} — control the devices, see the effect on the 3D model, and learn the German words with slow pronunciation · تحكّم في الأجهزة وتعلّم الكلمات الألمانية</p></div><button class="x" type="button" onclick="closeRoom()">✕ Close · إغلاق</button></div>
+ ${i===0?'<div style="text-align:center;margin-bottom:20px"><button class="enter" type="button" onclick="window.SH&&SH.tour()">🚶 Enter the house · ادخل البيت</button></div>':''}<div class="dash"><div class="sim"><div class="live"><span class="dot"></span> LIVE | ${r.ar}</div><div class="tiles" id="tiles"></div></div><div class="ctl"><div class="ct">🎛️ Controls · Knöpfe · التحكم</div><div class="cg" id="cg"></div></div></div>
  <div class="vh"><h3>🎓 Wörter: <span>${r.de}</span></h3><p>Tap a card to hear the German word 🔊 · the 3D button opens the object in the model — اضغط على الكارت للاستماع</p></div>
- <div class="vg">${r.w.map(w=>{const a=w[0].split(' ')[0].toLowerCase(),k=find(rm,w[0]);return`<button class="vc ${a}" onclick="speak('${w[0]}','${w[1]}')"><span class="ab">${a.toUpperCase()}</span><i>${w[3]}</i><span class="d">${w[0]}</span><span class="en">${en(w[0],w[1])}</span><span class="a">${w[1]}</span><span class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</span><span class="s">🔊 Listen · استمع</span>${k>=0?`<span class="v3" onclick="event.stopPropagation();SH.open(${k})">🧊 See in 3D · 3D</span>`:''}</button>`}).join('')}</div>`;
+ <div class="vg">${r.w.map(w=>{const a=w[0].split(' ')[0].toLowerCase(),k=find(rm,w[0]);return`<button class="vc ${a}" type="button" onclick="speak('${w[0]}','${w[1]}')"><span class="ab">${a.toUpperCase()}</span><i>${w[3]}</i><span class="d">${w[0]}</span><span class="en">${en(w[0],w[1])}</span><span class="a">${w[1]}</span><span class="pl">Plural: ${w[2]==='-'?'-':'die '+w[2]}</span><span class="s">🔊 Listen · استمع</span>${k>=0?`<span class="v3" onclick="event.stopPropagation();SH.open(${k})">🧊 See in 3D · 3D</span>`:''}</button>`}).join('')}</div>`;
  draw();view(i);
  document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i+1));
  if(scroll)$q('top').scrollIntoView({behavior:'smooth'});
  toast('Willkommen! · Welcome! · '+r.ar)}
 function closeRoom(){cur=-1;$q('panel').classList.remove('show');view(-1);document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===0))}
-$q('chips').innerHTML='<button class="chip on" onclick="closeRoom()">🏠 All · الكل</button>'+ROOMS.map((r,i)=>`<button class="chip" style="--c:${r.c}" onclick="startLesson(${i})">${r.ic} ${r.de.replace(/^\S+ /,'')}</button>`).join('');
+$q('chips').innerHTML='<button class="chip on" type="button" onclick="closeRoom()">🏠 All · الكل</button>'+ROOMS.map((r,i)=>`<button class="chip" type="button" style="--c:${r.c}" onclick="startLesson(${i})">${r.ic} ${r.de.replace(/^\S+ /,'')}</button>`).join('');
 $q('rg').innerHTML=ROOMS.map((r,i)=>`<div class="rc" style="--c:${r.c}" role="button" tabindex="0" onclick="startLesson(${i})" onkeydown="if(event.key==='Enter')startLesson(${i})"><span class="n">0${i+1}</span><div class="ri">${r.ic}</div><h3>${r.de}</h3><p>${r.ar}</p><span class="tg">⚡ Interactive · تفاعلي</span></div>`).join('');
 $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document.body.classList.remove('visitor-mode','learning-mode');lights();
-
-
 
 // ===== Supabase Auth (Email OTP) + Profile & Journey + Cloud Progress Sync =====
 (function(){
   const SUPABASE_URL = 'https://rhvbmwrurtamhicwngev.supabase.co';
-  // Uses the existing non-secret public publishable key already in this frontend
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-BwR-ozMX7-vy2J-8FziBw_huG_K9le';
   const TABLE = 'progress_state';
   const PROFILE_STORAGE_KEY = 'smh_user_profile_v1';
@@ -1170,7 +1157,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         hasKey: (typeof hasKey !== 'undefined') ? !!hasKey : false,
         doorOpen: (typeof doorOpen !== 'undefined') ? !!doorOpen : false
       },
-      roomDevices: (typeof ST !== 'undefined' && Array.isArray(ST)) ? ST.map(row => Array.isArray(row) ? row.slice() : []) : []
+      roomDevices: (typeof ROOM_STATES !== 'undefined' && Array.isArray(ROOM_STATES)) ? ROOM_STATES.map(row => Array.isArray(row) ? row.slice() : []) : []
     };
   }
 
@@ -1222,10 +1209,10 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         if (typeof hasKey !== 'undefined') hasKey = !!data.visitor.hasKey;
         if (typeof doorOpen !== 'undefined') doorOpen = !!data.visitor.doorOpen;
       }
-      if (typeof ST !== 'undefined' && Array.isArray(data.roomDevices)) {
+      if (typeof ROOM_STATES !== 'undefined' && Array.isArray(data.roomDevices)) {
         data.roomDevices.forEach((row, i) => {
-          if (Array.isArray(ST[i]) && Array.isArray(row)) {
-            row.forEach((v, j) => { if (j < ST[i].length) ST[i][j] = !!v; });
+          if (Array.isArray(ROOM_STATES[i]) && Array.isArray(row)) {
+            row.forEach((v, j) => { if (j < ROOM_STATES[i].length) ROOM_STATES[i][j] = !!v; });
           }
         });
       }
@@ -1360,8 +1347,6 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       if (row && row.data) {
         applySnapshot(row.data);
         if (mergedFromPending) {
-          profile.fullName = (pendingAuth && pendingAuth.fullName) || profile.fullName;
-          profile.phone = (pendingAuth && pendingAuth.phone) || profile.phone;
           saveStoredProfile();
         }
         lastJson = JSON.stringify(snapshot());
@@ -1552,7 +1537,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
   });
 
-  async function init(){
+  async function initAuthAndCloud(){
     loadStoredProfile();
     if (profile.fullName && !$('authFullName').value) $('authFullName').value = profile.fullName;
     if (profile.email && !$('authEmail').value) $('authEmail').value = profile.email;
@@ -1576,9 +1561,10 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
   window.addEventListener('pagehide', () => { if (ready) saveNow(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ready) saveNow(); });
-  init();
+  initAuthAndCloud();
 })();
-
 </script>
 </body>
 </html>
+
+
