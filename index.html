@@ -1,3 +1,7 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,6 +12,7 @@
 <style>
 :root{--cyan:#00e5ff;--ac:#00e5ff;--electric:#2563eb;--navy:#0b1326;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b,#111827);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -505,7 +510,7 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
 const MODEL_IMAGES=[];
 const EN={"Das Solarpanel": "solar panel", "Das Auto": "car", "Der Eingang": "entrance", "Die Straße": "road", "Der Garten": "garden", "Die Pflanze": "plant", "Die Tür": "door", "Die Kamera": "security camera", "Die Klingel": "doorbell", "Der Schlüssel": "key", "Das Schloss": "lock", "Das Tor": "gate", "Das Licht": "light", "Die Garage": "garage", "Der Sensor": "sensor", "Das Haus": "house", "Das Sofa": "sofa", "Der Fernseher": "TV", "Der Tisch": "table", "Die Lampe": "lamp", "Das Fenster": "window", "Der Teppich": "rug", "Die Klimaanlage": "air conditioner", "Der Sessel": "armchair", "Die Fernbedienung": "remote control", "Der Herd": "stove", "Der Kühlschrank": "fridge", "Der Esstisch": "dining table", "Die Mikrowelle": "microwave", "Die Kaffeemaschine": "coffee machine", "Die Tasse": "cup", "Der Teller": "plate", "Der Stuhl": "chair", "Die Spüle": "sink", "Das Glas": "glass", "Das Bett": "bed", "Die Nachttischlampe": "bedside lamp", "Der Schrank": "wardrobe", "Der Wecker": "alarm clock", "Die Decke": "blanket", "Die Kleidung": "clothes", "Der Nachttisch": "bedside table", "Das Kissen": "pillow", "Der Vorhang": "curtain", "Die Matratze": "mattress", "Die Toilette": "toilet", "Die Dusche": "shower", "Das Wasser": "water", "Der Wasserhahn": "tap", "Der Spiegel": "mirror", "Die Badewanne": "bathtub", "Der Ventilator": "exhaust fan", "Die Seife": "soap", "Das Handtuch": "towel", "Das Waschbecken": "washbasin", "Der Computer": "computer / laptop", "Der Schreibtisch": "desk", "Das Buch": "book", "Der Drucker": "printer", "Das Notizbuch": "notebook", "Die Tastatur": "keyboard", "Die Maus": "mouse", "Gute Nacht": "good night", "Lernen": "studying", "Das Kino": "cinema"},EA={"حساس الضوء LDR": "light sensor (LDR)", "حساس الحركة PIR": "motion sensor (PIR)", "حساس اللهب والصفارة": "flame sensor & buzzer", "سيارة مرسيدس G-Class سوداء": "black Mercedes G-Class", "إنارة الحديقة": "garden light", "اضغط هنا ← رحلة زائر 🚶": "Click to start the visitor tour 🚶", "السرير (الغرفة الأمامية)": "bed"};
 function en(d,a){return EA[a]||EN[d]||''}
-const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Der Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
+const SENT={"Das Solarpanel": ["Das Solarpanel macht Strom.", "The solar panel makes electricity.", "اللوح الشمسي بيولّد كهرباء."], "Das Auto": ["Das Auto steht in der Garage.", "The car is in the garage.", "العربية واقفة في الجراج."], "Der Eingang": ["Der Eingang ist vorne.", "The entrance is at the front.", "المدخل في الأمام."], "Die Straße": ["Die Straße ist lang.", "The road is long.", "الطريق طويل."], "Der Garten": ["Der Garten ist grün.", "The garden is green.", "الحديقة خضرا."], "Die Pflanze": ["Die Pflanze braucht Wasser.", "The plant needs water.", "النبتة محتاجة مياه."], "Die Tür": ["Die Tür ist offen.", "The door is open.", "الباب مفتوح."], "Die Kamera": ["Die Kamera sieht den Eingang.", "The camera watches the entrance.", "الكاميرا بتراقب المدخل."], "Die Klingel": ["Ich drücke die Klingel.", "I press the doorbell.", "أنا بدوس على الجرس."], "Der Schlüssel": ["Ich habe den Schlüssel.", "I have the key.", "معايا المفتاح."], "Das Schloss": ["Das Schloss ist zu.", "The lock is closed.", "القفل مقفول."], "Das Tor": ["Das Tor ist groß.", "The gate is big.", "البوابة كبيرة."], "Das Licht": ["Das Licht ist an.", "The light is on.", "النور شغّال."], "Die Garage": ["Die Garage ist neben dem Haus.", "The garage is next to the house.", "الجراج جنب البيت."], "Der Sensor": ["Der Sensor sieht Bewegung.", "The sensor detects movement.", "الحساس بيلقط الحركة."], "Das Haus": ["Das Haus ist modern.", "The house is modern.", "البيت عصري."], "Das Sofa": ["Das Sofa ist bequem.", "The sofa is comfortable.", "الكنبة مريحة."], "Der Fernseher": ["Der Fernseher ist groß.", "The TV is big.", "التلفزيون كبير."], "Der Tisch": ["Der Tisch ist aus Holz.", "The table is made of wood.", "الطاولة من خشب."], "Die Lampe": ["Die Lampe ist hell.", "The lamp is bright.", "الأباجورة منوّرة."], "Das Fenster": ["Das Fenster ist klein.", "The window is small.", "الشباك صغير."], "Der Teppich": ["Der Teppich ist weich.", "The rug is soft.", "السجادة ناعمة."], "Die Klimaanlage": ["Die Klimaanlage ist an.", "The air conditioner is on.", "المكيف شغّال."], "Der Sessel": ["Der Sessel steht am Fenster.", "The armchair is by the window.", "الكرسي المفرد جنب الشباك."], "Die Fernbedienung": ["Wo ist die Fernbedienung?", "Where is the remote control?", "فين الريموت؟"], "Der Herd": ["Der Herd ist heiß.", "The stove is hot.", "الموقد سخن."], "Der Kühlschrank": ["Die Milch ist im Kühlschrank.", "The milk is in the fridge.", "اللبن في التلاجة."], "Der Esstisch": ["Wir essen am Esstisch.", "We eat at the dining table.", "بناكل على سفرة الطعام."], "Die Mikrowelle": ["Die Mikrowelle ist schnell.", "The microwave is fast.", "الميكروويف سريع."], "Die Kaffeemaschine": ["Die Kaffeemaschine macht Kaffee.", "The coffee machine makes coffee.", "ماكينة القهوة بتعمل قهوة."], "Die Tasse": ["Ich trinke Tee aus der Tasse.", "I drink tea from the cup.", "بشرب شاي من الفنجان."], "Der Teller": ["Der Teller ist sauber.", "The plate is clean.", "الطبق نضيف."], "Der Stuhl": ["Der Stuhl steht am Tisch.", "The chair is at the table.", "الكرسي عند الطاولة."], "Die Spüle": ["Das Geschirr ist in der Spüle.", "The dishes are in the sink.", "الأطباق في الحوض."], "Das Glas": ["Ich trinke Wasser aus dem Glas.", "I drink water from the glass.", "بشرب مياه من الكوب."], "Das Bett": ["Das Bett ist weich.", "The bed is soft.", "السرير مريح."], "Die Nachttischlampe": ["Die Nachttischlampe ist neben dem Bett.", "The bedside lamp is next to the bed.", "الأباجورة جنب السرير."], "Der Schrank": ["Die Kleidung ist im Schrank.", "The clothes are in the wardrobe.", "الهدوم في الدولاب."], "Der Wecker": ["Der Wecker klingelt um sieben.", "The alarm clock rings at seven.", "المنبه بيرن الساعة سبعة."], "Die Decke": ["Die Decke ist warm.", "The blanket is warm.", "البطانية دافية."], "Die Kleidung": ["Die Kleidung ist sauber.", "The clothes are clean.", "الهدوم نضيفة."], "Der Nachttisch": ["Das Buch liegt auf dem Nachttisch.", "The book is on the bedside table.", "الكتاب على الكومودينو."], "Das Kissen": ["Das Kissen ist weich.", "The pillow is soft.", "المخدة ناعمة."], "Der Vorhang": ["Der Vorhang ist zu.", "The curtain is closed.", "الستارة مقفولة."], "Die Matratze": ["Die Matratze ist bequem.", "The mattress is comfortable.", "المرتبة مريحة."], "Die Toilette": ["Die Toilette ist im Bad.", "The toilet is in the bathroom.", "المرحاض في الحمام."], "Die Dusche": ["Ich nehme eine Dusche.", "I take a shower.", "باخد دش."], "Das Wasser": ["Das Wasser ist warm.", "The water is warm.", "الماية دافية."], "Der Wasserhahn": ["Der Wasserhahn tropft.", "The tap is dripping.", "الحنفية بتنقّط."], "Der Spiegel": ["Ich sehe mich im Spiegel.", "I see myself in the mirror.", "بشوف نفسي في المراية."], "Die Badewanne": ["Die Badewanne ist weiß.", "The bathtub is white.", "البانيو أبيض."], "Der Ventilator": ["Der Ventilator ist leise.", "The fan is quiet.", "الشفاط هادي."], "Die Seife": ["Die Seife riecht gut.", "The soap smells good.", "الصابون ريحته حلوة."], "Das Handtuch": ["Das Handtuch ist blau.", "The towel is blue.", "المنشفة زرقا."], "Das Waschbecken": ["Ich wasche die Hände am Waschbecken.", "I wash my hands at the sink.", "بغسل إيدي عند الحوض."], "Der Computer": ["Ich lerne am Computer.", "I study on the computer.", "بذاكر على الكمبيوتر."], "Der Schreibtisch": ["Der Computer steht auf dem Schreibtisch.", "The computer is on the desk.", "الكمبيوتر على المكتب."], "Das Buch": ["Ich lese ein Buch.", "I am reading a book.", "بقرا كتاب."], "Der Drucker": ["Der Drucker druckt ein Blatt.", "The printer prints a sheet.", "الطابعة بتطبع ورقة."], "Das Notizbuch": ["Ich schreibe im Notizbuch.", "I write in the notebook.", "بكتب في الدفتر."], "Die Tastatur": ["Die Tastatur ist neu.", "The keyboard is new.", "الكيبورد جديد."], "Die Maus": ["Die Maus ist klein.", "The mouse is small.", "الماوس صغير."]};
 const $=id=>document.getElementById(id);
 const stage=$('stage'),cv=$('cv');
 const MOB=(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||Math.min(screen.width,screen.height)<700);
@@ -703,10 +708,11 @@ function saveVisitorProgress(){storageSet(VISITOR_KEY,JSON.stringify({hasKey,doo
 function restoreVisitorProgress(){const v=loadVisitorProgress();hasKey=v.hasKey;doorOpen=v.doorOpen;if(hasKey){KEY.visible=false;$('inv').textContent='🔑';$('quest').textContent='🔑 You found the key! · لقيت المفتاح'}if(doorOpen){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=1.75;$('inv').textContent='';$('quest').textContent='✅ Door already unlocked · الباب مفتوح بالفعل';doorTxt('الباب مفتوح ✅','Door open ✅')}else if(hasKey){$('quest').textContent='🔑 You found the key! Now open the door · لقيت المفتاح، افتح الباب'}}
 const learnedWords=new Set();const store={get(k){return storageGet(k)},set(k,v){return storageSet(k,v)}};let _completed=[],_stars={};try{_completed=JSON.parse(store.get('smh_completed_lessons')||'[]')}catch(e){}try{_stars=JSON.parse(store.get('smh_stars')||'{}')}catch(e){}const completedLessons=new Set(_completed);const STARS=_stars&&typeof _stars==='object'?_stars:{};let XP=+store.get('smh_xp')||0;const revealed={};try{const rv=JSON.parse(store.get('smh_revealed')||'{}');for(const k in rv){revealed[k]=new Set(rv[k]);rv[k].forEach(w=>learnedWords.add(w))}}catch(e){}
 function saveRevealed(){const o={};for(const k in revealed)o[k]=[...revealed[k]];store.set('smh_revealed',JSON.stringify(o));store.set('smh_save_version','3')}
-function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress()}
+function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress();try{store.set('smh_room_devices',JSON.stringify(ROOM_STATES))}catch(_){}if(window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE()}
 window.addEventListener('pagehide',flushProgress);window.addEventListener('beforeunload',flushProgress);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress()});
 let LB=null,learnSet=new Set();let learningUnlocked=false;
 let journeyMode = storageGet('smh_selected_journey') || '';
+try { Object.defineProperty(window, 'journeyMode', { configurable: true, get: () => journeyMode, set: value => { journeyMode = value === 'visitor' || value === 'learning' ? value : ''; } }); } catch (_) { window.journeyMode = journeyMode; }
 const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
 
 function setJourneyChoice(mode){
@@ -721,14 +727,45 @@ function roomAt(x,z){if(z>0)return'Garden & entrance | الحديقة والمد
 function doorTxt(a,e){const el=ITEMS[DOOR.userData.item].el;el.lastChild.textContent=a;el.children[1].textContent=e}
 function resetQuest(){hasKey=false;doorOpen=false;DP.rotation.y=0;KEY.visible=true;if(!COL.includes(DCOL))COL.push(DCOL);$('inv').textContent='';$('quest').textContent='';doorTxt('🔒 مقفول — محتاج المفتاح','🔒 Locked — you need the key')}
 function clearQuest(){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=0;KEY.visible=true;$('quest').textContent='';$('inv').textContent='';doorTxt('اضغط هنا ← رحلة زائر 🚶','Click to start the visitor tour 🚶')}
-function tourStart(){setJourneyChoice('visitor');document.body.classList.add('visitor-mode');document.body.classList.remove('learning-mode');TOUR.on=true;learningUnlocked=false;$('learnhud').classList.remove('on');TOUR.x=.4;TOUR.z=1.2;TOUR.yaw=0;TOUR.pit=0;TOUR.r='';window.toast&&toast('🚶 Visitor tour · Walk with joystick/arrows, drag to look · Esc exits');C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';resetQuest();restoreVisitorProgress()}
-function tourEnd(){if(journeyMode==='learning'&&TOUR.on){exitLesson();return}TOUR.on=false;TOUR.jx=TOUR.jy=0;C.fov=35;C.updateProjectionMatrix();stage.classList.remove('tour');$('hud').style.display='none';clearQuest();CEIL.visible=false;document.body.style.overflow='';document.body.classList.remove('visitor-mode','learning-mode');if(journeyMode==='learning'){$('learnDash').hidden=false;$('modeSelect').hidden=true;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show')}}
-function startVisitorMode(){document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');setJourneyChoice('visitor');$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');tourStart()}
-function startLearningMode(){setJourneyChoice('learning');document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');$('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');renderLessonCards();$('learnDash').hidden=false}
+function tourStart(){
+  setJourneyChoice('visitor');
+  document.body.classList.add('visitor-mode');
+  document.body.classList.remove('learning-mode');
+  $('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;
+  TOUR.on=true;learningUnlocked=false;$('learnhud').classList.remove('on');
+  TOUR.x=.4;TOUR.z=1.2;TOUR.yaw=0;TOUR.pit=0;TOUR.r='';TOUR.jx=TOUR.jy=0;TOUR.k={};
+  window.toast&&toast('🚶 Visitor tour · Walk with joystick/arrows, drag to look · Esc exits');
+  C.fov=75;C.updateProjectionMatrix();stage.classList.add('tour');$('hud').style.display='block';CEIL.visible=true;document.body.style.overflow='hidden';
+  resetQuest();restoreVisitorProgress();
+}
+function tourEnd(){
+  if(journeyMode==='learning'&&TOUR.on){exitLesson();return;}
+  TOUR.on=false;TOUR.jx=TOUR.jy=0;TOUR.k={};
+  C.fov=35;C.updateProjectionMatrix();stage.classList.remove('tour');$('hud').style.display='none';
+  clearQuest();CEIL.visible=false;document.body.style.overflow='';
+  document.body.classList.remove('visitor-mode','learning-mode');
+  $('learnhud').classList.remove('on');$('panel').classList.remove('show');
+  $('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;
+  setJourneyChoice('');
+}
+function startVisitorMode(){
+  closeOverlays();closeViewer();
+  document.body.classList.remove('learning-mode');document.body.classList.add('visitor-mode');
+  setJourneyChoice('visitor');$('modeSelect').hidden=true;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=true;$('panel').classList.remove('show');
+  $('hud').style.display='block';tourStart();
+}
+function startLearningMode(){
+  if(TOUR.on){TOUR.on=false;TOUR.jx=TOUR.jy=0;}
+  stage.classList.remove('tour');$('hud').style.display='none';CEIL.visible=false;document.body.style.overflow='';
+  closeOverlays();closeViewer();$('learnhud').classList.remove('on');
+  setJourneyChoice('learning');document.body.classList.add('learning-mode');document.body.classList.remove('visitor-mode');
+  $('modeSelect').hidden=true;$('learnDash').hidden=false;$('top').hidden=true;$('rooms').hidden=true;$('panel').classList.remove('show');
+  renderLessonCards();window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderLessonCards(){
  $('ldStats').innerHTML=`<span>⭐ XP: <b>${XP}</b></span><span>🏅 Lessons: <b>${completedLessons.size} / ${ROOMS.length}</b></span><button class="rst" type="button" onclick="resetProgress()">↺ Reset progress · مسح التقدم</button>`;
  $('ldGrid').innerHTML=ROOMS.map((r,i)=>{const un=i===0||completedLessons.has(i-1),dn=completedLessons.has(i),st=STARS[i]||0;return `<button class="ld-card ${un?'':'locked'} ${dn?'done':''}" type="button" style="--c:${r.c}" ${un?`onclick="startLesson(${i})"`:'disabled'}><div class="icon">${un?r.ic:'🔒'}</div><h3>Lesson ${i+1} · ${r.de}</h3><p>${r.ar}</p><div class="meta">${dn?'✅ Passed '+'⭐'.repeat(st):un?`${r.w.length} words · pass the quiz ${PASS}/${QN}`:'🔒 Pass Lesson '+i+' quiz first · اجتز اختبار الدرس '+i}</div></button>`}).join('')}
-function backToModes(){if(TOUR.on)tourEnd();setJourneyChoice('');$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show')}
+function backToModes(){if(TOUR.on){TOUR.on=false;TOUR.jx=TOUR.jy=0;TOUR.k={};}stage.classList.remove('tour');$('hud').style.display='none';CEIL.visible=false;closeOverlays();closeViewer();$('learnhud').classList.remove('on');setJourneyChoice('');$('modeSelect').hidden=false;$('learnDash').hidden=true;$('top').hidden=false;$('rooms').hidden=false;document.body.classList.remove('learning-mode','visitor-mode');document.body.style.overflow='';$('panel').classList.remove('show');C.fov=35;C.updateProjectionMatrix();window.scrollTo({top:0,behavior:'smooth'});}
 let LSN=-1,curW=0,rstArm=0;
 const LSTART=[[.4,2.4,0],[1,-1,1],[.3,-8.6,.3],[3.6,-8.6,-.2],[2.9,-5.6,-.77],[3.4,-1.5,-1.75]];
 const LBOUNDS=[[-5.7,5.7,.3,4.2],[-3.3,1.8,-9.7,-.25],[-3.3,1.8,-11.8,-6],[2.3,5.2,-11.8,-7.7],[2.3,5.2,-7.3,-5.2],[2.3,5.2,-4.8,-.25]];
@@ -940,6 +977,7 @@ const ROOMS=[
 ].map(r=>({...r,cs:r.cs.split(';').map(s=>{const a=s.split('|');return{de:a[0],ar:a[1],ic:a[2],lt:a[3]===undefined||a[3]==='-'?-1:+a[3],m:a[4]==='m',on0:a[4]==='on'}}),w:r.w.split(';').map(s=>s.split('|'))}));
 const EN_R=['Entrance & garden','Living room','Kitchen','Bedroom','Bathroom','Desk & study'];
 const ROOM_STATES=ROOMS.map(r=>r.cs.map(c=>c.on0));
+try { const savedRoomStates=JSON.parse(storageGet('smh_room_devices')||'null'); if(Array.isArray(savedRoomStates)) savedRoomStates.forEach((row,i)=>{if(Array.isArray(ROOM_STATES[i])&&Array.isArray(row)) row.forEach((v,j)=>{if(j<ROOM_STATES[i].length)ROOM_STATES[i][j]=!!v;});}); } catch(_) {}
 let cur=-1,tt,DV=null;
 const $q=id=>document.getElementById(id);
 function toast(m){const t=$q('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
@@ -969,7 +1007,7 @@ function draw(){
 }
 function tog(j){const c=ROOMS[cur].cs[j];
  if(c.m){tone(700,.2);setTimeout(()=>tone(900,.3),200);toast(c.de+' ✓ '+c.ar);const ci=cur,o=ROOM_STATES[ci][j];ROOM_STATES[ci][j]=true;draw();setTimeout(()=>{ROOM_STATES[ci][j]=o;if(cur===ci)draw()},1200);return}
- ROOM_STATES[cur][j]=!ROOM_STATES[cur][j];tone(ROOM_STATES[cur][j]?659:330,.15);draw();lights();
+ ROOM_STATES[cur][j]=!ROOM_STATES[cur][j];storageSet('smh_room_devices',JSON.stringify(ROOM_STATES));tone(ROOM_STATES[cur][j]?659:330,.15);draw();lights();if(window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();
  toast(c.de+': '+(ROOM_STATES[cur][j]?'AN | تم التشغيل':'AUS | تم الإيقاف'))}
 function openRoom(i,scroll){
  cur=i;const r=ROOMS[i],p=$q('panel'),rm=[0,1,2,3,4,5][i];
@@ -1017,6 +1055,8 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   let timer = null, ready = false, applying = false, lastJson = '';
   let currentSession = null;
   let activeItemKey = '';
+  let syncingUserId = '';
+
   let pendingAuth = null;
   let profile = { fullName: '', email: '', phone: '' };
 
@@ -1246,18 +1286,18 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     const json = JSON.stringify(data);
     if (json === lastJson) return;
 
-    const { error } = await client.from(TABLE).upsert({
-      item_key: activeItemKey,
-      data: { ...data, updatedAt: new Date().toISOString() }
-    }, { onConflict: 'item_key' });
-
-    if (error) {
+    try {
+      const { error } = await client.from(TABLE).upsert({
+        item_key: activeItemKey,
+        data: { ...data, updatedAt: new Date().toISOString() }
+      }, { onConflict: 'item_key' });
+      if (error) throw error;
+      lastJson = json;
+      console.info('Smart Home progress synced to Supabase.');
+    } catch (error) {
       console.error('Supabase save failed:', error);
-      $status('⚠️ تعذر حفظ التقدم على السحابة. راجع إعدادات Supabase وRLS.');
-      return;
+      $status('⚠️ تعذر حفظ التقدم سحابياً الآن؛ سيظل التقدم المحلي متاحاً. راجع الاتصال وسياسة RLS.');
     }
-    lastJson = json;
-    console.info('Smart Home progress synced to Supabase.');
   }
 
   window.SMH_REMOTE_SCHEDULE = function(){
@@ -1269,34 +1309,34 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   window.SMH_REMOTE_SAVE_NOW = saveNow;
 
   function applyReturningJourneyPreference() {
-    const pref = journeyMode || storageGet('smh_selected_journey') || '';
-    if (pref === 'learning') {
-      journeyMode = 'learning';
-      document.body.classList.add('learning-mode');
-      document.body.classList.remove('visitor-mode');
-      $('modeSelect').hidden = true;
-      $('learnDash').hidden = false;
-      $('top').hidden = true;
-      $('rooms').hidden = true;
-      if (typeof renderLessonCards === 'function') renderLessonCards();
-    } else if (pref === 'visitor') {
-      journeyMode = 'visitor';
-      document.body.classList.add('visitor-mode');
-      document.body.classList.remove('learning-mode');
-      $('modeSelect').hidden = true;
-      $('learnDash').hidden = true;
-      $('top').hidden = false;
-      $('rooms').hidden = true;
-    } else {
-      $('modeSelect').hidden = false;
-      $('learnDash').hidden = true;
-      $('top').hidden = false;
-    }
+    // A refresh always returns to the journey chooser. The saved progress remains,
+    // but no journey is auto-started and no stale TOUR/overflow state survives.
+    try { journeyMode = ''; storageRemove('smh_selected_journey'); } catch (_) { journeyMode = ''; }
+    TOUR.on = false; TOUR.jx = 0; TOUR.jy = 0; TOUR.k = {};
+    if (typeof stage !== 'undefined' && stage) stage.classList.remove('tour');
+    if ($('hud')) $('hud').style.display = 'none';
+    if (typeof CEIL !== 'undefined' && CEIL) CEIL.visible = false;
+    if (typeof closeOverlays === 'function') closeOverlays();
+    if (typeof closeViewer === 'function') closeViewer();
+    if ($('learnhud')) $('learnhud').classList.remove('on');
+    if ($('panel')) $('panel').classList.remove('show');
+    document.body.style.overflow = '';
+    document.body.classList.remove('visitor-mode', 'learning-mode');
+    $('modeSelect').hidden = false;
+    $('learnDash').hidden = true;
+    $('top').hidden = false;
+    $('rooms').hidden = false;
+    if (typeof renderLessonCards === 'function') renderLessonCards();
     updateSessionUI();
   }
 
   async function syncSessionUser(session, isFreshVerify = false) {
-    currentSession = session && session.user ? session : null;
+    const incoming = session && session.user ? session : null;
+    const incomingId = incoming ? incoming.user.id : '';
+    if (incomingId && incomingId === syncingUserId) return;
+    if (incomingId && currentSession && currentSession.user && currentSession.user.id === incomingId && ready) return;
+    syncingUserId = incomingId;
+    currentSession = incoming;
     if (!currentSession || !currentSession.user) {
       ready = false;
       activeItemKey = '';
@@ -1349,12 +1389,13 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         if (mergedFromPending) {
           saveStoredProfile();
         }
-        lastJson = JSON.stringify(snapshot());
         applyReturningJourneyPreference();
+        lastJson = JSON.stringify(snapshot());
         $status('☁️ أهلاً ' + (profile.fullName || u.email) + ' — تم استعادة بياناتك وتقدّمك');
       } else {
-        await saveNow();
         applyReturningJourneyPreference();
+        lastJson = '';
+        await saveNow();
         $status('☁️ تم تفعيل حسابك وحفظ بياناتك بنجاح');
       }
     } catch (e) {
@@ -1362,6 +1403,8 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       console.error('Supabase user progress sync failed:', e);
       applyReturningJourneyPreference();
       $status('⚠️ تم تسجيل الدخول، راجع جدول progress_state وسياسة RLS في Supabase.');
+    } finally {
+      if (syncingUserId === u.id) syncingUserId = '';
     }
   }
 
@@ -1500,6 +1543,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       }
       document.body.classList.remove('visitor-mode', 'learning-mode');
       journeyMode = '';
+      syncingUserId = '';
       $('modeSelect').hidden = false;
       $('learnDash').hidden = true;
       $('top').hidden = false;
@@ -1525,16 +1569,16 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
   };
 
-  client.auth.onAuthStateChange((_event, session) => {
-    if (!session || !session.user) {
-      currentSession = null;
-      ready = false;
-      activeItemKey = '';
-      updateSessionUI();
-      showAuthGate(pendingAuth ? 'otp' : 'register');
-    } else if (!currentSession || currentSession.user.id !== session.user.id) {
-      syncSessionUser(session, false);
-    }
+  client.auth.onAuthStateChange((event, session) => {
+    // Defer follow-up work so Supabase auth callbacks never await another auth call.
+    setTimeout(() => {
+      if (event === 'SIGNED_OUT' || !session || !session.user) {
+        currentSession = null; ready = false; activeItemKey = ''; lastJson = ''; syncingUserId = '';
+        updateSessionUI(); showAuthGate(pendingAuth ? 'otp' : 'register');
+      } else if ((!currentSession || currentSession.user.id !== session.user.id) && !ready) {
+        syncSessionUser(session, false);
+      }
+    }, 0);
   });
 
   async function initAuthAndCloud(){
@@ -1566,5 +1610,3 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 </script>
 </body>
 </html>
-
-
