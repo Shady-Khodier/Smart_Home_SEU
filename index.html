@@ -1233,8 +1233,28 @@ function voiceSelectHTML(){const vs=germanVoices();if(!vs.length)return'';
 return'🎙️ Voice · الصوت: <select class="vsel" onchange="setVoice(this.value)">'+vs.map(v=>'<option value="'+v.name+'"'+(DV&&v.name===DV.name?' selected':'')+'>'+v.name.replace(/Microsoft |Google /,'')+'</option>').join('')+'</select>'}
 function refreshVoiceUI(){document.querySelectorAll('.voicebox').forEach(e=>{e.innerHTML=voiceSelectHTML()})}
 function setVoice(n){const v=germanVoices().find(x=>x.name===n);if(!v)return;DV=v;sset('smh_voice',n);refreshVoiceUI();speakRaw('Hallo! Das ist meine Stimme.',.5)}
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}
-function speakRaw(t,rate){if(!('speechSynthesis' in window))return;if(!DV)pickVoice();speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(DV)u.voice=DV;u.rate=rate||.5;u.pitch=DV&&MAL.test(DV.name)?1.35:1.05;speechSynthesis.speak(u)},90)}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();setTimeout(pickVoice,500);setTimeout(pickVoice,1500)}
+// Speak immediately inside the tap/click event. A delayed setTimeout can be
+// rejected by mobile Safari/Chrome because it loses the user's audio gesture.
+function speakRaw(t,rate){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  toast('⚠️ متصفحك لا يدعم النطق الصوتي. جرّب Chrome أو Safari المحدث.');return;
+ }
+ try{
+  const synth=window.speechSynthesis;
+  const vs=germanVoices();
+  if(!DV&&vs.length)DV=vs[0];
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(String(t));
+  u.lang='de-DE';
+  if(DV&&vs.some(v=>v.name===DV.name))u.voice=DV;
+  u.rate=rate||.5;
+  u.pitch=DV&&MAL.test(DV.name)?1.2:1.05;
+  u.onerror=()=>toast('⚠️ تعذّر تشغيل الصوت. تأكد أن صوت الهاتف والوسائط غير مكتومين.');
+  synth.resume();
+  synth.speak(u);
+ }catch(err){console.warn('Speech synthesis error:',err);toast('⚠️ حصلت مشكلة في تشغيل النطق على هذا المتصفح.');}
+}
 function speak(de,ar,rate){toast('🔊 '+de+' · '+en(de,ar)+' · '+ar);speakRaw(de,rate);}
 function speakSent(d){const x=SENT[d];if(x)speakRaw(x[0],.48)}
 function lights(){if(!window.SH)return;SH.lights.forEach(l=>l.intensity=.3);ROOMS.forEach((r,i)=>r.cs.forEach((c,j)=>{if(c.lt>=0&&ROOM_STATES[i][j])SH.lights[c.lt].intensity=1.7}))}
