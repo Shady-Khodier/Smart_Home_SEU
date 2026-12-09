@@ -2,9 +2,6 @@
 
 
 
-
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -851,9 +848,15 @@ new ResizeObserver(size).observe(stage);size();
 
 let hasKey=false,doorOpen=false;const DCOL=[-.1,-.07,.9,.07];
 const STORAGE_WARN_KEY='smh_storage_warning_seen';
-function storageGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}}
-function storageSet(k,v){let saved=false;try{localStorage.setItem(k,String(v));saved=localStorage.getItem(k)===String(v)}catch(e){}if(!saved){try{sessionStorage.setItem(k,String(v));saved=sessionStorage.getItem(k)===String(v)}catch(e){}}if(!saved)console.warn('Smart Home progress could not be saved:',k);if(saved&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();return saved}
-function storageRemove(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}}
+// Progress storage is namespaced per authenticated user. Auth/profile bootstrap
+// keys remain device-local and unscoped so OTP can resume before a session exists.
+let activeUserStorageId = '';
+const DEVICE_LOCAL_KEYS = new Set(['smh_user_profile_v1','smh_pending_auth_v1','smh_storage_warning_seen']);
+function scopedStorageKey(k){return activeUserStorageId && !DEVICE_LOCAL_KEYS.has(k) ? 'smh_user_'+activeUserStorageId+'__'+k : k;}
+function storageGet(k){const key=scopedStorageKey(k);try{const v=localStorage.getItem(key);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(key)}catch(e){return null}}
+function storageSet(k,v){const key=scopedStorageKey(k);let saved=false;try{localStorage.setItem(key,String(v));saved=localStorage.getItem(key)===String(v)}catch(e){}if(!saved){try{sessionStorage.setItem(key,String(v));saved=sessionStorage.getItem(key)===String(v)}catch(e){}}if(!saved)console.warn('Smart Home progress could not be saved:',key);if(saved&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();return saved}
+function storageRemove(k){const key=scopedStorageKey(k);try{localStorage.removeItem(key)}catch(e){}try{sessionStorage.removeItem(key)}catch(e){}}
+window.SMH_SET_ACTIVE_USER_STORAGE = function(userId){activeUserStorageId = userId ? String(userId) : '';};
 // Expose only the small cross-script helpers needed by the auth/cloud layer.
 window.SMH_STORAGE_GET = storageGet;
 window.SMH_STORAGE_SET = storageSet;
@@ -1186,6 +1189,8 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   const SUPABASE_URL = 'https://rhvbmwrurtamhicwngev.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-BwR-ozMX7-vy2J-8FziBw_huG_K9le';
   const TABLE = 'progress_state';
+  const PROFILE_TABLE = 'user_profiles';
+  const USER_CACHE_KEY = 'smh_cloud_cache_v1';
   const PROFILE_STORAGE_KEY = 'smh_user_profile_v1';
   const PENDING_AUTH_KEY = 'smh_pending_auth_v1';
 
@@ -1436,6 +1441,36 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
   }
 
+  function resetProgressState(){
+    try { if (typeof revealed !== 'undefined') for (const k in revealed) delete revealed[k]; } catch (_) {}
+    try { if (typeof learnedWords !== 'undefined' && learnedWords instanceof Set) learnedWords.clear(); } catch (_) {}
+    try { if (typeof completedLessons !== 'undefined' && completedLessons instanceof Set) completedLessons.clear(); } catch (_) {}
+    try { if (typeof STARS !== 'undefined' && STARS && typeof STARS === 'object') for (const k in STARS) delete STARS[k]; } catch (_) {}
+    try { if (typeof XP !== 'undefined') XP = 0; } catch (_) {}
+    try { if (typeof hasKey !== 'undefined') hasKey = false; if (typeof doorOpen !== 'undefined') doorOpen = false; } catch (_) {}
+    try { if (typeof ROOM_STATES !== 'undefined' && Array.isArray(ROOM_STATES)) ROOM_STATES.forEach((row,i)=>row.forEach((_,j)=>{ROOM_STATES[i][j]=!!(ROOMS[i] && ROOMS[i].cs[j] && ROOMS[i].cs[j].on0);})); } catch (_) {}
+    try { window.SMH_STORAGE_REMOVE('smh_selected_journey'); } catch (_) {}
+    try { if (typeof updateLearningHUD === 'function') updateLearningHUD(); if (typeof renderLessonCards === 'function') renderLessonCards(); if (typeof draw === 'function') draw(); if (typeof lights === 'function') lights(); } catch (_) {}
+  }
+
+  function readLocalUserCache(){
+    try { const raw = window.SMH_STORAGE_GET(USER_CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+  }
+
+  async function saveUserProfile(user){
+    const u = user || (currentSession && currentSession.user);
+    if (!u) return;
+    const row = {
+      user_id: u.id,
+      full_name: profile.fullName || u.user_metadata?.full_name || u.email || 'User',
+      email: (u.email || profile.email || '').toLowerCase(),
+      phone: profile.phone || u.user_metadata?.phone || null,
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await client.from(PROFILE_TABLE).upsert(row, { onConflict: 'user_id' });
+    if (error) throw error;
+  }
+
   async function saveNow(){
     if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
     const data = snapshot();
@@ -1443,8 +1478,11 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     if (json === lastJson) return;
 
     try {
+      // Keep a per-user local cache as an offline fallback, never shared between accounts.
+      try { window.SMH_STORAGE_SET(USER_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
       const { error } = await client.from(TABLE).upsert({
         item_key: activeItemKey,
+        user_id: currentSession.user.id,
         data: { ...data, updatedAt: new Date().toISOString() }
       }, { onConflict: 'item_key' });
       if (error) throw error;
@@ -1512,10 +1550,12 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     const meta = u.user_metadata || {};
     const mergedFromPending = isFreshVerify && pendingAuth && pendingAuth.email === (u.email || '').toLowerCase();
 
+    const normalizedUserEmail = (u.email || '').toLowerCase();
+    const storedProfileMatchesUser = !!normalizedUserEmail && profile.email === normalizedUserEmail;
     profile = {
-      fullName: (mergedFromPending && pendingAuth.fullName) || profile.fullName || meta.full_name || '',
-      email: (u.email || (mergedFromPending && pendingAuth.email) || profile.email || '').toLowerCase(),
-      phone: (mergedFromPending && pendingAuth.phone) || profile.phone || meta.phone || ''
+      fullName: (mergedFromPending && pendingAuth.fullName) || (storedProfileMatchesUser ? profile.fullName : '') || meta.full_name || '',
+      email: normalizedUserEmail || (mergedFromPending && pendingAuth.email) || profile.email || '',
+      phone: (mergedFromPending && pendingAuth.phone) || (storedProfileMatchesUser ? profile.phone : '') || meta.phone || ''
     };
 
     if (mergedFromPending && (profile.fullName || profile.phone)) {
@@ -1533,10 +1573,18 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
     saveStoredProfile();
     activeItemKey = 'user_' + u.id;
+    if (typeof window.SMH_SET_ACTIVE_USER_STORAGE === 'function') window.SMH_SET_ACTIVE_USER_STORAGE(u.id);
+    // Clear any pre-login/previous-account state before loading this user's own data.
+    resetProgressState();
     hideAuthGate();
     updateSessionUI();
 
     try {
+      try {
+        await saveUserProfile(u);
+      } catch (profileError) {
+        console.error('Supabase profile save failed:', profileError);
+      }
       const { data: row, error } = await client
         .from(TABLE)
         .select('data')
@@ -1548,17 +1596,22 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       ready = true;
       if (row && row.data) {
         applySnapshot(row.data);
-        if (mergedFromPending) {
-          saveStoredProfile();
-        }
+        if (mergedFromPending) saveStoredProfile();
         applyReturningJourneyPreference();
         lastJson = JSON.stringify(snapshot());
-        $status('☁️ أهلاً ' + (profile.fullName || u.email) + ' — تم استعادة بياناتك وتقدّمك');
+        try { window.SMH_STORAGE_SET(USER_CACHE_KEY, JSON.stringify(snapshot())); } catch (_) {}
+        $status('☁️ أهلاً ' + (profile.fullName || u.email) + ' — تم استعادة تقدمك من السحابة');
       } else {
+        // A same-user cache may recover unsynced offline progress. A new user gets a clean start.
+        const cached = readLocalUserCache();
+        if (cached && cached.user && cached.user.id === u.id) applySnapshot(cached);
+        else resetProgressState();
         applyReturningJourneyPreference();
         lastJson = '';
         await saveNow();
-        $status('☁️ تم تفعيل حسابك وحفظ بياناتك بنجاح');
+        $status(cached && cached.user && cached.user.id === u.id
+          ? '☁️ تمت استعادة تقدمك المحفوظ محليًا ومزامنته'
+          : '☁️ تم إنشاء ملف تقدم جديد وحفظ بياناتك');
       }
     } catch (e) {
       ready = true;
@@ -1719,6 +1772,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       activeItemKey = '';
       lastJson = '';
       clearStoredProfile();
+      if (typeof window.SMH_SET_ACTIVE_USER_STORAGE === 'function') window.SMH_SET_ACTIVE_USER_STORAGE('');
       if ($('authFullName')) $('authFullName').value = '';
       if ($('authEmail')) $('authEmail').value = '';
       if ($('authPhone')) $('authPhone').value = '';
@@ -1737,6 +1791,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     setTimeout(() => {
       if (event === 'SIGNED_OUT' || !session || !session.user) {
         currentSession = null; ready = false; activeItemKey = ''; lastJson = ''; syncingUserId = '';
+        if (typeof window.SMH_SET_ACTIVE_USER_STORAGE === 'function') window.SMH_SET_ACTIVE_USER_STORAGE('');
         updateSessionUI(); showAuthGate(pendingAuth ? 'otp' : 'register');
       } else if ((!currentSession || currentSession.user.id !== session.user.id) && !ready) {
         syncSessionUser(session, false);
