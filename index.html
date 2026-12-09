@@ -2,6 +2,9 @@
 
 
 
+
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -394,6 +397,155 @@ html,body{overflow-x:hidden;max-width:100%}img,canvas{max-width:100%}
   #quizFab{bottom:calc(132px + env(safe-area-inset-bottom))}
   #th{display:none}
 }
+
+/* ===== AUTH GATE: MOBILE RESPONSIVE + SMOOTH INTERNAL SCROLL ===== */
+#authGate{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  scrollbar-gutter:stable;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  scroll-behavior:smooth;
+}
+.auth-card{
+  box-sizing:border-box;
+  flex:0 0 auto;
+  width:min(100%,460px);
+  max-width:460px;
+  margin:auto;
+  min-width:0;
+}
+.auth-card *{box-sizing:border-box}
+.auth-field{min-width:0}
+.auth-input{display:block;min-width:0;min-height:48px;max-width:100%;font-size:16px;scroll-margin:22px}
+.auth-btn,.auth-ghost{display:flex;align-items:center;justify-content:center;min-height:48px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.auth-msg{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #authGate{align-items:flex-start;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(18px + env(safe-area-inset-bottom,0px));}
+  .auth-card{width:100%;max-width:460px;padding:clamp(18px,5vw,24px) clamp(14px,4vw,18px);border-radius:22px;margin:auto;}
+  .auth-top{margin-bottom:18px}
+  .auth-ico{width:54px;height:54px;font-size:25px;border-radius:17px;margin-bottom:10px}
+  .auth-card h2{font-size:clamp(20px,5.8vw,24px);line-height:1.35}
+  .auth-sub{font-size:13px;line-height:1.65}
+  .auth-field{margin-bottom:12px}
+  .auth-field label{font-size:12.5px;flex-wrap:wrap}
+  .auth-field label span{font-size:10px}
+  .auth-input{padding:12px 13px;min-height:50px;font-size:16px;border-radius:13px}
+  .auth-btn{min-height:52px;padding:12px 13px;font-size:14px;border-radius:14px}
+  .auth-ghost{min-height:46px;padding:11px 12px;font-size:13px}
+  .auth-msg{font-size:12.5px;margin-top:10px}
+  .otp-input{font-size:21px;letter-spacing:6px}
+}
+@media(max-width:380px){
+  #authGate{padding-left:9px;padding-right:9px}
+  .auth-card{padding:17px 13px}
+  .auth-pill{font-size:9px;letter-spacing:1px}
+  .auth-field label{gap:5px}
+  .auth-btn{font-size:13px}
+}
+@media(max-height:560px) and (max-width:900px){
+  #authGate{align-items:flex-start;padding-top:10px;padding-bottom:10px}
+  .auth-card{margin-top:0;margin-bottom:0}
+  .auth-top{margin-bottom:12px}
+  .auth-ico{width:46px;height:46px;margin-bottom:7px}
+  .auth-field{margin-bottom:9px}
+}
+
+/* ===== SMART HOME RESPONSIVE POLISH: PORTRAIT + LANDSCAPE ===== */
+:root{--mobile-gutter:clamp(10px,3vw,22px)}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{min-width:320px;overscroll-behavior-x:none}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+#authGate{min-height:100vh;min-height:100dvh;min-height:100svh;align-items:center;justify-content:center;}
+.auth-card{border-radius:30px;overflow:visible;}
+.auth-step:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
+.auth-field{width:100%;}
+.auth-btn,.auth-ghost{width:100%;}
+
+/* Portrait phones: centered rounded access panel, all controls reachable by scroll */
+@media (max-width:700px) and (orientation:portrait){
+  #authGate{align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) var(--mobile-gutter) calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;}
+  .auth-card{width:min(100%,460px);padding:clamp(20px,5vw,26px) clamp(16px,4.5vw,22px);border-radius:30px;max-height:none;}
+  .auth-top{margin-bottom:18px;}
+  .auth-ico{width:56px;height:56px;border-radius:19px;}
+  .auth-card h2{font-size:clamp(21px,6vw,25px);}
+  .auth-sub{max-width:36ch;margin-inline:auto;}
+  .auth-field{margin-bottom:13px;}
+  .auth-input{min-height:52px;padding:13px 14px;border-radius:15px;}
+  .auth-btn{min-height:54px;border-radius:16px;}
+  .auth-ghost{min-height:48px;border-radius:15px;}
+  .wrap{width:min(94%,620px);}
+  .stage{gap:14px;}
+  #stage{height:clamp(300px,54svh,500px);min-height:300px;}
+  .room{padding:clamp(14px,4vw,22px);}
+  .rh{align-items:center;}
+  .rh .x{flex:none;}
+  .sim,.ctl{padding:clamp(12px,3.5vw,18px);}
+  .gb,.vc,.rc,.mode-card,.ld-card{min-width:0;}
+  .gb .de,.vc .d,.rc h3{overflow-wrap:anywhere;}
+  #drawer{max-height:calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;}
+}
+
+/* Landscape phones/tablets: compact access panel and use horizontal space */
+@media (max-width:900px) and (orientation:landscape){
+  #authGate{align-items:center;justify-content:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px calc(8px + env(safe-area-inset-bottom,0px));overflow-y:auto;}
+  .auth-card{width:min( min(92vw,760px), calc(100vw - 28px));max-width:760px;padding:16px 22px;border-radius:28px;}
+  .auth-top{margin-bottom:10px;}
+  .auth-ico{width:42px;height:42px;font-size:21px;border-radius:14px;margin-bottom:6px;}
+  .auth-pill{font-size:9px;margin-bottom:4px;padding:3px 10px;}
+  .auth-card h2{font-size:clamp(18px,3.2vw,23px);line-height:1.2;}
+  .auth-sub{font-size:11px;line-height:1.4;margin-top:3px;}
+  .auth-step:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:end;}
+  .auth-step .otp-target{grid-column:1/-1;}
+  .auth-field{margin-bottom:8px;}
+  .auth-field label{font-size:11px;margin-bottom:4px;}
+  .auth-input{min-height:42px;padding:8px 11px;font-size:16px;border-radius:12px;}
+  .auth-btn,.auth-ghost{min-height:42px;padding:8px 10px;font-size:12px;border-radius:12px;margin-top:0;}
+  .auth-step .auth-btn{grid-column:1/-1;}
+  .auth-step .auth-ghost{grid-column:span 1;}
+  .auth-msg{grid-column:1/-1;margin-top:5px;min-height:16px;font-size:11px;}
+  header{padding:16px 12px 10px;}
+  .stage{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:14px;gap:14px;}
+  #stage{height:62svh;min-height:230px;max-height:430px;}
+  .room{padding:18px;}
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .vg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+  .rg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  #drawer{width:min(48vw,360px);max-height:calc(100svh - 16px);overflow-y:auto;}
+}
+
+/* Short landscape displays: allow the page to scroll instead of clipping controls */
+@media (max-height:520px) and (orientation:landscape){
+  #authGate{align-items:flex-start;}
+  .auth-card{margin-block:0;}
+  #stage{height:66svh;min-height:210px;}
+  .ov{align-items:flex-start;overflow-y:auto;}
+  .ov-box{max-height:none;}
+}
+
+/* Small screens and narrow devices */
+@media (max-width:380px){
+  .auth-card{border-radius:25px;}
+  .auth-card h2{font-size:20px;}
+  .auth-pill{letter-spacing:.7px;}
+  .auth-btn{font-size:13px;}
+  .mode-card strong{font-size:15px;}
+  .chip{padding-inline:10px;}
+}
+
+/* Prevent horizontal overflow while keeping vertical scrolling natural */
+@media (max-width:900px), (pointer:coarse){
+  #authGate,.ov,#vm{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+  .wrap,.stage,.room,.mode-select,.learn-dash,.auth-card{max-width:100%;}
+  input,select,textarea{max-width:100%;}
+  .bar,.chips,.rh,.gb-btns{min-width:0;}
+}
+
 </style>
 </head>
 <body>
@@ -702,6 +854,10 @@ const STORAGE_WARN_KEY='smh_storage_warning_seen';
 function storageGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}}
 function storageSet(k,v){let saved=false;try{localStorage.setItem(k,String(v));saved=localStorage.getItem(k)===String(v)}catch(e){}if(!saved){try{sessionStorage.setItem(k,String(v));saved=sessionStorage.getItem(k)===String(v)}catch(e){}}if(!saved)console.warn('Smart Home progress could not be saved:',k);if(saved&&window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE();return saved}
 function storageRemove(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}}
+// Expose only the small cross-script helpers needed by the auth/cloud layer.
+window.SMH_STORAGE_GET = storageGet;
+window.SMH_STORAGE_SET = storageSet;
+window.SMH_STORAGE_REMOVE = storageRemove;
 const VISITOR_KEY='smh_visitor_progress';
 function loadVisitorProgress(){try{const v=JSON.parse(storageGet(VISITOR_KEY)||'{}');return{hasKey:!!v.hasKey,doorOpen:!!v.doorOpen}}catch(e){return{hasKey:false,doorOpen:false}}}
 function saveVisitorProgress(){storageSet(VISITOR_KEY,JSON.stringify({hasKey,doorOpen}));}
@@ -713,7 +869,7 @@ window.addEventListener('pagehide',flushProgress);window.addEventListener('befor
 let LB=null,learnSet=new Set();let learningUnlocked=false;
 let journeyMode = storageGet('smh_selected_journey') || '';
 try { Object.defineProperty(window, 'journeyMode', { configurable: true, get: () => journeyMode, set: value => { journeyMode = value === 'visitor' || value === 'learning' ? value : ''; } }); } catch (_) { window.journeyMode = journeyMode; }
-const TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
+const TOUR=window.TOUR={on:false,x:.4,z:1.8,yaw:0,pit:0,jx:0,jy:0,k:{},r:''};
 
 function setJourneyChoice(mode){
   journeyMode=mode||'';
@@ -1062,7 +1218,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
   function loadStoredProfile() {
     try {
-      const raw = storageGet(PROFILE_STORAGE_KEY);
+      const raw = window.SMH_STORAGE_GET(PROFILE_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -1075,7 +1231,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       }
     } catch (_) {}
     try {
-      const pRaw = storageGet(PENDING_AUTH_KEY);
+      const pRaw = window.SMH_STORAGE_GET(PENDING_AUTH_KEY);
       if (pRaw) {
         const pParsed = JSON.parse(pRaw);
         if (pParsed && pParsed.email) {
@@ -1091,7 +1247,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
   function saveStoredProfile() {
     try {
-      storageSet(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      window.SMH_STORAGE_SET(PROFILE_STORAGE_KEY, JSON.stringify(profile));
     } catch (_) {}
   }
 
@@ -1099,9 +1255,9 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     profile = { fullName: '', email: '', phone: '' };
     pendingAuth = null;
     try {
-      storageRemove(PROFILE_STORAGE_KEY);
-      storageRemove(PENDING_AUTH_KEY);
-      storageRemove('smh_selected_journey');
+      window.SMH_STORAGE_REMOVE(PROFILE_STORAGE_KEY);
+      window.SMH_STORAGE_REMOVE(PENDING_AUTH_KEY);
+      window.SMH_STORAGE_REMOVE('smh_selected_journey');
     } catch (_) {}
   }
 
@@ -1188,7 +1344,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       },
       selectedJourney: (typeof journeyMode === 'string' && journeyMode)
         ? journeyMode
-        : (storageGet('smh_selected_journey') || ''),
+        : (window.SMH_STORAGE_GET('smh_selected_journey') || ''),
       revealed: safeRevealedObj(),
       completedLessons: (typeof completedLessons !== 'undefined' && completedLessons instanceof Set) ? [...completedLessons] : [],
       stars: (typeof STARS !== 'undefined' && STARS && typeof STARS === 'object') ? {...STARS} : {},
@@ -1216,7 +1372,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 
       if (typeof data.selectedJourney === 'string' && data.selectedJourney) {
         journeyMode = data.selectedJourney;
-        try { storageSet('smh_selected_journey', journeyMode); } catch (_) {}
+        try { window.SMH_STORAGE_SET('smh_selected_journey', journeyMode); } catch (_) {}
       }
 
       const rv = data.revealed && typeof data.revealed === 'object' ? data.revealed : {};
@@ -1258,12 +1414,12 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       }
 
       if (typeof storageSet === 'function') {
-        storageSet('smh_revealed', JSON.stringify(rv));
-        storageSet('smh_completed_lessons', JSON.stringify(typeof completedLessons !== 'undefined' ? [...completedLessons] : []));
-        storageSet('smh_stars', JSON.stringify(typeof STARS !== 'undefined' ? STARS : {}));
-        storageSet('smh_xp', String(typeof XP !== 'undefined' ? XP : 0));
+        window.SMH_STORAGE_SET('smh_revealed', JSON.stringify(rv));
+        window.SMH_STORAGE_SET('smh_completed_lessons', JSON.stringify(typeof completedLessons !== 'undefined' ? [...completedLessons] : []));
+        window.SMH_STORAGE_SET('smh_stars', JSON.stringify(typeof STARS !== 'undefined' ? STARS : {}));
+        window.SMH_STORAGE_SET('smh_xp', String(typeof XP !== 'undefined' ? XP : 0));
         if (typeof VISITOR_KEY !== 'undefined') {
-          storageSet(VISITOR_KEY, JSON.stringify({
+          window.SMH_STORAGE_SET(VISITOR_KEY, JSON.stringify({
             hasKey: typeof hasKey !== 'undefined' ? !!hasKey : false,
             doorOpen: typeof doorOpen !== 'undefined' ? !!doorOpen : false
           }));
@@ -1311,8 +1467,14 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   function applyReturningJourneyPreference() {
     // A refresh always returns to the journey chooser. The saved progress remains,
     // but no journey is auto-started and no stale TOUR/overflow state survives.
-    try { journeyMode = ''; storageRemove('smh_selected_journey'); } catch (_) { journeyMode = ''; }
-    TOUR.on = false; TOUR.jx = 0; TOUR.jy = 0; TOUR.k = {};
+    try {
+      window.journeyMode = '';
+      if (typeof window.SMH_STORAGE_REMOVE === 'function') window.SMH_STORAGE_REMOVE('smh_selected_journey');
+    } catch (_) { window.journeyMode = ''; }
+    // TOUR is declared inside the WebGL renderer's block, so the auth script
+    // must access it through window rather than the block-scoped identifier.
+    const tourState = window.TOUR;
+    if (tourState) { tourState.on = false; tourState.jx = 0; tourState.jy = 0; tourState.k = {}; }
     if (typeof stage !== 'undefined' && stage) stage.classList.remove('tour');
     if ($('hud')) $('hud').style.display = 'none';
     if (typeof CEIL !== 'undefined' && CEIL) CEIL.visible = false;
@@ -1366,7 +1528,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         });
       } catch (_) {}
       pendingAuth = null;
-      try { storageRemove(PENDING_AUTH_KEY); } catch (_) {}
+      try { if (typeof window.SMH_STORAGE_REMOVE === 'function') window.SMH_STORAGE_REMOVE(PENDING_AUTH_KEY); } catch (_) {}
     }
 
     saveStoredProfile();
@@ -1431,7 +1593,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       if (error) throw error;
 
       pendingAuth = { ...values };
-      try { storageSet(PENDING_AUTH_KEY, JSON.stringify(pendingAuth)); } catch (_) {}
+      try { window.SMH_STORAGE_SET(PENDING_AUTH_KEY, JSON.stringify(pendingAuth)); } catch (_) {}
       showAuthGate('otp', 'تم إرسال رمز التحقق (OTP) إلى ' + values.email + ' · تفقد صندوق الوارد أو الرسائل غير المرغوب فيها.', 'ok');
     } catch (err) {
       console.error('OTP send error:', err);
@@ -1531,9 +1693,10 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       if (ready && currentSession && currentSession.user) {
         await saveNow();
       }
-      if (typeof TOUR !== 'undefined' && TOUR.on) {
-        TOUR.on = false;
-        TOUR.jx = TOUR.jy = 0;
+      const tourState = window.TOUR;
+      if (tourState && tourState.on) {
+        tourState.on = false;
+        tourState.jx = tourState.jy = 0;
         C.fov = 35;
         C.updateProjectionMatrix();
         stage.classList.remove('tour');
