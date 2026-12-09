@@ -2,6 +2,7 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -543,6 +544,9 @@ button{touch-action:manipulation}
   .bar,.chips,.rh,.gb-btns{min-width:0;}
 }
 
+/* ===== Keep the six lesson shortcuts hidden until Learning Journey ===== */
+body:not(.learning-mode) .chips{display:none!important;}
+body.learning-mode .chips{display:flex;}
 </style>
 </head>
 <body>
@@ -1471,11 +1475,18 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     if (error) throw error;
   }
 
-  async function saveNow(){
+  let saveInFlight = null;
+  async function saveNow(force = false){
     if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
     const data = snapshot();
     const json = JSON.stringify(data);
-    if (json === lastJson) return;
+    if (!force && json === lastJson) return;
+    // Avoid overlapping writes when mobile browsers fire visibility/page lifecycle events together.
+    if (saveInFlight) {
+      try { await saveInFlight; } catch (_) {}
+      if (!force && JSON.stringify(snapshot()) === lastJson) return;
+    }
+    saveInFlight = (async () => {
 
     try {
       // Keep a per-user local cache as an offline fallback, never shared between accounts.
@@ -1492,13 +1503,15 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       console.error('Supabase save failed:', error);
       $status('⚠️ تعذر حفظ التقدم سحابياً الآن؛ سيظل التقدم المحلي متاحاً. راجع الاتصال وسياسة RLS.');
     }
+    })();
+    try { await saveInFlight; } finally { saveInFlight = null; }
   }
 
   window.SMH_REMOTE_SCHEDULE = function(){
     if (!ready || applying || !currentSession || !currentSession.user) return;
     updateSessionUI();
     clearTimeout(timer);
-    timer = setTimeout(saveNow, 700);
+    timer = setTimeout(() => saveNow(), 250);
   };
   window.SMH_REMOTE_SAVE_NOW = saveNow;
 
@@ -1821,8 +1834,22 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
   }
 
-  window.addEventListener('pagehide', () => { if (ready) saveNow(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && ready) saveNow(); });
+  // Mobile browsers may suspend a page quickly during refresh/app switching.
+  // Persist locally first, then request a cloud sync as soon as changes settle.
+  window.addEventListener('pagehide', () => {
+    try { if (typeof flushProgress === 'function') flushProgress(); } catch (_) {}
+    if (ready) saveNow(true);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      try { if (typeof flushProgress === 'function') flushProgress(); } catch (_) {}
+      if (ready) saveNow(true);
+    }
+  });
+  window.addEventListener('online', () => { if (ready) saveNow(true); });
+  // A short periodic checkpoint protects against mobile refreshes that happen
+  // before the debounce timer or pagehide network request can finish.
+  setInterval(() => { if (ready && document.visibilityState === 'visible') saveNow(); }, 4000);
   initAuthAndCloud();
 })();
 </script>
