@@ -690,6 +690,12 @@ body.learning-mode .chips{display:flex;}
 @media(max-width:600px){.qr-share-btn{margin-top:14px;padding:10px 17px;font-size:13px;border-radius:14px}.qr-card{padding:26px 16px 20px;border-radius:22px}.qr-heading{font-size:20px}#qrCodeBox{width:min(76vw,230px);min-height:230px}}
 @media(prefers-reduced-motion:reduce){.qr-share-btn,.qr-card{animation:none;transition:none}}
 
+/* Final journey-specific controls: vocabulary menu belongs to Learning Journey only. */
+body:not(.learning-mode) #stage #menuBtn{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+body.learning-mode #stage #menuBtn{display:block!important;visibility:visible!important;pointer-events:auto!important;}
+@media (max-width:900px) and (orientation:landscape){
+  body.learning-mode #stage #menuBtn{top:calc(76px + env(safe-area-inset-top,0px))!important;left:12px!important;}
+}
 </style>
 </head>
 <body>
@@ -3421,5 +3427,3 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 </script>
 </body>
 </html>
-
-
