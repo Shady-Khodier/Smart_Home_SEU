@@ -2325,7 +2325,7 @@ window.SMH_STORAGE_REMOVE = storageRemove;
 const VISITOR_KEY='smh_visitor_progress';
 function loadVisitorProgress(){try{const v=JSON.parse(storageGet(VISITOR_KEY)||'{}');return{hasKey:!!v.hasKey,doorOpen:!!v.doorOpen}}catch(e){return{hasKey:false,doorOpen:false}}}
 function saveVisitorProgress(){storageSet(VISITOR_KEY,JSON.stringify({hasKey,doorOpen}));}
-function restoreVisitorProgress(){const v=loadVisitorProgress();hasKey=v.hasKey;doorOpen=v.doorOpen;if(hasKey){KEY.visible=false;$('inv').textContent='🔑';$('quest').textContent='🔑 You found the key! · لقيت المفتاح'}if(doorOpen){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=1.75;$('inv').textContent='';$('quest').textContent='✅ Door already unlocked · الباب مفتوح بالفعل';doorTxt('الباب مفتوح ✅','Door open ✅')}else if(hasKey){$('quest').textContent='🔑 You found the key! Now open the door · لقيت المفتاح، افتح الباب'}}
+function restoreVisitorProgress(){const v=loadVisitorProgress();hasKey=v.hasKey;doorOpen=v.doorOpen;if(hasKey){KEY.visible=false;$('inv').textContent='🔑';$('quest').textContent='🔑 You found the key! · لقيت المفتاح'}if(doorOpen){const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);DP.rotation.y=1.75;$('inv').textContent='';$('quest').textContent='';doorTxt('الباب مفتوح ✅','Door open ✅')}else if(hasKey){$('quest').textContent='🔑 You found the key! Now open the door · لقيت المفتاح، افتح الباب'}}
 const learnedWords=new Set();const store={get(k){return storageGet(k)},set(k,v){return storageSet(k,v)}};let _completed=[],_stars={};try{_completed=JSON.parse(store.get('smh_completed_lessons')||'[]')}catch(e){}try{_stars=JSON.parse(store.get('smh_stars')||'{}')}catch(e){}const completedLessons=new Set(_completed);const STARS=_stars&&typeof _stars==='object'?_stars:{};let XP=+store.get('smh_xp')||0;const revealed={};try{const rv=JSON.parse(store.get('smh_revealed')||'{}');for(const k in rv){revealed[k]=new Set(rv[k]);rv[k].forEach(w=>learnedWords.add(w))}}catch(e){}
 function saveRevealed(){const o={};for(const k in revealed)o[k]=[...revealed[k]];store.set('smh_revealed',JSON.stringify(o));store.set('smh_save_version','3')}
 function flushProgress(){saveRevealed();store.set('smh_completed_lessons',JSON.stringify([...completedLessons]));store.set('smh_stars',JSON.stringify(STARS));store.set('smh_xp',String(XP));saveVisitorProgress();try{store.set('smh_room_devices',JSON.stringify(ROOM_STATES))}catch(_){}if(window.SMH_REMOTE_SCHEDULE)window.SMH_REMOTE_SCHEDULE()}
@@ -2487,7 +2487,7 @@ j.addEventListener('pointermove',e=>{if(e.pointerId===id)set(e)});
 const RC=new THREE.Raycaster(),V2=new THREE.Vector2(),IG=ITEMS.map(i=>i.g).concat(WM);
 function say(m){window.toast&&toast(m)}
 function near(it){return Math.hypot(it.top.x-TOUR.x,it.top.z-TOUR.z)<4}
-function unlock(){doorOpen=true;saveVisitorProgress();const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);$('inv').textContent='';$('quest').textContent='✅ Door open! Walk in and explore — click any object to see it in 3D\nاتفتح الباب! ادخل واستكشف';doorTxt('الباب مفتوح ✅','Door open ✅');setTimeout(()=>{const q=$('quest');if(doorOpen&&q.textContent.indexOf('Door open')>-1)q.textContent=''},5000);if(window.tone){tone(523,.2);setTimeout(()=>tone(784,.3),180)}say('🔓 Door unlocked! · اتفتح الباب')}
+function unlock(){doorOpen=true;saveVisitorProgress();const i=COL.indexOf(DCOL);if(i>=0)COL.splice(i,1);$('inv').textContent='';$('quest').textContent='✅ Door open! Walk in and explore — click any object to see it in 3D\nاتفتح الباب! ادخل واستكشف';doorTxt('الباب مفتوح ✅','Door open ✅');setTimeout(()=>{$('quest').textContent=''},4000);if(window.tone){tone(523,.2);setTimeout(()=>tone(784,.3),180)}say('🔓 Door unlocked! · اتفتح الباب')}
 function hit(i){const it=ITEMS[i];
 if(!TOUR.on){if(it.de==='Die Tür')startVisitorMode();else say('Visitor mode · استكشف البيت بدون مفردات تعليمية');return}
 if(journeyMode==='learning'){if(GM.on)gameTap(it);else openViewer(i);return}
@@ -3394,3 +3394,4 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 </script>
 </body>
 </html>
+
