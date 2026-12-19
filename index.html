@@ -2977,6 +2977,9 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     try { window.SMH_STORAGE_SET(USER_CACHE_KEY, json); } catch (_) {}
     if (!force && json === lastJson) return;
 
+    // Only schedule a follow-up write when this request succeeded.
+    // On a network/RLS failure, do not create an endless 250ms retry loop.
+    let saveSucceeded = false;
     const request = (async () => {
       try {
         const { error } = await client.from(TABLE).upsert({
@@ -2986,6 +2989,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         }, { onConflict: 'user_id,item_key' });
         if (error) throw error;
         lastJson = json;
+        saveSucceeded = true;
         console.info('Smart Home progress synced to Supabase.');
       } catch (error) {
         console.error('Supabase save failed:', error);
@@ -2996,8 +3000,8 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     try { await request; }
     finally { if (saveInFlight === request) saveInFlight = null; }
 
-    // If another interaction changed progress during the request, queue the newest snapshot.
-    if (ready && currentSession && currentSession.user && activeItemKey === itemKey &&
+    // If progress changed while a successful request was in flight, save the newer snapshot.
+    if (saveSucceeded && ready && currentSession && currentSession.user && activeItemKey === itemKey &&
         JSON.stringify(snapshot()) !== lastJson) {
       window.SMH_REMOTE_SCHEDULE();
     }
