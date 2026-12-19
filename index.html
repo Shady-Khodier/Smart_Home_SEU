@@ -696,6 +696,7 @@ body.learning-mode #stage #menuBtn{display:block!important;visibility:visible!im
 @media (max-width:900px) and (orientation:landscape){
   body.learning-mode #stage #menuBtn{top:calc(76px + env(safe-area-inset-top,0px))!important;left:12px!important;}
 }
+
 </style>
 </head>
 <body>
@@ -2961,35 +2962,45 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
   let saveInFlight = null;
   async function saveNow(force = false){
     if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
-    const data = snapshot();
-    const json = JSON.stringify(data);
-    // Persist the authenticated user's cache before any network operation.
-    try { window.SMH_STORAGE_SET(USER_CACHE_KEY, json); } catch (_) {}
-    if (!force && json === lastJson) return;
-    // Avoid overlapping writes when mobile browsers fire visibility/page lifecycle events together.
+
+    // Serialize writes, then take the snapshot AFTER the previous request finishes.
+    // This prevents an older mobile-page snapshot from overwriting newer revealed words.
     if (saveInFlight) {
       try { await saveInFlight; } catch (_) {}
-      if (!force && JSON.stringify(snapshot()) === lastJson) return;
     }
-    saveInFlight = (async () => {
+    if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
 
-    try {
-      // Keep a per-user local cache as an offline fallback, never shared between accounts.
-      try { window.SMH_STORAGE_SET(USER_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
-      const { error } = await client.from(TABLE).upsert({
-        item_key: activeItemKey,
-        user_id: currentSession.user.id,
-        data: { ...data, updatedAt: new Date().toISOString() }
-      }, { onConflict: 'user_id,item_key' });
-      if (error) throw error;
-      lastJson = json;
-      console.info('Smart Home progress synced to Supabase.');
-    } catch (error) {
-      console.error('Supabase save failed:', error);
-      $status('⚠️ تعذر حفظ التقدم سحابياً الآن؛ سيظل التقدم المحلي متاحاً. راجع الاتصال وسياسة RLS.');
-    }
+    const userId = currentSession.user.id;
+    const itemKey = activeItemKey;
+    const data = snapshot();
+    const json = JSON.stringify(data);
+    try { window.SMH_STORAGE_SET(USER_CACHE_KEY, json); } catch (_) {}
+    if (!force && json === lastJson) return;
+
+    const request = (async () => {
+      try {
+        const { error } = await client.from(TABLE).upsert({
+          item_key: itemKey,
+          user_id: userId,
+          data: { ...data, updatedAt: new Date().toISOString() }
+        }, { onConflict: 'user_id,item_key' });
+        if (error) throw error;
+        lastJson = json;
+        console.info('Smart Home progress synced to Supabase.');
+      } catch (error) {
+        console.error('Supabase save failed:', error);
+        $status('⚠️ تعذر حفظ التقدم سحابياً الآن؛ سيظل التقدم المحلي متاحاً. راجع الاتصال وسياسة RLS.');
+      }
     })();
-    try { await saveInFlight; } finally { saveInFlight = null; }
+    saveInFlight = request;
+    try { await request; }
+    finally { if (saveInFlight === request) saveInFlight = null; }
+
+    // If another interaction changed progress during the request, queue the newest snapshot.
+    if (ready && currentSession && currentSession.user && activeItemKey === itemKey &&
+        JSON.stringify(snapshot()) !== lastJson) {
+      window.SMH_REMOTE_SCHEDULE();
+    }
   }
 
   window.SMH_REMOTE_SCHEDULE = function(){
