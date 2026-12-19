@@ -86,7 +86,7 @@ header p{color:#cbd5e1;margin-top:10px;font-size:17px}
 .rc .tg{display:inline-block;margin-top:12px;font-size:11px;padding:3px 10px;border-radius:20px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
 .cta{text-align:center;padding:50px 15px}
 .cta button{padding:16px 44px;border-radius:50px;border:0;font-weight:700;font-size:17px;background:linear-gradient(90deg,#06b6d4,#3b82f6,#9333ea);box-shadow:0 0 25px rgba(0,229,255,.25);transition:.4s}.cta button:hover{transform:translateY(-4px) scale(1.04)}
-footer.site-footer{position:relative;text-align:center;padding:25px 16px 30px;margin-top:24px;border-top:1px solid rgba(34,211,238,.18);background:linear-gradient(180deg,rgba(8,18,34,.15),rgba(8,18,34,.72));color:#94a3b8;font-size:13px;overflow:hidden}footer.site-footer:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:min(220px,45%);height:2px;background:linear-gradient(90deg,transparent,#22d3ee,#60a5fa,transparent);filter:drop-shadow(0 0 7px rgba(34,211,238,.7))}.footer-project{margin:0 0 9px;color:#94a3b8;letter-spacing:.04em;font-size:12px}.footer-credit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:0}.footer-label{color:#cbd5e1;font-size:13px}.footer-credit strong{font:700 15px Poppins,Arial,sans-serif;direction:ltr;letter-spacing:.035em;background:linear-gradient(90deg,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(34,211,238,.12)}
+footer.site-footer{position:relative;text-align:center;padding:25px 16px 30px;margin-top:24px;border-top:1px solid rgba(34,211,238,.18);background:linear-gradient(180deg,rgba(8,18,34,.15),rgba(8,18,34,.72));color:#94a3b8;font-size:13px;overflow:hidden}footer.site-footer:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:min(220px,45%);height:2px;background:linear-gradient(90deg,transparent,#22d3ee,#60a5fa,transparent);filter:drop-shadow(0 0 7px rgba(34,211,238,.7))}.footer-project{margin:0 0 9px;color:#94a3b8;letter-spacing:.04em;font-size:12px}.footer-credit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;flex-wrap:nowrap;margin:0}.footer-label{color:#cbd5e1;font-size:13px}.footer-credit strong{font:700 15px Poppins,Arial,sans-serif;direction:ltr;letter-spacing:.035em;background:linear-gradient(90deg,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(34,211,238,.12)}
 #toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,100px);background:rgba(15,23,42,.95);border:1.5px solid var(--cyan);box-shadow:0 0 30px rgba(0,229,255,.35);padding:12px 24px;border-radius:50px;font-weight:600;opacity:0;transition:.4s;pointer-events:none;max-width:90%;text-align:center;z-index:200}
 #toast.show{transform:translate(-50%,0);opacity:1}
 #stage.tour{touch-action:none;position:fixed;inset:0;height:100%!important;z-index:60;border-radius:0;border:0}
@@ -620,8 +620,42 @@ body.learning-mode .chips{display:flex;}
 
 @media (max-height:520px) and (orientation:landscape){
   #stage #drawer{width:min(62vw,380px);}
-  #stage #drawer .dr-list{min-height:88px;}
-  #stage #menuBtn{display:none!important;pointer-events:none!important;}
+  #stage #drawer .dr-list{min-height:0;}
+  /* Keep the vocabulary-list toggle available on short landscape screens. */
+  #stage #menuBtn{
+    display:block!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    position:absolute;
+    top:calc(48px + env(safe-area-inset-top,0px));
+    left:12px;
+    width:44px;
+    height:44px;
+    padding:10px 9px;
+    z-index:21!important;
+  }
+  #stage #menuBtn i{margin:4px 0;height:3px;}
+}
+
+/* Landscape vocabulary drawer: keep the list independently scrollable. */
+@media (max-width:900px) and (orientation:landscape){
+  #stage #drawer{
+    height:100%;
+    max-height:100%;
+    min-height:0;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  #stage #drawer .dr-list{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    touch-action:pan-y;
+  }
 }
 
 
@@ -3360,6 +3394,3 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 </script>
 </body>
 </html>
-
-
-
