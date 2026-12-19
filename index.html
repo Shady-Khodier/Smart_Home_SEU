@@ -690,14 +690,6 @@ body.learning-mode .chips{display:flex;}
 @media(max-width:600px){.qr-share-btn{margin-top:14px;padding:10px 17px;font-size:13px;border-radius:14px}.qr-card{padding:26px 16px 20px;border-radius:22px}.qr-heading{font-size:20px}#qrCodeBox{width:min(76vw,230px);min-height:230px}}
 @media(prefers-reduced-motion:reduce){.qr-share-btn,.qr-card{animation:none;transition:none}}
 
-
-/* Final journey-specific controls: vocabulary menu belongs to Learning Journey only. */
-body:not(.learning-mode) #stage #menuBtn{display:none!important;visibility:hidden!important;pointer-events:none!important;}
-body.learning-mode #stage #menuBtn{display:block!important;visibility:visible!important;pointer-events:auto!important;}
-@media (max-width:900px) and (orientation:landscape){
-  body.learning-mode #stage #menuBtn{top:calc(76px + env(safe-area-inset-top,0px))!important;left:12px!important;}
-}
-
 </style>
 </head>
 <body>
@@ -2965,6 +2957,8 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     if (!ready || applying || !currentSession || !currentSession.user || !activeItemKey) return;
     const data = snapshot();
     const json = JSON.stringify(data);
+    // Persist the authenticated user's cache before any network operation.
+    try { window.SMH_STORAGE_SET(USER_CACHE_KEY, json); } catch (_) {}
     if (!force && json === lastJson) return;
     // Avoid overlapping writes when mobile browsers fire visibility/page lifecycle events together.
     if (saveInFlight) {
@@ -2980,7 +2974,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
         item_key: activeItemKey,
         user_id: currentSession.user.id,
         data: { ...data, updatedAt: new Date().toISOString() }
-      }, { onConflict: 'item_key' });
+      }, { onConflict: 'user_id,item_key' });
       if (error) throw error;
       lastJson = json;
       console.info('Smart Home progress synced to Supabase.');
@@ -3070,9 +3064,14 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
 
     saveStoredProfile();
+    // Capture legacy/device progress BEFORE switching to the per-user storage namespace.
+    // This is migrated only when this account has no cloud row and no matching user cache.
+    let preAuthSnapshot = null;
+    try { preAuthSnapshot = snapshot(); } catch (_) {}
     activeItemKey = 'user_' + u.id;
     if (typeof window.SMH_SET_ACTIVE_USER_STORAGE === 'function') window.SMH_SET_ACTIVE_USER_STORAGE(u.id);
-    // Clear any pre-login/previous-account state before loading this user's own data.
+    // Clear only the in-memory state while the authenticated account is being loaded.
+    // Never remove stored progress during bootstrap.
     resetProgressState();
     hideAuthGate();
     updateSessionUI();
@@ -3086,6 +3085,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       const { data: row, error } = await client
         .from(TABLE)
         .select('data')
+        .eq('user_id', u.id)
         .eq('item_key', activeItemKey)
         .maybeSingle();
 
@@ -3102,20 +3102,38 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
       } else {
         // A same-user cache may recover unsynced offline progress. A new user gets a clean start.
         const cached = readLocalUserCache();
-        if (cached && cached.user && cached.user.id === u.id) applySnapshot(cached);
+        const matchingCache = cached && cached.user && cached.user.id === u.id;
+        const legacyHasProgress = !!(preAuthSnapshot && (
+          (preAuthSnapshot.completedLessons || []).length || Number(preAuthSnapshot.xp) > 0 ||
+          Object.keys(preAuthSnapshot.revealed || {}).some(k => (preAuthSnapshot.revealed[k] || []).length) ||
+          (preAuthSnapshot.visitor && (preAuthSnapshot.visitor.hasKey || preAuthSnapshot.visitor.doorOpen))
+        ));
+        if (matchingCache) applySnapshot(cached);
+        else if (legacyHasProgress) applySnapshot({ ...preAuthSnapshot, user: { id: u.id, fullName: profile.fullName, email: u.email || profile.email, phone: profile.phone } });
         else resetProgressState();
         applyReturningJourneyPreference();
         lastJson = '';
-        await saveNow();
-        $status(cached && cached.user && cached.user.id === u.id
+        // Cache first; cloud upsert follows. A failed network write never erases local progress.
+        try { window.SMH_STORAGE_SET(USER_CACHE_KEY, JSON.stringify(snapshot())); } catch (_) {}
+        await saveNow(true);
+        $status(matchingCache
           ? '☁️ تمت استعادة تقدمك المحفوظ محليًا ومزامنته'
-          : '☁️ تم إنشاء ملف تقدم جديد وحفظ بياناتك');
+          : legacyHasProgress
+            ? '☁️ تم ترحيل تقدم هذا الجهاز إلى حسابك ومزامنته'
+            : '☁️ تم إنشاء ملف تقدم جديد وحفظ بياناتك');
       }
     } catch (e) {
-      ready = true;
+      ready = false;
+      // Keep the device's pre-auth progress visible and cached; never replace it with an empty snapshot.
+      try {
+        if (preAuthSnapshot) {
+          applySnapshot({ ...preAuthSnapshot, user: { id: u.id, fullName: profile.fullName, email: u.email || profile.email, phone: profile.phone } });
+          window.SMH_STORAGE_SET(USER_CACHE_KEY, JSON.stringify(snapshot()));
+        }
+      } catch (restoreError) { console.warn('Could not restore local progress after cloud error:', restoreError); }
       console.error('Supabase user progress sync failed:', e);
       applyReturningJourneyPreference();
-      $status('⚠️ تم تسجيل الدخول، راجع جدول progress_state وسياسة RLS في Supabase.');
+      $status('⚠️ تعذر تحميل التقدم من السحابة. احتفظنا بنسخة الجهاز ولم نكتب بيانات فارغة فوقها؛ تحقق من جدول progress_state وسياسات RLS والاتصال.');
     } finally {
       if (syncingUserId === u.id) syncingUserId = '';
     }
@@ -3332,6 +3350,7 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
     }
   });
   window.addEventListener('online', () => { if (ready) saveNow(true); });
+  window.addEventListener('pageshow', () => { if (ready) saveNow(true); });
   // A short periodic checkpoint protects against mobile refreshes that happen
   // before the debounce timer or pagehide network request can finish.
   setInterval(() => { if (ready && document.visibilityState === 'visible') saveNow(); }, 4000);
@@ -3402,3 +3421,5 @@ $('rooms').hidden=true;$('top').hidden=false;$('learnDash').hidden=true;document
 </script>
 </body>
 </html>
+
+
